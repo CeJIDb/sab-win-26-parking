@@ -10,16 +10,37 @@
 
 ```text
 sab-win-26-parking/
-├── docs/          ← вся документация (specs/, architecture/, artifacts/, interviews/, process/, demo-days/, assets/)
-├── ui/            ← статический wireframe (admin/, client/, guard/, site/, templates/) — SCSS + Nunjucks → HTML
-├── plans/         ← технические планы (один план = одна задача)
-├── scripts/       ← build/, claude-hooks/, docs/, git/, integrations/, lint/, plans/
-├── .agents/       ← локальные skills для Codex и других агентов
-├── .codex/        ← настройки Codex: config.toml, hooks.json
-├── .claude/, .husky/, .github/   ← конфиги Claude Code, git-хуков и CI
-├── graphify-out/  ← граф знаний (авто-генерация)
-├── sql/           ← SQL-заготовки для учебной части
-└── external/      ← симлинки на внешние репозитории (в .gitignore)
+├── AGENTS.md                ← этот файл, навигация для агента
+├── README.md                ← вход для людей (русский)
+├── README.en.md             ← вход для людей (английский)
+├── CONTRIBUTING.md          ← регламент участников: ветки, коммиты, DoR/DoD, CI
+├── SKILLS.md                ← baseline глобальных skills
+├── docs/                    ← вся документация проекта
+│   ├── readme.md            ← индекс документации
+│   ├── project-overview.md  ← обзор проекта для новых участников
+│   ├── styleguide.md        ← стиль текстов в документации
+│   ├── specs/               ← требования (FR/NFR), глоссарий
+│   ├── architecture/        ← архитектурные решения, ADR, C4
+│   ├── artifacts/           ← use-case, BPMN, user flows
+│   ├── interviews/          ← стенограммы интервью и разборы
+│   ├── process/             ← регламенты: DoR/DoD, трассировка, релиз, ретро
+│   ├── demo-days/           ← материалы Demo Days
+│   └── assets/              ← бинарные ассеты витрины (OG-image, баннеры)
+├── ui/                      ← статический wireframe (SCSS + Nunjucks → HTML)
+├── plans/                   ← технические планы (один план = одна задача)
+├── scripts/                 ← скрипты сборки, линтов, atomic-commit, Codex-hooks
+│   ├── build/               ← сборка ui/ (build-templates.mjs)
+│   ├── Codex-hooks/        ← хуки Codex (см. ниже)
+│   ├── docs/                ← подготовка документации (extract-docx, split-image)
+│   ├── git/                 ← atomic-commit, check-branch-name, reminder
+│   ├── integrations/        ← интеграции (buildin-auth, buildin-explore)
+│   ├── lint/                ← кастомные линтеры markdown / file-names / mermaid
+│   ├── plans/               ← validate-plans.mjs
+│   └── sql-practice/        ← проверка CSV-результатов SQL-заданий
+├── .Codex/                 ← настройки Codex: rules, hooks, deny-правила
+├── .husky/                  ← git-хуки: commit-msg, pre-commit, pre-push
+├── .github/                 ← CI workflows, PR/Issue templates, CODEOWNERS
+└── sql/                     ← SQL-заготовки для учебной части
 ```
 
 | Что нужно                      | Куда смотреть                                                                      |
@@ -87,6 +108,8 @@ npm run lint:md:custom          # check-markdown.mjs (лимит 500 симв. �
 npm run lint:md-links           # проверка ссылок в .md
 npm run lint:file-names         # имена файлов на латиницу/kebab-case
 npm run lint:mermaid            # линтер mermaid-диаграмм
+npm run test:sql-oracle         # тесты проверяющего оракула SQL-практики
+npm run sql:oracle -- <команда> # описать или проверить CSV-результат задания
 npm run format                  # prettier --write
 npm run format:check            # prettier --check
 npm run check:branch            # имя текущей ветки
