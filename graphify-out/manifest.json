@@ -427,29 +427,13 @@
     "mtime": 1778782140.3786666,
     "hash": "ad109169905144c66d75f7ffe9f2d73d"
   },
-  "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/schema-uc-8-2-create-contract.md": {
-    "mtime": 1787241039.431422,
-    "hash": "e8a95afd0cc8464389a9d44dc888475f"
-  },
   "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/sequence-uc-10-2-pay-online-short-term-rental.md": {
     "mtime": 1778782140.3830001,
     "hash": "3bcd7a6694a58f1687560f905e6cda0d"
   },
-  "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/wsdl-uc-10-6-receipt.md": {
-    "mtime": 1787237771.7334528,
-    "hash": "33b75b14c97bbff7bbfcdc5c83366cc9"
-  },
-  "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/payload-uc-10-6-receipt-xml.md": {
-    "mtime": 1787237771.7334528,
-    "hash": "70dc08399ee4b852859b2a46fe53420d"
-  },
   "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/message-flow-rabbitmq-notification.md": {
     "mtime": 1778782140.3830001,
     "hash": "7dbd6457ab4d0fb5dfbd09e3432bd600"
-  },
-  "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/schema-uc-10-6-receipt-xml.md": {
-    "mtime": 1787237771.7334528,
-    "hash": "0fb7312945d019419d2d0d13677f4fb9"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/payment-errors-registry.md": {
     "mtime": 1778782140.3830001,
@@ -467,25 +451,9 @@
     "mtime": 1778782140.3830001,
     "hash": "b6dfea8eccf542eb3e895bef614ca2e3"
   },
-  "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/payload-uc-8-2-create-contract.md": {
-    "mtime": 1787243008.0646644,
-    "hash": "96b398fb0f3418e9ffc0f61f75c07110"
-  },
-  "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/sequence-uc-8-2-create-contract.md": {
-    "mtime": 1787237771.7334528,
-    "hash": "619c218df8a28a987b0770f44611aad8"
-  },
   "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/schema-uc-10-2-payment.md": {
     "mtime": 1777188929.6197634,
     "hash": "8a6b46e2c89941e68309a6b3be39ae0f"
-  },
-  "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/openapi-uc-8-2-create-contract.md": {
-    "mtime": 1787241070.7705655,
-    "hash": "0bc1d9fd2faf380f677d23ae8819f8f3"
-  },
-  "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/sequence-uc-10-6-receipt.md": {
-    "mtime": 1787237771.7334528,
-    "hash": "8bd11aaa457408ad9b91d7e2c8f74b42"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/payload-uc-10-6-receipt.md": {
     "mtime": 1778782140.3830001,
@@ -610,14 +578,6 @@
   "/home/cejidb/sab-win-26-mine-parking/docs/process/retro/2026-08-21-contract-status-model.md": {
     "mtime": 1787332393.582359,
     "hash": "85d37bbd77d7e875e7ac18d024f597ab"
-  },
-  "/home/cejidb/sab-win-26-mine-parking/docs/process/retro/2026-05-28-uc-8-2-rest-api.md": {
-    "mtime": 1787243008.271915,
-    "hash": "573b0da9265f66c4dcd50b2bd75fff79"
-  },
-  "/home/cejidb/sab-win-26-mine-parking/docs/process/retro/2026-05-02-uc-8-2-sequence.md": {
-    "mtime": 1787243008.1307104,
-    "hash": "ad9df6262d413f329157e84a307f135e"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/artifacts/opportunity-canvas.md": {
     "mtime": 1778782140.3873334,
@@ -971,6 +931,42 @@
     "mtime": 1775473807.5626593,
     "hash": "c12fcafb440fa2526c0d89afa62f6ca8"
   },
+  "/home/cejidb/sab-win-26-mine-parking/docs/interviews/plans/interview-plan-1-1-2026-01-21-v01.md": {
+    "mtime": 1778782140.6343334,
+    "hash": "b9f9083eb08e36e54c875539a527ee83"
+  },
+  "/home/cejidb/sab-win-26-mine-parking/docs/interviews/plans/interview-plan-7-2026-03-04-v01.md": {
+    "mtime": 1778782140.6386669,
+    "hash": "308bd4d407a240fdccb6d6c8bc1da69d"
+  },
+  "/home/cejidb/sab-win-26-mine-parking/docs/interviews/plans/interview-plan-3-2026-02-04-v01.md": {
+    "mtime": 1778782140.6386669,
+    "hash": "3071a3b20bfc74707da6325c6997b32d"
+  },
+  "/home/cejidb/sab-win-26-mine-parking/docs/interviews/plans/interview-plan-5-2026-02-18-v01.md": {
+    "mtime": 1778782140.6386669,
+    "hash": "8d3ec09d28c85ff377e927fdf1ef4ff2"
+  },
+  "/home/cejidb/sab-win-26-mine-parking/docs/interviews/plans/interview-plan-2-2026-01-27-v01.md": {
+    "mtime": 1778782140.6343334,
+    "hash": "d91d1be43e8d3a3c1f93448910e0464b"
+  },
+  "/home/cejidb/sab-win-26-mine-parking/docs/interviews/plans/interview-plan-6-2026-02-25-v01.md": {
+    "mtime": 1778782140.6386669,
+    "hash": "7f1c47bcd4c2560355d20766879a245f"
+  },
+  "/home/cejidb/sab-win-26-mine-parking/docs/interviews/plans/interview-plan-1-2-2026-01-23-v01.md": {
+    "mtime": 1778782140.6343334,
+    "hash": "0c447fd1bb8ea02c97837e2961286d3a"
+  },
+  "/home/cejidb/sab-win-26-mine-parking/docs/interviews/plans/readme.md": {
+    "mtime": 1775473807.5586593,
+    "hash": "5467b643fa17eae5a70d5803309f773a"
+  },
+  "/home/cejidb/sab-win-26-mine-parking/docs/interviews/plans/interview-plan-4-2026-02-11-v01.md": {
+    "mtime": 1778782140.6386669,
+    "hash": "848415f173b52cd9cdd7537cdcc106f9"
+  },
   "/home/cejidb/sab-win-26-mine-parking/docs/demo-days/demo-days-overview.md": {
     "mtime": 1778782140.6343334,
     "hash": "c39fb77e60a0a24ae9e7793e950d797a"
@@ -1098,14 +1094,6 @@
   "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/assets/openapi-uc-10-6-receipt-swagger-error.jpeg": {
     "mtime": 1778782140.3743334,
     "hash": "d277a083ca1f1370bfd109733dbfce1d"
-  },
-  "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/assets/sequence-uc-10-6-receipt.png": {
-    "mtime": 1787237771.7334528,
-    "hash": "ca3b86df75603ef7f99879f067afa99d"
-  },
-  "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/assets/sequence-uc-8-2-create-contract.png": {
-    "mtime": 1787237771.7334528,
-    "hash": "ee90403ed8cf1c0f77dd40fff649e199"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/architecture/integration/assets/r-l2.png": {
     "mtime": 1778782140.3786666,

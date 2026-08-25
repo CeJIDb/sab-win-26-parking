@@ -24,7 +24,6 @@
     "lint:md:changed": "node ./scripts/lint/markdownlint-changed.mjs",
     "lint:md:custom": "node ./scripts/lint/check-markdown.mjs",
     "lint:md-links": "node ./scripts/lint/check-markdown-links.mjs",
-    "lint:md-links:changed": "node ./scripts/lint/check-markdown-links.mjs --changed-only",
     "lint:file-names": "node ./scripts/lint/check-file-names.mjs",
     "lint:mermaid": "node scripts/lint/lint-mermaid.mjs",
     "check:branch": "node ./scripts/git/check-branch-name.mjs",
