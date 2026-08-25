@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -117971,238 +117971,520 @@
         { cid: 310, color: "#4E79A7", label: "Community 310", count: 10 },
       ];
 
-// HTML-escape helper — prevents XSS when injecting graph data into innerHTML
-function esc(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-}
+      // HTML-escape helper — prevents XSS when injecting graph data into innerHTML
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
 
-// Build vis datasets
-const nodesDS = new vis.DataSet(RAW_NODES.map(n => ({
-  id: n.id, label: n.label, color: n.color, size: n.size,
-  font: n.font, title: n.title,
-  _community: n.community, _community_name: n.community_name,
-  _source_file: n.source_file, _file_type: n.file_type, _degree: n.degree,
-})));
+      // Build vis datasets
+      const nodesDS = new vis.DataSet(
+        RAW_NODES.map((n) => ({
+          id: n.id,
+          label: n.label,
+          color: n.color,
+          size: n.size,
+          font: n.font,
+          title: n.title,
+          _community: n.community,
+          _community_name: n.community_name,
+          _source_file: n.source_file,
+          _file_type: n.file_type,
+          _degree: n.degree,
+        })),
+      );
 
-const edgesDS = new vis.DataSet(RAW_EDGES.map((e, i) => ({
-  id: i, from: e.from, to: e.to,
-  label: '',
-  title: e.title,
-  dashes: e.dashes,
-  width: e.width,
-  color: e.color,
-  arrows: { to: { enabled: true, scaleFactor: 0.5 } },
-})));
+      const edgesDS = new vis.DataSet(
+        RAW_EDGES.map((e, i) => ({
+          id: i,
+          from: e.from,
+          to: e.to,
+          label: "",
+          title: e.title,
+          dashes: e.dashes,
+          width: e.width,
+          color: e.color,
+          arrows: { to: { enabled: true, scaleFactor: 0.5 } },
+        })),
+      );
 
-const container = document.getElementById('graph');
-const network = new vis.Network(container, { nodes: nodesDS, edges: edgesDS }, {
-  physics: {
-    enabled: true,
-    solver: 'forceAtlas2Based',
-    forceAtlas2Based: {
-      gravitationalConstant: -60,
-      centralGravity: 0.005,
-      springLength: 120,
-      springConstant: 0.08,
-      damping: 0.4,
-      avoidOverlap: 0.8,
-    },
-    stabilization: { iterations: 200, fit: true },
-  },
-  interaction: {
-    hover: true,
-    tooltipDelay: 100,
-    hideEdgesOnDrag: true,
-    navigationButtons: false,
-    keyboard: false,
-  },
-  nodes: { shape: 'dot', borderWidth: 1.5 },
-  edges: { smooth: { type: 'continuous', roundness: 0.2 }, selectionWidth: 3 },
-});
+      const container = document.getElementById("graph");
+      const network = new vis.Network(
+        container,
+        { nodes: nodesDS, edges: edgesDS },
+        {
+          physics: {
+            enabled: true,
+            solver: "forceAtlas2Based",
+            forceAtlas2Based: {
+              gravitationalConstant: -60,
+              centralGravity: 0.005,
+              springLength: 120,
+              springConstant: 0.08,
+              damping: 0.4,
+              avoidOverlap: 0.8,
+            },
+            stabilization: { iterations: 200, fit: true },
+          },
+          interaction: {
+            hover: true,
+            tooltipDelay: 100,
+            hideEdgesOnDrag: true,
+            navigationButtons: false,
+            keyboard: false,
+          },
+          nodes: { shape: "dot", borderWidth: 1.5 },
+          edges: { smooth: { type: "continuous", roundness: 0.2 }, selectionWidth: 3 },
+        },
+      );
 
-network.once('stabilizationIterationsDone', () => {
-  network.setOptions({ physics: { enabled: false } });
-});
+      network.once("stabilizationIterationsDone", () => {
+        network.setOptions({ physics: { enabled: false } });
+      });
 
-function showInfo(nodeId) {
-  const n = nodesDS.get(nodeId);
-  if (!n) return;
-  const neighborIds = network.getConnectedNodes(nodeId);
-  const neighborItems = neighborIds.map(nid => {
-    const nb = nodesDS.get(nid);
-    const color = nb ? nb.color.background : '#555';
-    return `<span class="neighbor-link" style="border-left-color:${esc(color)}" onclick="focusNode(${JSON.stringify(nid)})">${esc(nb ? nb.label : nid)}</span>`;
-  }).join('');
-  document.getElementById('info-content').innerHTML = `
+      function showInfo(nodeId) {
+        const n = nodesDS.get(nodeId);
+        if (!n) return;
+        const neighborIds = network.getConnectedNodes(nodeId);
+        const neighborItems = neighborIds
+          .map((nid) => {
+            const nb = nodesDS.get(nid);
+            const color = nb ? nb.color.background : "#555";
+            return `<span class="neighbor-link" style="border-left-color:${esc(color)}" onclick="focusNode(${JSON.stringify(nid)})">${esc(nb ? nb.label : nid)}</span>`;
+          })
+          .join("");
+        document.getElementById("info-content").innerHTML = `
     <div class="field"><b>${esc(n.label)}</b></div>
-    <div class="field">Type: ${esc(n._file_type || 'unknown')}</div>
+    <div class="field">Type: ${esc(n._file_type || "unknown")}</div>
     <div class="field">Community: ${esc(n._community_name)}</div>
-    <div class="field">Source: ${esc(n._source_file || '-')}</div>
+    <div class="field">Source: ${esc(n._source_file || "-")}</div>
     <div class="field">Degree: ${n._degree}</div>
-    ${neighborIds.length ? `<div class="field" style="margin-top:8px;color:#aaa;font-size:11px">Neighbors (${neighborIds.length})</div><div id="neighbors-list">${neighborItems}</div>` : ''}
+    ${neighborIds.length ? `<div class="field" style="margin-top:8px;color:#aaa;font-size:11px">Neighbors (${neighborIds.length})</div><div id="neighbors-list">${neighborItems}</div>` : ""}
   `;
-}
+      }
 
-function focusNode(nodeId) {
-  network.focus(nodeId, { scale: 1.4, animation: true });
-  network.selectNodes([nodeId]);
-  showInfo(nodeId);
-}
+      function focusNode(nodeId) {
+        network.focus(nodeId, { scale: 1.4, animation: true });
+        network.selectNodes([nodeId]);
+        showInfo(nodeId);
+      }
 
-// Track hovered node — hover detection is more reliable than click params
-let hoveredNodeId = null;
-network.on('hoverNode', params => {
-  hoveredNodeId = params.node;
-  container.style.cursor = 'pointer';
-});
-network.on('blurNode', () => {
-  hoveredNodeId = null;
-  container.style.cursor = 'default';
-});
-container.addEventListener('click', () => {
-  if (hoveredNodeId !== null) {
-    showInfo(hoveredNodeId);
-    network.selectNodes([hoveredNodeId]);
-  }
-});
-network.on('click', params => {
-  if (params.nodes.length > 0) {
-    showInfo(params.nodes[0]);
-  } else if (hoveredNodeId === null) {
-    document.getElementById('info-content').innerHTML = '<span class="empty">Click a node to inspect it</span>';
-  }
-});
+      // Track hovered node — hover detection is more reliable than click params
+      let hoveredNodeId = null;
+      network.on("hoverNode", (params) => {
+        hoveredNodeId = params.node;
+        container.style.cursor = "pointer";
+      });
+      network.on("blurNode", () => {
+        hoveredNodeId = null;
+        container.style.cursor = "default";
+      });
+      container.addEventListener("click", () => {
+        if (hoveredNodeId !== null) {
+          showInfo(hoveredNodeId);
+          network.selectNodes([hoveredNodeId]);
+        }
+      });
+      network.on("click", (params) => {
+        if (params.nodes.length > 0) {
+          showInfo(params.nodes[0]);
+        } else if (hoveredNodeId === null) {
+          document.getElementById("info-content").innerHTML =
+            '<span class="empty">Click a node to inspect it</span>';
+        }
+      });
 
-const searchInput = document.getElementById('search');
-const searchResults = document.getElementById('search-results');
-searchInput.addEventListener('input', () => {
-  const q = searchInput.value.toLowerCase().trim();
-  searchResults.innerHTML = '';
-  if (!q) { searchResults.style.display = 'none'; return; }
-  const matches = RAW_NODES.filter(n => n.label.toLowerCase().includes(q)).slice(0, 20);
-  if (!matches.length) { searchResults.style.display = 'none'; return; }
-  searchResults.style.display = 'block';
-  matches.forEach(n => {
-    const el = document.createElement('div');
-    el.className = 'search-item';
-    el.textContent = n.label;
-    el.style.borderLeft = `3px solid ${n.color.background}`;
-    el.style.paddingLeft = '8px';
-    el.onclick = () => {
-      network.focus(n.id, { scale: 1.5, animation: true });
-      network.selectNodes([n.id]);
-      showInfo(n.id);
-      searchResults.style.display = 'none';
-      searchInput.value = '';
-    };
-    searchResults.appendChild(el);
-  });
-});
-document.addEventListener('click', e => {
-  if (!searchResults.contains(e.target) && e.target !== searchInput)
-    searchResults.style.display = 'none';
-});
+      const searchInput = document.getElementById("search");
+      const searchResults = document.getElementById("search-results");
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.toLowerCase().trim();
+        searchResults.innerHTML = "";
+        if (!q) {
+          searchResults.style.display = "none";
+          return;
+        }
+        const matches = RAW_NODES.filter((n) => n.label.toLowerCase().includes(q)).slice(0, 20);
+        if (!matches.length) {
+          searchResults.style.display = "none";
+          return;
+        }
+        searchResults.style.display = "block";
+        matches.forEach((n) => {
+          const el = document.createElement("div");
+          el.className = "search-item";
+          el.textContent = n.label;
+          el.style.borderLeft = `3px solid ${n.color.background}`;
+          el.style.paddingLeft = "8px";
+          el.onclick = () => {
+            network.focus(n.id, { scale: 1.5, animation: true });
+            network.selectNodes([n.id]);
+            showInfo(n.id);
+            searchResults.style.display = "none";
+            searchInput.value = "";
+          };
+          searchResults.appendChild(el);
+        });
+      });
+      document.addEventListener("click", (e) => {
+        if (!searchResults.contains(e.target) && e.target !== searchInput)
+          searchResults.style.display = "none";
+      });
 
-const hiddenCommunities = new Set();
+      const hiddenCommunities = new Set();
 
-const selectAllCb = document.getElementById('select-all-cb');
+      const selectAllCb = document.getElementById("select-all-cb");
 
-function updateSelectAllState() {
-  const total = LEGEND.length;
-  const hidden = hiddenCommunities.size;
-  selectAllCb.checked = hidden === 0;
-  selectAllCb.indeterminate = hidden > 0 && hidden < total;
-}
+      function updateSelectAllState() {
+        const total = LEGEND.length;
+        const hidden = hiddenCommunities.size;
+        selectAllCb.checked = hidden === 0;
+        selectAllCb.indeterminate = hidden > 0 && hidden < total;
+      }
 
-function toggleAllCommunities(hide) {
-  document.querySelectorAll('.legend-item').forEach(item => {
-    hide ? item.classList.add('dimmed') : item.classList.remove('dimmed');
-  });
-  document.querySelectorAll('.legend-cb').forEach(cb => {
-    cb.checked = !hide;
-  });
-  LEGEND.forEach(c => {
-    if (hide) hiddenCommunities.add(c.cid); else hiddenCommunities.delete(c.cid);
-  });
-  const updates = RAW_NODES.map(n => ({ id: n.id, hidden: hide }));
-  nodesDS.update(updates);
-  updateSelectAllState();
-}
+      function toggleAllCommunities(hide) {
+        document.querySelectorAll(".legend-item").forEach((item) => {
+          hide ? item.classList.add("dimmed") : item.classList.remove("dimmed");
+        });
+        document.querySelectorAll(".legend-cb").forEach((cb) => {
+          cb.checked = !hide;
+        });
+        LEGEND.forEach((c) => {
+          if (hide) hiddenCommunities.add(c.cid);
+          else hiddenCommunities.delete(c.cid);
+        });
+        const updates = RAW_NODES.map((n) => ({ id: n.id, hidden: hide }));
+        nodesDS.update(updates);
+        updateSelectAllState();
+      }
 
-const legendEl = document.getElementById('legend');
-LEGEND.forEach(c => {
-  const item = document.createElement('div');
-  item.className = 'legend-item';
-  const cb = document.createElement('input');
-  cb.type = 'checkbox';
-  cb.className = 'legend-cb';
-  cb.checked = true;
-  cb.addEventListener('change', (e) => {
-    e.stopPropagation();
-    if (cb.checked) {
-      hiddenCommunities.delete(c.cid);
-      item.classList.remove('dimmed');
-    } else {
-      hiddenCommunities.add(c.cid);
-      item.classList.add('dimmed');
-    }
-    const updates = RAW_NODES
-      .filter(n => n.community === c.cid)
-      .map(n => ({ id: n.id, hidden: !cb.checked }));
-    nodesDS.update(updates);
-    updateSelectAllState();
-  });
-  item.innerHTML = `<div class="legend-dot" style="background:${c.color}"></div>
+      const legendEl = document.getElementById("legend");
+      LEGEND.forEach((c) => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "legend-cb";
+        cb.checked = true;
+        cb.addEventListener("change", (e) => {
+          e.stopPropagation();
+          if (cb.checked) {
+            hiddenCommunities.delete(c.cid);
+            item.classList.remove("dimmed");
+          } else {
+            hiddenCommunities.add(c.cid);
+            item.classList.add("dimmed");
+          }
+          const updates = RAW_NODES.filter((n) => n.community === c.cid).map((n) => ({
+            id: n.id,
+            hidden: !cb.checked,
+          }));
+          nodesDS.update(updates);
+          updateSelectAllState();
+        });
+        item.innerHTML = `<div class="legend-dot" style="background:${c.color}"></div>
     <span class="legend-label">${c.label}</span>
     <span class="legend-count">${c.count}</span>`;
-  item.prepend(cb);
-  item.onclick = (e) => {
-    if (e.target === cb) return;
-    cb.checked = !cb.checked;
-    cb.dispatchEvent(new Event('change'));
-  };
-  legendEl.appendChild(item);
-});
-</script>
-<script>
-// Render hyperedges as shaded regions
-const hyperedges = [{"id": "uc_8_2_rest_contract_artifacts", "label": "\u0410\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u044b REST-\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u0430 UC-8.2", "nodes": ["integration_openapi_uc_8_2_create_contract_document", "integration_payload_uc_8_2_create_contract_document", "integration_schema_uc_8_2_create_contract_document"], "relation": "form", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "docs/architecture/integration/readme.md"}, {"id": "uc_10_6_soap_contract_artifacts", "label": "\u0410\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u044b SOAP-\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u0430 UC-10.6", "nodes": ["integration_wsdl_uc_10_6_receipt_document", "integration_payload_uc_10_6_receipt_xml_document", "integration_schema_uc_10_6_receipt_xml_document"], "relation": "form", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "docs/architecture/integration/readme.md"}, {"id": "uc_10_6_receipt_runtime_flow", "label": "Payment Service, PostgreSQL \u0438 \u041e\u0424\u0414 \u0443\u0447\u0430\u0441\u0442\u0432\u0443\u044e\u0442 \u0432 \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u0438\u0438 \u0447\u0435\u043a\u0430", "nodes": ["integration_sequence_uc_10_6_receipt_payment_service", "integration_sequence_uc_10_6_receipt_postgresql", "integration_sequence_uc_10_6_receipt_ofd"], "relation": "participate_in", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "docs/architecture/integration/sequence-uc-10-6-receipt.md"}, {"id": "assets_sequence_uc_10_6_receipt_participants", "label": "\u0423\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u0438 \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u0438\u044f \u0447\u0435\u043a\u0430 UC-10.6", "nodes": ["assets_sequence_uc_10_6_receipt_client_individual", "assets_sequence_uc_10_6_receipt_pwa_web", "assets_sequence_uc_10_6_receipt_api_gateway", "assets_sequence_uc_10_6_receipt_payment_service", "assets_sequence_uc_10_6_receipt_postgresql", "assets_sequence_uc_10_6_receipt_ofd_external"], "relation": "participate_in", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "docs/architecture/integration/assets/sequence-uc-10-6-receipt.png"}, {"id": "assets_sequence_uc_10_6_receipt_processing_flow", "label": "\u041f\u043e\u0442\u043e\u043a \u043f\u043e\u043b\u0443\u0447\u0435\u043d\u0438\u044f, \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438 \u0438 \u0444\u0438\u0441\u043a\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u0438 \u0447\u0435\u043a\u0430", "nodes": ["assets_sequence_uc_10_6_receipt_authorization_checks", "assets_sequence_uc_10_6_receipt_payment_and_receipt_lookup", "assets_sequence_uc_10_6_receipt_fiscalization_retry", "assets_sequence_uc_10_6_receipt_receipt_response"], "relation": "form", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "docs/architecture/integration/assets/sequence-uc-10-6-receipt.png"}];
-// afterDrawing passes ctx already transformed to network coordinate space.
-// Draw node positions raw — no manual pan/zoom/DPR math needed.
-network.on('afterDrawing', function(ctx) {
-    hyperedges.forEach(h => {
-        const positions = h.nodes
-            .map(nid => network.getPositions([nid])[nid])
-            .filter(p => p !== undefined);
-        if (positions.length < 2) return;
-        ctx.save();
-        ctx.globalAlpha = 0.12;
-        ctx.fillStyle = '#6366f1';
-        ctx.strokeStyle = '#6366f1';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        // Centroid and expanded hull in network coordinates
-        const cx = positions.reduce((s, p) => s + p.x, 0) / positions.length;
-        const cy = positions.reduce((s, p) => s + p.y, 0) / positions.length;
-        const expanded = positions.map(p => ({
+        item.prepend(cb);
+        item.onclick = (e) => {
+          if (e.target === cb) return;
+          cb.checked = !cb.checked;
+          cb.dispatchEvent(new Event("change"));
+        };
+        legendEl.appendChild(item);
+      });
+    </script>
+    <script>
+      // Render hyperedges as shaded regions
+      const hyperedges = [
+        {
+          id: "he_billing_core_tables",
+          label: "Core billing flow: booking \u2192 parking_session \u2192 invoice \u2192 payment",
+          nodes: [
+            "sql_chartdb_bookings_table",
+            "sql_chartdb_parking_sessions_table",
+            "sql_chartdb_invoices_table",
+            "sql_chartdb_payments_table",
+          ],
+          relation: "participate_in",
+          confidence: "EXTRACTED",
+          confidence_score: 1.0,
+          source_file: "sql/database/chartdb-postgresql-erd-normalized-public.sql",
+        },
+        {
+          id: "he_003",
+          label:
+            "Kafka \u2192 Notification Service \u2192 RabbitMQ: \u0434\u0432\u0443\u0445\u0443\u0440\u043e\u0432\u043d\u0435\u0432\u044b\u0439 \u043a\u043e\u043d\u0432\u0435\u0439\u0435\u0440 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0439",
+          nodes: [
+            "concept_kafka",
+            "concept_notification_service",
+            "concept_rabbitmq",
+            "concept_notification_direct_exchange",
+          ],
+          relation: "form_pipeline",
+          source_file: "docs/architecture/adr/adr-008-rabbitmq-notification-dispatch.md",
+          source_location: "line 52",
+        },
+        {
+          id: "he_002",
+          label:
+            "Kafka + Outbox + CDC: \u0446\u0435\u043f\u043e\u0447\u043a\u0430 \u0434\u043e\u0441\u0442\u0430\u0432\u043a\u0438 \u0441\u043e\u0431\u044b\u0442\u0438\u0439 \u0431\u0435\u0437 dual-write",
+          nodes: ["concept_outbox_pattern", "concept_cdc", "concept_kafka", "concept_dual_write"],
+          relation: "compose_pipeline",
+          source_file: "docs/architecture/adr/adr-007-kafka-event-bus-online-booking.md",
+          source_location: "line 83",
+        },
+        {
+          id: "he_001",
+          label:
+            "ADR-005 \u0438 ADR-006: consumer-owned view \u043f\u0430\u0442\u0442\u0435\u0440\u043d \u0434\u043b\u044f \u0433\u043e\u0440\u044f\u0447\u0435\u0433\u043e \u043f\u0443\u0442\u0438",
+          nodes: [
+            "adr_005_access_control_db_read",
+            "adr_006_facility_availability",
+            "concept_consumer_owned_view",
+          ],
+          relation: "share_pattern",
+          source_file: "docs/architecture/adr/adr-006-facility-availability-read.md",
+          source_location: "line 110",
+        },
+        {
+          id: "he_interview567_to_be_navigation_screens",
+          label:
+            "\u0418\u043d\u0442\u0435\u0440\u0432\u044c\u044e 5, 6, 7: \u0438\u0442\u0435\u0440\u0430\u0446\u0438\u043e\u043d\u043d\u043e\u0435 \u0441\u043e\u0433\u043b\u0430\u0441\u043e\u0432\u0430\u043d\u0438\u0435 TO-BE, \u043d\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u0438 \u0438 \u044d\u043a\u0440\u0430\u043d\u043d\u044b\u0445 \u0444\u043e\u0440\u043c \u0441 \u0437\u0430\u043a\u0430\u0437\u0447\u0438\u043a\u043e\u043c",
+          nodes: [
+            "protocols_interview_protocol_5_2026_02_18_v01",
+            "protocols_interview_protocol_6_2026_02_25_v01",
+            "protocols_interview_protocol_7_2026_03_04_v01",
+          ],
+          relation: "participate_in",
+          confidence: "EXTRACTED",
+          confidence_score: 1.0,
+          source_file: "docs/process/project-journey.md",
+        },
+        {
+          id: "he_mvp_dod_concepts",
+          label:
+            "MVP DoD: Excel \u043d\u0435 \u043d\u0443\u0436\u0435\u043d, \u0435\u0434\u0438\u043d\u044b\u0439 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u043f\u0440\u0430\u0432\u0434\u044b \u2014 \u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044f \u0433\u043e\u0442\u043e\u0432\u043d\u043e\u0441\u0442\u0438 MVP",
+          nodes: [
+            "demo_5_dod_excel_not_needed",
+            "process_dod_mvp_criterion",
+            "process_mvp_definition_of_done",
+          ],
+          relation: "form",
+          confidence: "INFERRED",
+          confidence_score: 0.95,
+          source_file: "docs/process/mvp-definition-of-done.md",
+        },
+        {
+          id: "hyperedge_booking_management",
+          label: "Booking Management UCs (list, cancel, create in admin)",
+          nodes: [
+            "use_case_uc_7_4_cancel_booking",
+            "use_case_uc_7_5_list_bookings",
+            "use_case_uc_7_6_create_booking_admin",
+          ],
+          relation: "participate_in",
+          confidence: "INFERRED",
+          confidence_score: 0.85,
+          source_file: "docs/artifacts/use-case/uc-7-5-list-bookings.md",
+        },
+        {
+          id: "hyperedge_parking_session_lifecycle",
+          label: "Parking Session Lifecycle: create \u2192 complete via \u0421\u041a\u0423\u0414",
+          nodes: [
+            "use_case_uc_12_2_create_booking_auto_entry",
+            "use_case_uc_12_4_create_parking_session",
+            "use_case_uc_12_8_complete_parking_session",
+          ],
+          relation: "implement",
+          confidence: "EXTRACTED",
+          confidence_score: 0.95,
+          source_file: "docs/artifacts/use-case/uc-12-4-create-parking-session.md",
+        },
+        {
+          id: "hyperedge_integration_payment_logging",
+          label:
+            "\u041f\u043b\u0430\u0442\u0435\u0436, \u0438\u043d\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044f \u0441 \u043f\u0440\u043e\u0432\u0430\u0439\u0434\u0435\u0440\u043e\u043c, \u0436\u0443\u0440\u043d\u0430\u043b\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0444\u0438\u043d\u0430\u043d\u0441\u043e\u0432\u044b\u0445 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u0439",
+          nodes: [
+            "functional_requirements_fr_payment",
+            "integration_integration_requirements",
+            "nonfunctional_requirements_nfr_logging",
+          ],
+          relation: "participate_in",
+          confidence: "INFERRED",
+          confidence_score: 0.85,
+          source_file: "docs/specs/nonfunctional-requirements/nfr-logging.md",
+        },
+        {
+          id: "hyperedge_constraint_nfr_arch",
+          label:
+            "\u041e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u044f \u0441\u0438\u0441\u0442\u0435\u043c\u044b, NFR UI \u0438 NFR Logging \u0437\u0430\u0434\u0430\u044e\u0442 \u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f \u043a \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u0435",
+          nodes: [
+            "constraints_constr_system",
+            "nonfunctional_requirements_nfr_ui_quality",
+            "nonfunctional_requirements_nfr_logging",
+          ],
+          relation: "form",
+          confidence: "INFERRED",
+          confidence_score: 0.75,
+          source_file: "docs/specs/constraints/constr-system.md",
+        },
+        {
+          id: "hyperedge_parking_flow",
+          label:
+            "\u041e\u0441\u043d\u043e\u0432\u043d\u043e\u0439 \u043f\u043e\u0442\u043e\u043a: \u0421\u041a\u0423\u0414 \u2192 \u041f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u0430\u044f\u0421\u0435\u0441\u0441\u0438\u044f \u2192 \u041f\u043b\u0430\u0442\u0435\u0436 \u2192 \u0427\u0435\u043a",
+          nodes: [
+            "functional_requirements_fr_event_skud",
+            "functional_requirements_fr_parking_session",
+            "functional_requirements_fr_payment",
+            "functional_requirements_fr_check",
+          ],
+          relation: "participate_in",
+          confidence: "EXTRACTED",
+          confidence_score: 1.0,
+          source_file: "docs/specs/functional-requirements/fr-event-skud.md",
+        },
+        {
+          id: "he_demo5_event_storming_ddd_c4",
+          label:
+            "Event Storming TO-BE \u2192 DDD-\u0434\u0435\u043a\u043e\u043c\u043f\u043e\u0437\u0438\u0446\u0438\u044f \u2192 C4-\u0434\u0438\u0430\u0433\u0440\u0430\u043c\u043c\u044b: \u0435\u0434\u0438\u043d\u0430\u044f \u0446\u0435\u043f\u043e\u0447\u043a\u0430 \u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u043d\u043e\u0433\u043e \u043f\u0440\u043e\u0435\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f",
+          nodes: [
+            "demo_5_event_storming_to_be",
+            "demo_5_ddd_domain_decomposition",
+            "demo_5_c4_diagrams",
+          ],
+          relation: "implement",
+          confidence: "EXTRACTED",
+          confidence_score: 1.0,
+          source_file: "docs/demo-days/demo-5/demo-5-script.md",
+        },
+        {
+          id: "hyperedge_demo_days_progression",
+          label: "Demo Days Project Progression (1\u21922\u21923\u21924)",
+          nodes: [
+            "demo_1_demo_1_presentation_deck",
+            "demo_2_demo_2_presentation_deck",
+            "demo_3_demo_3_presentation_deck",
+            "demo_4_demo_4_presentation_deck",
+          ],
+          relation: "form",
+          confidence: "INFERRED",
+          confidence_score: 0.85,
+          source_file: "docs/demo-days/demo-3/readme.md",
+        },
+        {
+          id: "he_guard_interface_screens",
+          label: "Guard KPP interface: panel, log, client card, notifications, profile",
+          nodes: [
+            "ui_guard_index_kpp_panel",
+            "ui_guard_log_entry_exit_log",
+            "ui_guard_client_summary_guard_card",
+            "ui_guard_notifications_system_notifications",
+            "ui_guard_profile_guard_profile",
+          ],
+          relation: "implement",
+          confidence: "EXTRACTED",
+          confidence_score: 1.0,
+          source_file: "ui/README.md",
+        },
+        {
+          id: "he_public_site_pages",
+          label: "Public site wireframe pages: tariffs, rules, contacts",
+          nodes: [
+            "ui_site_tariffs_tariffs_page",
+            "ui_site_rules_parking_rules",
+            "ui_site_contacts_contacts_page",
+          ],
+          relation: "form",
+          confidence: "EXTRACTED",
+          confidence_score: 1.0,
+          source_file: "ui/README.md",
+        },
+        {
+          id: "hyperedge_core_domain_cost_calculation",
+          label:
+            "Core-\u0434\u043e\u043c\u0435\u043d\u044b \u0441\u043e\u0432\u043c\u0435\u0441\u0442\u043d\u043e \u0440\u0435\u0430\u043b\u0438\u0437\u0443\u044e\u0442 \u0440\u0430\u0441\u0447\u0435\u0442 \u0441\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u0438 \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0438",
+          nodes: [
+            "slides_demo5_entity_booking",
+            "slides_demo5_entity_tariff",
+            "slides_demo5_entity_parking_session",
+            "slides_demo5_domain_core",
+          ],
+          relation: "participate_in",
+          confidence: "EXTRACTED",
+          confidence_score: 1.0,
+          source_file: "docs/demo-days/demo-5/slides/demo-5-slides.pdf",
+        },
+        {
+          id: "hyperedge_vehicle_entry_flow",
+          label:
+            "\u0421\u0446\u0435\u043d\u0430\u0440\u0438\u0439 \u0432\u044a\u0435\u0437\u0434\u0430: \u0421\u041a\u0423\u0414 \u0413\u0420\u0417 \u2192 \u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f \u2192 \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u2192 \u0434\u043e\u0441\u0442\u0443\u043f \u2192 \u0441\u0435\u0441\u0441\u0438\u044f",
+          nodes: [
+            "slides_demo5_skud_lpr",
+            "slides_demo5_uc_auto_identification",
+            "slides_demo5_entity_booking",
+            "slides_demo5_entity_parking_session",
+          ],
+          relation: "participate_in",
+          confidence: "EXTRACTED",
+          confidence_score: 1.0,
+          source_file: "docs/demo-days/demo-5/slides/demo-5-slides.pdf",
+        },
+        {
+          id: "hyperedge_payment_integration_flow",
+          label:
+            "\u041f\u043e\u0442\u043e\u043a \u043e\u043d\u043b\u0430\u0439\u043d-\u043e\u043f\u043b\u0430\u0442\u044b: \u041b\u041a \u2192 \u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u2192 \u041f\u043b\u0430\u0442\u0435\u0436\u043d\u0430\u044f \u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u2192 \u041e\u0424\u0414 \u2192 \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f",
+          nodes: [
+            "slides_demo5_uc_online_payment",
+            "slides_demo5_payment_gateway",
+            "slides_demo5_uml_sequence",
+            "slides_demo5_notification_service",
+          ],
+          relation: "implement",
+          confidence: "EXTRACTED",
+          confidence_score: 1.0,
+          source_file: "docs/demo-days/demo-5/slides/demo-5-slides.pdf",
+        },
+      ];
+      // afterDrawing passes ctx already transformed to network coordinate space.
+      // Draw node positions raw — no manual pan/zoom/DPR math needed.
+      network.on("afterDrawing", function (ctx) {
+        hyperedges.forEach((h) => {
+          const positions = h.nodes
+            .map((nid) => network.getPositions([nid])[nid])
+            .filter((p) => p !== undefined);
+          if (positions.length < 2) return;
+          ctx.save();
+          ctx.globalAlpha = 0.12;
+          ctx.fillStyle = "#6366f1";
+          ctx.strokeStyle = "#6366f1";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          // Centroid and expanded hull in network coordinates
+          const cx = positions.reduce((s, p) => s + p.x, 0) / positions.length;
+          const cy = positions.reduce((s, p) => s + p.y, 0) / positions.length;
+          const expanded = positions.map((p) => ({
             x: cx + (p.x - cx) * 1.15,
-            y: cy + (p.y - cy) * 1.15
-        }));
-        ctx.moveTo(expanded[0].x, expanded[0].y);
-        expanded.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
-        ctx.closePath();
-        ctx.fill();
-        ctx.globalAlpha = 0.4;
-        ctx.stroke();
-        // Label
-        ctx.globalAlpha = 0.8;
-        ctx.fillStyle = '#4f46e5';
-        ctx.font = 'bold 11px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(h.label, cx, cy - 5);
-        ctx.restore();
-    });
-});
-</script>
-</body>
+            y: cy + (p.y - cy) * 1.15,
+          }));
+          ctx.moveTo(expanded[0].x, expanded[0].y);
+          expanded.slice(1).forEach((p) => ctx.lineTo(p.x, p.y));
+          ctx.closePath();
+          ctx.fill();
+          ctx.globalAlpha = 0.4;
+          ctx.stroke();
+          // Label
+          ctx.globalAlpha = 0.8;
+          ctx.fillStyle = "#4f46e5";
+          ctx.font = "bold 11px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(h.label, cx, cy - 5);
+          ctx.restore();
+        });
+      });
+    </script>
+  </body>
 </html>
