@@ -8,72 +8,9 @@
 
 ## Диаграмма
 
-```mermaid
-sequenceDiagram
-    actor Client as Клиент ЮЛ
-    participant System as Система
-    participant EDM as ЭДО
-    participant Manager as Управляющий
+![UC-8.2 Основной поток и расширения: создание договора с ЮЛ через ЭДО](assets/sequence-uc-8-2-create-contract.png)
 
-    Client->>System: 1. Указывает параметры договора
-    System->>System: 2. Рассчитывает стоимость
-    Client->>System: 3. Подтверждает заключение договора
-
-    break 3а. Договор по бизнес-ключу уже существует
-        System->>System: Проверяет нетерминальный lifecycle
-        System-->>Client: Договор, lifecycle и состояние текущей попытки
-    end
-
-    System->>System: 4. Договор: PENDING_ACTIVATION
-    System->>System: 5. Попытка: EDO_CLIENT_THEN_OWNER / DRAFT
-    System->>System: 6. Формирует документ
-    System->>EDM: 7. Документ и ключ идемпотентности
-
-    break 8а. ЭДО не подтвердил прием
-        System->>System: Попытка остается DRAFT
-        System-->>Client: Ошибка отправки в ЭДО
-    end
-
-    EDM-->>System: 8. Документ принят, providerCode + documentId
-    System->>System: 9. Попытка -> AWAITING_CLIENT_SIGNATURE
-    System-->>Client: 10. Договор отправлен на подпись
-
-    Note over Client,EDM: Ожидание подписи клиента до 7 дней
-
-    alt 11. Клиент подписал документ
-        EDM-->>System: Событие подписи клиента
-        System->>System: Inbox: дедупликация и корреляция
-        System->>System: 12. Попытка -> AWAITING_OWNER_SIGNATURE
-    else 11а. Клиент отказался
-        EDM-->>System: Событие отказа клиента
-        System->>System: Попытка -> REJECTED_BY_CLIENT
-        System-->>Client: Уведомление об отказе
-    else 11б. Истек срок подписи клиента
-        System->>System: Попытка -> SIGNING_EXPIRED
-        System-->>Client: Уведомление об истечении срока
-    end
-
-    Note over System,EDM: Ожидание финального документа до 7 дней
-
-    alt 13. Получен документ с двумя ЭП
-        EDM-->>System: Финальный документ
-        System->>System: 14. Проверяет и сохраняет документ
-        System->>System: 15. Попытка -> SIGNED
-        System->>System: 16. Создает бронирования
-        System-->>Client: 17. Подписанный документ доступен
-        System-->>Manager: 18. Новый подписанный договор
-        Note right of System: lifecycle остается PENDING_ACTIVATION
-    else 13а. Владелец отказался
-        EDM-->>System: Событие отказа владельца
-        System->>System: Попытка -> REJECTED_BY_OWNER
-        System-->>Client: Уведомление об отказе парковки
-    else 13б. Финальный документ не получен в срок
-        System->>System: Попытка -> SIGNING_EXPIRED
-        System-->>Client: Уведомление об истечении срока
-    end
-```
-
-Для офлайн-просмотра сохранен [PNG-экспорт](assets/sequence-uc-8-2-create-contract.png). Альтернативный исходник в нотации PlantUML — [assets/sequence-uc-8-2-create-contract.puml](assets/sequence-uc-8-2-create-contract.puml).
+Исходник диаграммы в нотации PlantUML — [assets/sequence-uc-8-2-create-contract.puml](assets/sequence-uc-8-2-create-contract.puml). PNG отрендерен из этого файла через [plantuml.com/plantuml](https://plantuml.com/plantuml).
 
 ## Участники
 
