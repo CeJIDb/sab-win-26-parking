@@ -1951,7 +1951,7 @@
       "label": "buildMessage()",
       "file_type": "code",
       "source_file": "scripts/git/atomic-commit.mjs",
-      "source_location": "L294",
+      "source_location": "L299",
       "id": "git_atomic_commit_buildmessage",
       "community": 96,
       "norm_label": "buildmessage()"
@@ -1960,7 +1960,7 @@
       "label": "BUCKET_DEFS",
       "file_type": "code",
       "source_file": "scripts/git/atomic-commit.mjs",
-      "source_location": "L335",
+      "source_location": "L340",
       "id": "git_atomic_commit_bucket_defs",
       "community": 96,
       "norm_label": "bucket_defs"
@@ -1969,7 +1969,7 @@
       "label": "MISC",
       "file_type": "code",
       "source_file": "scripts/git/atomic-commit.mjs",
-      "source_location": "L443",
+      "source_location": "L448",
       "id": "git_atomic_commit_misc",
       "community": 96,
       "norm_label": "misc"
@@ -1978,7 +1978,7 @@
       "label": "BUCKET_ORDER",
       "file_type": "code",
       "source_file": "scripts/git/atomic-commit.mjs",
-      "source_location": "L448",
+      "source_location": "L453",
       "id": "git_atomic_commit_bucket_order",
       "community": 96,
       "norm_label": "bucket_order"
@@ -1987,7 +1987,7 @@
       "label": "classifyFile()",
       "file_type": "code",
       "source_file": "scripts/git/atomic-commit.mjs",
-      "source_location": "L470",
+      "source_location": "L475",
       "id": "git_atomic_commit_classifyfile",
       "community": 96,
       "norm_label": "classifyfile()"
@@ -1996,7 +1996,7 @@
       "label": "groupFiles()",
       "file_type": "code",
       "source_file": "scripts/git/atomic-commit.mjs",
-      "source_location": "L477",
+      "source_location": "L482",
       "id": "git_atomic_commit_groupfiles",
       "community": 96,
       "norm_label": "groupfiles()"
@@ -2005,7 +2005,7 @@
       "label": "sortBuckets()",
       "file_type": "code",
       "source_file": "scripts/git/atomic-commit.mjs",
-      "source_location": "L489",
+      "source_location": "L494",
       "id": "git_atomic_commit_sortbuckets",
       "community": 96,
       "norm_label": "sortbuckets()"
@@ -2014,7 +2014,7 @@
       "label": "assertCleanGitState()",
       "file_type": "code",
       "source_file": "scripts/git/atomic-commit.mjs",
-      "source_location": "L495",
+      "source_location": "L500",
       "id": "git_atomic_commit_assertcleangitstate",
       "community": 96,
       "norm_label": "assertcleangitstate()"
@@ -2023,7 +2023,7 @@
       "label": "confirm()",
       "file_type": "code",
       "source_file": "scripts/git/atomic-commit.mjs",
-      "source_location": "L512",
+      "source_location": "L517",
       "id": "git_atomic_commit_confirm",
       "community": 96,
       "norm_label": "confirm()"
@@ -2032,7 +2032,7 @@
       "label": "main()",
       "file_type": "code",
       "source_file": "scripts/git/atomic-commit.mjs",
-      "source_location": "L519",
+      "source_location": "L524",
       "id": "git_atomic_commit_main",
       "community": 96,
       "norm_label": "main()"
@@ -4840,7 +4840,7 @@
       "label": "Requirements File Conventions",
       "file_type": "document",
       "source_file": "docs/styleguide.md",
-      "source_location": "L36",
+      "source_location": "L34",
       "id": "docs_styleguide_requirements_file_conventions",
       "community": 196,
       "norm_label": "requirements file conventions"
@@ -4849,7 +4849,7 @@
       "label": "Structure Policy",
       "file_type": "document",
       "source_file": "docs/styleguide.md",
-      "source_location": "L42",
+      "source_location": "L40",
       "id": "docs_styleguide_structure_policy",
       "community": 196,
       "norm_label": "structure policy"
@@ -4858,7 +4858,7 @@
       "label": "Navigation Policy",
       "file_type": "document",
       "source_file": "docs/styleguide.md",
-      "source_location": "L48",
+      "source_location": "L46",
       "id": "docs_styleguide_navigation_policy",
       "community": 196,
       "norm_label": "navigation policy"
@@ -4867,7 +4867,7 @@
       "label": "Related Documents Policy",
       "file_type": "document",
       "source_file": "docs/styleguide.md",
-      "source_location": "L55",
+      "source_location": "L53",
       "id": "docs_styleguide_related_documents_policy",
       "community": 196,
       "norm_label": "related documents policy"
@@ -4876,7 +4876,7 @@
       "label": "Link Text Policy",
       "file_type": "document",
       "source_file": "docs/styleguide.md",
-      "source_location": "L60",
+      "source_location": "L58",
       "id": "docs_styleguide_link_text_policy",
       "community": 196,
       "norm_label": "link text policy"
@@ -4885,7 +4885,7 @@
       "label": "Link Stability",
       "file_type": "document",
       "source_file": "docs/styleguide.md",
-      "source_location": "L84",
+      "source_location": "L82",
       "id": "docs_styleguide_link_stability",
       "community": 196,
       "norm_label": "link stability"
@@ -10627,7 +10627,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0412\u0445\u043e\u0434\u044f\u0449\u0435\u0435 \u0441\u043e\u0431\u044b\u0442\u0438\u0435 \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L121",
+      "source_location": "L123",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0432\u0445\u043e\u0434\u044f\u0449\u0435\u0435_\u0441\u043e\u0431\u044b\u0442\u0438\u0435_\u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0432\u0445\u043e\u0434\u044f\u0449\u0435\u0435 \u0441\u043e\u0431\u044b\u0442\u0438\u0435 \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430"
@@ -10636,7 +10636,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0441\u0442\u0430\u0442\u0443\u0441\u043e\u0432 \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u043d\u0438\u044f",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L135",
+      "source_location": "L137",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0438\u0441\u0442\u043e\u0440\u0438\u044f_\u0441\u0442\u0430\u0442\u0443\u0441\u043e\u0432_\u043f\u043e\u0434\u043f\u0438\u0441\u0430\u043d\u0438\u044f",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0438\u0441\u0442\u043e\u0440\u0438\u044f \u0441\u0442\u0430\u0442\u0443\u0441\u043e\u0432 \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u043d\u0438\u044f"
@@ -10645,7 +10645,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0418\u0441\u0442\u043e\u0440\u0438\u044f \u0436\u0438\u0437\u043d\u0435\u043d\u043d\u043e\u0433\u043e \u0446\u0438\u043a\u043b\u0430 \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L153",
+      "source_location": "L155",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0438\u0441\u0442\u043e\u0440\u0438\u044f_\u0436\u0438\u0437\u043d\u0435\u043d\u043d\u043e\u0433\u043e_\u0446\u0438\u043a\u043b\u0430_\u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0438\u0441\u0442\u043e\u0440\u0438\u044f \u0436\u0438\u0437\u043d\u0435\u043d\u043d\u043e\u0433\u043e \u0446\u0438\u043a\u043b\u0430 \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430"
@@ -10654,7 +10654,7 @@
       "label": "\u0418\u043d\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043b\u044c\u043d\u044b\u0435 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u043f\u043e \u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044f\u043c",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L171",
+      "source_location": "L173",
       "id": "erd_data_dictionary_\u0438\u043d\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043b\u044c\u043d\u044b\u0435_\u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u044f_\u043f\u043e_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044f\u043c",
       "community": 87,
       "norm_label": "\u0438\u043d\u0434\u0438\u0432\u0438\u0434\u0443\u0430\u043b\u044c\u043d\u044b\u0435 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u043f\u043e \u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044f\u043c"
@@ -10663,7 +10663,7 @@
       "label": "\u0410\u0432\u0442\u043e\u0440: [mrneatly](https://github.com/mrneatly)",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L173",
+      "source_location": "L175",
       "id": "erd_data_dictionary_\u0430\u0432\u0442\u043e\u0440_mrneatly_https_github_com_mrneatly",
       "community": 87,
       "norm_label": "\u0430\u0432\u0442\u043e\u0440: [mrneatly](https://github.com/mrneatly)"
@@ -10672,7 +10672,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u041a\u043b\u0438\u0435\u043d\u0442",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L175",
+      "source_location": "L177",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u043a\u043b\u0438\u0435\u043d\u0442",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u043a\u043b\u0438\u0435\u043d\u0442"
@@ -10681,7 +10681,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0422\u0421",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L198",
+      "source_location": "L200",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0442\u0441",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0442\u0441"
@@ -10690,7 +10690,7 @@
       "label": "\u0410\u0432\u0442\u043e\u0440: [malinkaemail-blip](https://github.com/malinkaemail-blip)",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L210",
+      "source_location": "L212",
       "id": "erd_data_dictionary_\u0430\u0432\u0442\u043e\u0440_malinkaemail_blip_https_github_com_malinkaemail_blip",
       "community": 87,
       "norm_label": "\u0430\u0432\u0442\u043e\u0440: [malinkaemail-blip](https://github.com/malinkaemail-blip)"
@@ -10699,8 +10699,8 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0414\u043e\u0433\u043e\u0432\u043e\u0440",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L212",
-      "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0434\u043e\u0433\u043e\u0432\u043e\u0440_212",
+      "source_location": "L214",
+      "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0434\u043e\u0433\u043e\u0432\u043e\u0440_214",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0434\u043e\u0433\u043e\u0432\u043e\u0440"
     },
@@ -10708,7 +10708,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u041f\u0430\u0440\u043a\u043e\u0432\u043a\u0430",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L221",
+      "source_location": "L223",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0430",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0430"
@@ -10717,7 +10717,7 @@
       "label": "\u0410\u0432\u0442\u043e\u0440: [CeJIDb](https://github.com/CeJIDb)",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L229",
+      "source_location": "L231",
       "id": "erd_data_dictionary_\u0430\u0432\u0442\u043e\u0440_cejidb_https_github_com_cejidb",
       "community": 87,
       "norm_label": "\u0430\u0432\u0442\u043e\u0440: [cejidb](https://github.com/cejidb)"
@@ -10726,7 +10726,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0421\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L231",
+      "source_location": "L233",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0441\u043e\u0442\u0440\u0443\u0434\u043d\u0438\u043a"
@@ -10735,7 +10735,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u041e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u0435",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L246",
+      "source_location": "L248",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u0435",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u0435"
@@ -10744,7 +10744,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0423\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0435",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L261",
+      "source_location": "L263",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0435",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0435"
@@ -10753,7 +10753,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0428\u0430\u0431\u043b\u043e\u043d \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L272",
+      "source_location": "L274",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0448\u0430\u0431\u043b\u043e\u043d_\u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0448\u0430\u0431\u043b\u043e\u043d \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u044f"
@@ -10762,7 +10762,7 @@
       "label": "\u0410\u0432\u0442\u043e\u0440: [skifup](https://github.com/skifup)",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L283",
+      "source_location": "L285",
       "id": "erd_data_dictionary_\u0430\u0432\u0442\u043e\u0440_skifup_https_github_com_skifup",
       "community": 87,
       "norm_label": "\u0430\u0432\u0442\u043e\u0440: [skifup](https://github.com/skifup)"
@@ -10771,7 +10771,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0422\u0430\u0440\u0438\u0444",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L285",
+      "source_location": "L287",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0442\u0430\u0440\u0438\u0444",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0442\u0430\u0440\u0438\u0444"
@@ -10780,7 +10780,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u041f\u043b\u0430\u0442\u0435\u0436",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L302",
+      "source_location": "L304",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u043f\u043b\u0430\u0442\u0435\u0436",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u043f\u043b\u0430\u0442\u0435\u0436"
@@ -10789,7 +10789,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0427\u0435\u043a",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L321",
+      "source_location": "L323",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0447\u0435\u043a",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0447\u0435\u043a"
@@ -10798,7 +10798,7 @@
       "label": "\u0410\u0432\u0442\u043e\u0440: [Denis333admin](https://github.com/Denis333admin)",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L332",
+      "source_location": "L334",
       "id": "erd_data_dictionary_\u0430\u0432\u0442\u043e\u0440_denis333admin_https_github_com_denis333admin",
       "community": 87,
       "norm_label": "\u0430\u0432\u0442\u043e\u0440: [denis333admin](https://github.com/denis333admin)"
@@ -10807,7 +10807,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u041a\u041f\u041f",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L334",
+      "source_location": "L336",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u043a\u043f\u043f",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u043a\u043f\u043f"
@@ -10816,7 +10816,7 @@
       "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0421\u0435\u043a\u0442\u043e\u0440",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L344",
+      "source_location": "L346",
       "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0441\u0435\u043a\u0442\u043e\u0440",
       "community": 87,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0441\u0435\u043a\u0442\u043e\u0440"
@@ -10825,7 +10825,7 @@
       "label": "ER-\u0434\u0438\u0430\u0433\u0440\u0430\u043c\u043c\u0430",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L354",
+      "source_location": "L356",
       "id": "erd_data_dictionary_er_\u0434\u0438\u0430\u0433\u0440\u0430\u043c\u043c\u0430",
       "community": 87,
       "norm_label": "er-\u0434\u0438\u0430\u0433\u0440\u0430\u043c\u043c\u0430"
@@ -10834,7 +10834,7 @@
       "label": "\u0417\u0430\u043c\u0435\u0442\u043a\u0438",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L358",
+      "source_location": "L360",
       "id": "erd_data_dictionary_\u0437\u0430\u043c\u0435\u0442\u043a\u0438",
       "community": 87,
       "norm_label": "\u0437\u0430\u043c\u0435\u0442\u043a\u0438"
@@ -10843,7 +10843,7 @@
       "label": "\u0421\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L364",
+      "source_location": "L366",
       "id": "erd_data_dictionary_\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435_\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "community": 87,
       "norm_label": "\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b"
@@ -11293,7 +11293,7 @@
       "label": "\u0421\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "file_type": "document",
       "source_file": "docs/process/traceability-matrix-log.md",
-      "source_location": "L145",
+      "source_location": "L146",
       "id": "process_traceability_matrix_log_\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435_\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "community": 294,
       "norm_label": "\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b"
@@ -28507,6 +28507,15 @@
       "norm_label": "code:bash (python scripts/docs/extract-docx.py \"docs/interviews\")"
     },
     {
+      "label": "\u0421\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0414\u043e\u0433\u043e\u0432\u043e\u0440",
+      "file_type": "document",
+      "source_file": "docs/architecture/database/erd/data-dictionary.md",
+      "source_location": "L212",
+      "community": 87,
+      "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0434\u043e\u0433\u043e\u0432\u043e\u0440",
+      "id": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0434\u043e\u0433\u043e\u0432\u043e\u0440_212"
+    },
+    {
       "label": "contract_status_history",
       "file_type": "code",
       "source_file": "sql/database/chartdb-postgresql-erd-normalized-public.sql",
@@ -33074,7 +33083,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "uml statechart \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430 \u0441 \u0444\u0438\u0437\u043b\u0438\u0446\u043e\u043c as-is",
       "id": "as_is_uml_state_contract_with_individual"
     },
@@ -33087,7 +33096,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "\u0436\u0438\u0437\u043d\u0435\u043d\u043d\u044b\u0438 \u0446\u0438\u043a\u043b \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430 \u0441 \u0444\u0438\u0437\u043b\u0438\u0446\u043e\u043c (\u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044f)",
       "id": "concept_contract_lifecycle"
     },
@@ -33100,7 +33109,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "user story map",
       "id": "ref_user_story_map"
     },
@@ -33113,7 +33122,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 erd",
       "id": "ref_erd_readme"
     },
@@ -33126,7 +33135,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "\u0438\u0441\u0442\u043e\u0440\u0438\u044f \u0440\u0430\u0437\u0432\u0438\u0442\u0438\u044f \u043f\u0440\u043e\u0435\u043a\u0442\u0430",
       "id": "ref_project_journey"
     },
@@ -33243,7 +33252,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "bpmn as-is \u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u0430",
       "id": "as_is_bpmn_client_identification"
     },
@@ -33256,7 +33265,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "\u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f \u043a\u043b\u0438\u0435\u043d\u0442\u0430 (\u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044f)",
       "id": "concept_client_identification"
     },
@@ -33269,7 +33278,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "\u0441\u0445\u0435\u043c\u0430 \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0438 as-is",
       "id": "ref_parking_as_is_diagram"
     },
@@ -33282,7 +33291,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "\u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u043d\u0430\u044f \u0434\u0438\u0430\u0433\u0440\u0430\u043c\u043c\u0430",
       "id": "ref_context_diagram"
     },
@@ -33295,7 +33304,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "\u0440\u0435\u0435\u0441\u0442\u0440 use case",
       "id": "ref_use_case_registry"
     },
@@ -33308,7 +33317,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "fr parking session",
       "id": "ref_fr_parking_session"
     },
@@ -33321,7 +33330,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "bpmn as-is \u043f\u043e\u0438\u0441\u043a\u0430 \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u043e\u0433\u043e \u043c\u0435\u0441\u0442\u0430",
       "id": "as_is_bpmn_search_parking_space"
     },
@@ -33334,7 +33343,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "\u043f\u043e\u0438\u0441\u043a \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u043e\u0433\u043e \u043c\u0435\u0441\u0442\u0430 as-is (\u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044f)",
       "id": "concept_parking_space_search"
     },
@@ -33347,7 +33356,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "bpmn as-is \u043f\u0440\u0435\u0434\u043e\u0441\u0442\u0430\u0432\u043b\u0435\u043d\u0438\u044f \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u043e\u0433\u043e \u043c\u0435\u0441\u0442\u0430",
       "id": "ref_bpmn_provide_parking_space"
     },
@@ -33360,7 +33369,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 308,
       "norm_label": "\u043a\u0430\u0440\u0442\u0430 \u043d\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u0438",
       "id": "ref_navigation_map"
     },
@@ -33464,7 +33473,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "\u0430\u043d\u0430\u043b\u0438\u0437 \u0443\u0433\u0440\u043e\u0437, \u0443\u044f\u0437\u0432\u0438\u043c\u043e\u0441\u0442\u0435\u0438 \u0438 \u0438\u0445 \u0443\u0441\u0442\u0440\u0430\u043d\u0435\u043d\u0438\u0435 (\u0438\u0431-\u0430\u043d\u0430\u043b\u0438\u0437 \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0438)",
       "id": "infosec_analyze_parking"
     },
@@ -33477,7 +33486,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "\u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u043e\u043d\u043d\u044b\u0435 \u0430\u043a\u0442\u0438\u0432\u044b \u0441\u0438\u0441\u0442\u0435\u043c\u044b \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0438",
       "id": "concept_infosec_assets"
     },
@@ -33490,7 +33499,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "\u0440\u043e\u043b\u0435\u0432\u0430\u044f \u043c\u043e\u0434\u0435\u043b\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u0430 (rbac)",
       "id": "concept_rbac"
     },
@@ -33503,7 +33512,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "\u0434\u0432\u0443\u0445\u0444\u0430\u043a\u0442\u043e\u0440\u043d\u0430\u044f \u0430\u0443\u0442\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f totp (2fa)",
       "id": "concept_2fa_totp"
     },
@@ -33516,7 +33525,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 \u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u044b",
       "id": "ref_architecture_readme"
     },
@@ -33529,7 +33538,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "iso/iec 27005 (\u0433\u043e\u0441\u0442 \u0440 \u0438\u0441\u043e/\u043c\u044d\u043a 27005)",
       "id": "ref_iso_iec_27005"
     },
@@ -33542,7 +33551,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "\u0433\u043b\u043e\u0441\u0441\u0430\u0440\u0438\u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u0430",
       "id": "ref_project_glossary"
     },
@@ -33555,7 +33564,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 \u0438\u043d\u0444\u043e\u0431\u0435\u0437 \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u043e\u0432",
       "id": "infosec_readme"
     },
@@ -33568,7 +33577,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 \u043d\u0435\u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0445 \u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u0438",
       "id": "ref_nfr_readme"
     },
@@ -33581,7 +33590,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 \u0438\u043d\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u043e\u043d\u043d\u043e\u0438 \u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u044b",
       "id": "ref_integration_readme"
     },
@@ -33594,7 +33603,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "bow-tie: \u043d\u0435\u0441\u0430\u043d\u043a\u0446\u0438\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0438 \u0434\u043e\u0441\u0442\u0443\u043f \u043a \u0441\u0438\u0441\u0442\u0435\u043c\u0435 \u0438 \u0434\u0430\u043d\u043d\u044b\u043c",
       "id": "infosec_bow_tie_unauthorized_access"
     },
@@ -33607,7 +33616,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "\u0440\u0438\u0441\u043a \u043d\u0435\u0441\u0430\u043d\u043a\u0446\u0438\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u043e\u0433\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u0430 (\u0438\u0431)",
       "id": "concept_infosec_risk_unauthorized_access"
     },
@@ -33620,7 +33629,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 309,
       "norm_label": "nfr external quality",
       "id": "ref_nfr_external_quality"
     },
@@ -33698,7 +33707,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "es to-be bp: \u043e\u043f\u043b\u0430\u0442\u0430",
       "id": "es_tobe_bp_payment"
     },
@@ -33711,7 +33720,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "\u043e\u043f\u043b\u0430\u0442\u0430 to-be (\u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044f)",
       "id": "concept_payment_tobe"
     },
@@ -33724,7 +33733,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "\u043e\u0444\u0434 (\u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440 \u0444\u0438\u0441\u043a\u0430\u043b\u044c\u043d\u044b\u0445 \u0434\u0430\u043d\u043d\u044b\u0445)",
       "id": "concept_ofd"
     },
@@ -33737,7 +33746,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "\u0432\u043d\u0435\u0448\u043d\u0438\u0438 \u043f\u043b\u0430\u0442\u0435\u0436\u043d\u044b\u0438 \u043f\u0440\u043e\u0432\u0430\u0438\u0434\u0435\u0440 (\u044d\u043a\u0432\u0430\u0438\u0440\u0438\u043d\u0433)",
       "id": "concept_payment_provider"
     },
@@ -33750,7 +33759,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "fr payment",
       "id": "ref_fr_payment"
     },
@@ -33763,7 +33772,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "\u043f\u0440\u043e\u0442\u043e\u043a\u043e\u043b \u0438\u043d\u0442\u0435\u0440\u0432\u044c\u044e no6",
       "id": "ref_interview_6"
     },
@@ -33776,7 +33785,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "drakon-\u0441\u0445\u0435\u043c\u0430 \u043e\u043f\u043b\u0430\u0442\u044b \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0438",
       "id": "ref_drakon_parking_payment"
     },
@@ -33893,7 +33902,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 306,
       "norm_label": "\u0441\u043a\u0443\u0434 (\u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044f \u0438 \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u043e\u043c)",
       "id": "concept_skud"
     },
@@ -33971,7 +33980,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "crudl-\u043c\u0430\u0442\u0440\u0438\u0446\u0430 \u043f\u043e \u0440\u043e\u043b\u044f\u043c \u0438 \u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044f\u043c",
       "id": "use_case_crudl"
     },
@@ -33984,7 +33993,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435",
       "id": "concept_entity_booking"
     },
@@ -33997,7 +34006,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0434\u043e\u0433\u043e\u0432\u043e\u0440",
       "id": "concept_entity_contract"
     },
@@ -34010,7 +34019,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u0430\u044f \u0441\u0435\u0441\u0441\u0438\u044f (\u043f\u0441)",
       "id": "concept_entity_parking_session"
     },
@@ -34023,7 +34032,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0442\u0430\u0440\u0438\u0444",
       "id": "concept_entity_tariff"
     },
@@ -34036,7 +34045,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0435",
       "id": "concept_entity_notification"
     },
@@ -34049,7 +34058,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0442\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442\u043d\u043e\u0435 \u0441\u0440\u0435\u0434\u0441\u0442\u0432\u043e (\u0442\u0441)",
       "id": "concept_entity_vehicle"
     },
@@ -34062,7 +34071,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u043f\u043b\u0430\u0442\u0435\u0436",
       "id": "concept_entity_payment"
     },
@@ -34075,7 +34084,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0441\u0435\u043a\u0442\u043e\u0440 \u0438 \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u043e\u0435 \u043c\u0435\u0441\u0442\u043e (\u043f\u043c)",
       "id": "concept_entity_sector"
     },
@@ -34270,7 +34279,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "uc-10.2 \u043e\u043f\u043b\u0430\u0442\u0438\u0442\u044c \u043e\u043d\u043b\u0430\u0438\u043d (\u043a\u0440\u0430\u0442\u043a\u043e\u0441\u0440\u043e\u0447\u043d\u0430\u044f \u0430\u0440\u0435\u043d\u0434\u0430)",
       "id": "use_case_uc_10_2_pay_online_short_term_rental"
     },
@@ -34283,7 +34292,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "\u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f \u043a \u0438\u043d\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u0438 (integration-requirements.md)",
       "id": "ref_integration_requirements"
     },
@@ -34296,7 +34305,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "uml sequence diagram uc-10.2 \u043e\u043d\u043b\u0430\u0438\u043d-\u043e\u043f\u043b\u0430\u0442\u0430 \u043a\u0440\u0430\u0442\u043a\u043e\u0441\u0440\u043e\u0447\u043d\u043e\u0438 \u0430\u0440\u0435\u043d\u0434\u044b",
       "id": "ref_sequence_uc_10_2"
     },
@@ -34309,7 +34318,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "\u043c\u0430\u043f\u043f\u0438\u043d\u0433 \u043e\u0431\u043c\u0435\u043d\u0430 \u0434\u0430\u043d\u043d\u044b\u043c\u0438 \u0441 \u044ekassa",
       "id": "ref_yookassa_data_mapping"
     },
@@ -34322,7 +34331,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-5.5 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0435",
       "id": "use_case_uc_5_5"
     },
@@ -34452,7 +34461,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "uc-3.1 \u0434\u043e\u0431\u0430\u0432\u0438\u0442\u044c \u0442\u0441",
       "id": "use_case_uc_3_1_add_vehicle"
     },
@@ -34478,7 +34487,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-7.2 \u043f\u0440\u043e\u0441\u043c\u043e\u0442\u0440\u0435\u0442\u044c \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435",
       "id": "use_case_uc_7_2"
     },
@@ -34504,7 +34513,7 @@
       "captured_at": null,
       "author": "cejidb",
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-8.2 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0434\u043e\u0433\u043e\u0432\u043e\u0440 \u0441 \u044e\u043b (\u0434\u043e\u043b\u0433\u043e\u0441\u0440\u043e\u0447\u043d\u0430\u044f \u0430\u0440\u0435\u043d\u0434\u0430)",
       "id": "use_case_uc_8_2"
     },
@@ -34517,7 +34526,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "\u0438\u043d\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044f \u0441 \u044d\u0434\u043e (\u044d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u043d\u044b\u0438 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u043e\u043e\u0431\u043e\u0440\u043e\u0442)",
       "id": "concept_edo_integration"
     },
@@ -34569,7 +34578,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "uc-7.3 \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435",
       "id": "use_case_uc_7_3_edit_booking"
     },
@@ -34582,7 +34591,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-12.6 \u043f\u0440\u043e\u0438\u0442\u0438 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0443\u044e \u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044e \u043d\u0430 \u0432\u044b\u0435\u0437\u0434\u0435",
       "id": "use_case_uc_12_6"
     },
@@ -34595,7 +34604,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u0440\u0430\u0441\u043f\u043e\u0437\u043d\u0430\u0432\u0430\u043d\u0438\u0435 \u0433\u043e\u0441\u043d\u043e\u043c\u0435\u0440\u043e\u0432 (anpr)",
       "id": "concept_anpr"
     },
@@ -34660,7 +34669,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-7.1 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435",
       "id": "use_case_uc_7_1"
     },
@@ -34686,7 +34695,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-8.1 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0434\u043e\u0433\u043e\u0432\u043e\u0440 \u0441 \u0444\u043b",
       "id": "use_case_uc_8_1"
     },
@@ -34712,7 +34721,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 use case \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u043e\u0432",
       "id": "use_case_readme"
     },
@@ -34725,7 +34734,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "\u0434\u0438\u0430\u0433\u0440\u0430\u043c\u043c\u0430 \u0432\u0430\u0440\u0438\u0430\u043d\u0442\u043e\u0432 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u044f",
       "id": "ref_use_case_diagram"
     },
@@ -34738,7 +34747,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "crudl-\u043c\u0430\u0442\u0440\u0438\u0446\u0430",
       "id": "ref_crudl"
     },
@@ -34751,7 +34760,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "\u0433\u0430\u0438\u0434 \u043f\u043e \u0440\u0430\u0437\u043c\u0435\u0449\u0435\u043d\u0438\u044e \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u043e\u0432",
       "id": "ref_artifact_placement_guide"
     },
@@ -34764,7 +34773,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 307,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 \u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0445 \u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u0438",
       "id": "ref_fr_functional_requirements_readme"
     },
@@ -35336,7 +35345,7 @@
       "captured_at": "2026-02-11",
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 306,
       "norm_label": "\u043f\u0440\u043e\u0442\u043e\u043a\u043e\u043b \u0438\u043d\u0442\u0435\u0440\u0432\u044c\u044e no4 \u2014 user story map \u0438 mvp (11 \u0444\u0435\u0432\u0440\u0430\u043b\u044f 2026)",
       "id": "interviews_protocol_4"
     },
@@ -35349,7 +35358,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 306,
       "norm_label": "mvp \u2014 \u043c\u0438\u043d\u0438\u043c\u0430\u043b\u044c\u043d\u043e \u0436\u0438\u0437\u043d\u0435\u0441\u043f\u043e\u0441\u043e\u0431\u043d\u044b\u0438 \u043f\u0440\u043e\u0434\u0443\u043a\u0442 \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0438",
       "id": "concept_mvp"
     },
@@ -35362,7 +35371,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 306,
       "norm_label": "user story map \u043f\u0440\u043e\u0435\u043a\u0442\u0430",
       "id": "concept_user_story_map"
     },
@@ -35728,7 +35737,7 @@
       "captured_at": "2026-02-11",
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 306,
       "norm_label": "\u043f\u043b\u0430\u043d \u0438\u043d\u0442\u0435\u0440\u0432\u044c\u044e no4 (11 \u0444\u0435\u0432\u0440\u0430\u043b\u044f 2026)",
       "id": "interviews_plan_4"
     },
@@ -35819,7 +35828,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 310,
       "norm_label": "demo 1 presentation deck (\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f \u0447\u0430\u0441\u0442\u043d\u043e\u0433\u043e \u043f\u0430\u0440\u043a\u0438\u043d\u0433\u0430)",
       "id": "demo_1_demo_1_presentation_deck"
     },
@@ -35845,7 +35854,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 310,
       "norm_label": "demo 1 slides index",
       "id": "slides_readme_demo_1_slides_index"
     },
@@ -35858,7 +35867,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 310,
       "norm_label": "demo 2 presentation deck (impact map, usm)",
       "id": "demo_2_demo_2_presentation_deck"
     },
@@ -35884,7 +35893,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 310,
       "norm_label": "demo 2 slides index",
       "id": "slides_readme_demo_2_slides_index"
     },
@@ -36159,7 +36168,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 310,
       "norm_label": "demo 4 presentation deck (\u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430)",
       "id": "demo_4_demo_4_presentation_deck"
     },
@@ -36172,7 +36181,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 310,
       "norm_label": "demo 4 overview (\u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430)",
       "id": "demo_4_readme_demo_4_overview"
     },
@@ -36185,7 +36194,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 310,
       "norm_label": "demo 4 slides index",
       "id": "slides_readme_demo_4_slides_index"
     },
@@ -36198,7 +36207,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 310,
       "norm_label": "demo 3 presentation deck (\u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435)",
       "id": "demo_3_demo_3_presentation_deck"
     },
@@ -36211,7 +36220,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 310,
       "norm_label": "demo 3 overview (\u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435)",
       "id": "demo_3_readme_demo_3_overview"
     },
@@ -36224,7 +36233,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 310,
       "norm_label": "demo 3 slides index",
       "id": "slides_readme_demo_3_slides_index"
     },
@@ -54604,11 +54613,11 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/architecture/database/erd/data-dictionary.md",
-      "source_location": "L212",
+      "source_location": "L214",
       "weight": 1.0,
-      "confidence_score": 1.0,
       "source": "erd_data_dictionary_\u0430\u0432\u0442\u043e\u0440_malinkaemail_blip_https_github_com_malinkaemail_blip",
-      "target": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0434\u043e\u0433\u043e\u0432\u043e\u0440_212"
+      "target": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0434\u043e\u0433\u043e\u0432\u043e\u0440_214",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -54619,6 +54628,16 @@
       "confidence_score": 1.0,
       "source": "erd_data_dictionary_\u0430\u0432\u0442\u043e\u0440_malinkaemail_blip_https_github_com_malinkaemail_blip",
       "target": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0430"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/architecture/database/erd/data-dictionary.md",
+      "source_location": "L212",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "erd_data_dictionary_\u0430\u0432\u0442\u043e\u0440_malinkaemail_blip_https_github_com_malinkaemail_blip",
+      "target": "erd_data_dictionary_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_\u0434\u043e\u0433\u043e\u0432\u043e\u0440_212"
     },
     {
       "relation": "contains",
@@ -87560,5 +87579,5 @@
       "source_file": "docs/architecture/integration/assets/sequence-uc-10-6-receipt.png"
     }
   ],
-  "built_at_commit": "5b04bcb39dcf5ebb938718b55b5e819560d04974"
+  "built_at_commit": "8795fcfde78234fdfec00fd0d3d38582ce3fd715"
 }
