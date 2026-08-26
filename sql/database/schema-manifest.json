@@ -1,0 +1,1664 @@
+{
+  "formatVersion": 1,
+  "canonicalDdl": "sql/database/postgresql-bootstrap.sql",
+  "derivedDdl": [
+    {
+      "path": "sql/database/chartdb-postgresql-erd-normalized.sql",
+      "role": "multi-schema-visual",
+      "flattenSchemas": false
+    },
+    {
+      "path": "sql/database/chartdb-postgresql-erd-normalized-public.sql",
+      "role": "flat-visual",
+      "flattenSchemas": true,
+      "includeLogicalRelations": true
+    }
+  ],
+  "tables": [
+    {
+      "name": "access.access_logs",
+      "columns": [
+        "id",
+        "access_point_id",
+        "parking_session_id",
+        "vehicle_id",
+        "direction",
+        "decision",
+        "reason",
+        "decided_at",
+        "created_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "auth.client_accounts",
+      "columns": [
+        "id",
+        "client_id",
+        "auth_provider",
+        "login",
+        "phone_e164",
+        "email_normalized",
+        "password_hash",
+        "provider_subject_id",
+        "account_status",
+        "created_at",
+        "updated_at",
+        "last_login_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "auth.employee_accounts",
+      "columns": [
+        "employee_id",
+        "login",
+        "password_hash",
+        "totp_secret_encrypted",
+        "account_status",
+        "created_at",
+        "updated_at",
+        "last_login_at"
+      ],
+      "primaryKey": [
+        "employee_id"
+      ]
+    },
+    {
+      "name": "booking.booking_status_history",
+      "columns": [
+        "id",
+        "booking_id",
+        "old_status",
+        "new_status",
+        "changed_by_employee_id",
+        "changed_by_client_id",
+        "reason",
+        "changed_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "booking.bookings",
+      "columns": [
+        "id",
+        "booking_number",
+        "vehicle_id",
+        "parking_place_id",
+        "contract_id",
+        "tariff_id",
+        "tariff_billing_step_unit",
+        "tariff_billing_step_value",
+        "tariff_rate_minor",
+        "tariff_grace_period_minutes",
+        "start_at",
+        "end_at",
+        "license_plate_snapshot",
+        "type",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "client.agreement_types",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "description",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "client.agreements",
+      "columns": [
+        "id",
+        "client_id",
+        "agreement_type_id",
+        "accepted",
+        "accepted_at",
+        "revoked_at",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "client.benefit_categories",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "description",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "client.clients",
+      "columns": [
+        "id",
+        "type",
+        "phone",
+        "email",
+        "status",
+        "status_reason",
+        "last_name",
+        "first_name",
+        "middle_name",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "client.notification_settings_channels",
+      "columns": [
+        "settings_id",
+        "channel",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "settings_id",
+        "channel"
+      ]
+    },
+    {
+      "name": "client.notification_settings",
+      "columns": [
+        "id",
+        "client_id",
+        "parking_session_enabled",
+        "booking_enabled",
+        "contract_enabled",
+        "payment_enabled",
+        "marketing_enabled",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "client.organization_bank_accounts",
+      "columns": [
+        "id",
+        "organization_id",
+        "bank_name",
+        "bik",
+        "account_number",
+        "correspondent_account",
+        "is_primary",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "client.organizations",
+      "columns": [
+        "id",
+        "client_id",
+        "name",
+        "legal_form",
+        "legal_address",
+        "actual_address",
+        "inn",
+        "kpp",
+        "ogrn",
+        "email",
+        "phone",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "client.payment_settings",
+      "columns": [
+        "id",
+        "client_id",
+        "external_payer_id",
+        "auto_debit_contract",
+        "auto_debit_parking_session",
+        "monthly_limit_minor",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "client.vehicles",
+      "columns": [
+        "id",
+        "client_id",
+        "vehicle_type_id",
+        "license_plate",
+        "brand",
+        "model",
+        "color",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "contract.contract_inbox_events",
+      "columns": [
+        "id",
+        "provider_code",
+        "external_event_id",
+        "signing_attempt_id",
+        "event_type",
+        "occurred_at",
+        "received_at",
+        "processed_at",
+        "error_text"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "contract.contract_lifecycle_status_history",
+      "columns": [
+        "id",
+        "contract_id",
+        "sequence_no",
+        "transition_id",
+        "old_status",
+        "new_status",
+        "actor_type",
+        "actor_ref",
+        "source_type",
+        "source_event_id",
+        "reason_code",
+        "reason_text",
+        "occurred_at",
+        "recorded_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "contract.contract_signing_attempts",
+      "columns": [
+        "id",
+        "contract_id",
+        "attempt_no",
+        "signing_route",
+        "signing_status",
+        "document_version",
+        "edo_provider_code",
+        "edo_document_id",
+        "outbound_idempotency_key",
+        "document_file_ref",
+        "client_signed_at",
+        "owner_signed_at",
+        "manual_verified_at",
+        "signature_deadline_at",
+        "version",
+        "created_at",
+        "updated_at",
+        "completed_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "contract.contract_signing_status_history",
+      "columns": [
+        "id",
+        "signing_attempt_id",
+        "sequence_no",
+        "transition_id",
+        "old_status",
+        "new_status",
+        "actor_type",
+        "actor_ref",
+        "source_type",
+        "source_event_id",
+        "reason_code",
+        "reason_text",
+        "occurred_at",
+        "recorded_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "contract.contract_templates",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "version",
+        "type",
+        "body",
+        "effective_from",
+        "effective_to",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "contract.contracts",
+      "columns": [
+        "id",
+        "client_id",
+        "contract_template_id",
+        "contract_number",
+        "start_date",
+        "end_date",
+        "lifecycle_status",
+        "current_signing_attempt_id",
+        "lifecycle_version",
+        "activated_at",
+        "terminated_at",
+        "archived_at",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "employee.employee_roles",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "description",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "employee.employees",
+      "columns": [
+        "id",
+        "role_id",
+        "last_name",
+        "first_name",
+        "middle_name",
+        "phone",
+        "email",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "facility.access_points",
+      "columns": [
+        "id",
+        "parking_id",
+        "name",
+        "type",
+        "direction",
+        "operational_status_id",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "facility.operational_statuses",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "description",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "facility.parking_places",
+      "columns": [
+        "id",
+        "sector_id",
+        "override_tariff_id",
+        "place_number",
+        "is_occupied",
+        "operational_status_id",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "facility.parking_schedules",
+      "columns": [
+        "id",
+        "parking_id",
+        "day_of_week",
+        "open_time",
+        "close_time",
+        "is_closed",
+        "effective_from",
+        "effective_to",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "facility.parking_types",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "description",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "facility.parkings",
+      "columns": [
+        "id",
+        "name",
+        "address",
+        "parking_type_id",
+        "description",
+        "operational_status_id",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "facility.sectors",
+      "columns": [
+        "id",
+        "parking_id",
+        "zone_type_id",
+        "name",
+        "operational_status_id",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "facility.vehicle_types",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "description",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "facility.zone_type_tariffs",
+      "columns": [
+        "zone_type_id",
+        "tariff_id",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "zone_type_id",
+        "tariff_id"
+      ]
+    },
+    {
+      "name": "facility.zone_type_vehicle_types",
+      "columns": [
+        "zone_type_id",
+        "vehicle_type_id",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "zone_type_id",
+        "vehicle_type_id"
+      ]
+    },
+    {
+      "name": "facility.zone_types",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "description",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "integration.outbox_events",
+      "columns": [
+        "id",
+        "event_type",
+        "aggregate_type",
+        "aggregate_id",
+        "payload",
+        "created_at",
+        "processed_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "notification.notification_templates",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "channel",
+        "subject",
+        "body",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "notification.notifications",
+      "columns": [
+        "id",
+        "notification_template_id",
+        "client_id",
+        "initiator_employee_id",
+        "subject_type",
+        "subject_id",
+        "channel",
+        "delivery_address",
+        "delivery_status",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "payment.debts",
+      "columns": [
+        "id",
+        "invoice_id",
+        "client_id",
+        "amount_minor",
+        "remaining_amount_minor",
+        "overdue_since",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "payment.invoices",
+      "columns": [
+        "id",
+        "booking_id",
+        "contract_id",
+        "invoice_number",
+        "type",
+        "status",
+        "amount_due_minor",
+        "billing_period_from",
+        "billing_period_to",
+        "issued_date",
+        "due_date",
+        "paid_at",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "payment.payment_methods",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "description",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "payment.payments",
+      "columns": [
+        "id",
+        "invoice_id",
+        "amount_minor",
+        "currency",
+        "payment_method_id",
+        "status",
+        "initiated_at",
+        "completed_at",
+        "provider_id",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "payment.receipts",
+      "columns": [
+        "id",
+        "payment_id",
+        "fiscal_number",
+        "receipt_at",
+        "fiscal_status",
+        "amount_minor",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "payment.refunds",
+      "columns": [
+        "id",
+        "payment_id",
+        "amount_minor",
+        "reason",
+        "refund_provider_id",
+        "status",
+        "initiated_at",
+        "completed_at",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "pii.benefit_documents",
+      "columns": [
+        "id",
+        "benefit_category_id",
+        "document_type",
+        "document_number",
+        "issue_date",
+        "expiry_date",
+        "document_ref",
+        "verification_status",
+        "client_id",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "pii.passport_data",
+      "columns": [
+        "id",
+        "document_type",
+        "series",
+        "number",
+        "issue_date",
+        "issued_by",
+        "department_code",
+        "client_id",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "session.parking_sessions",
+      "columns": [
+        "id",
+        "booking_id",
+        "entry_time",
+        "exit_time",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "support.appeals",
+      "columns": [
+        "id",
+        "client_id",
+        "employee_id",
+        "subject_type",
+        "subject_id",
+        "type",
+        "channel",
+        "title",
+        "description",
+        "status",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "tariff.tariff_rates",
+      "columns": [
+        "id",
+        "tariff_id",
+        "rate_minor",
+        "day_of_week",
+        "time_from",
+        "time_to",
+        "priority",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "tariff.tariff_types",
+      "columns": [
+        "id",
+        "code",
+        "name",
+        "description",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "name": "tariff.tariffs",
+      "columns": [
+        "id",
+        "name",
+        "tariff_type_id",
+        "benefit_category_id",
+        "billing_step_unit",
+        "billing_step_value",
+        "max_amount_minor",
+        "grace_period_minutes",
+        "effective_from",
+        "effective_to",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    }
+  ],
+  "foreignKeys": [
+    {
+      "source": "booking.booking_status_history",
+      "columns": [
+        "booking_id"
+      ],
+      "target": "booking.bookings",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "client.agreements",
+      "columns": [
+        "agreement_type_id"
+      ],
+      "target": "client.agreement_types",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "client.agreements",
+      "columns": [
+        "client_id"
+      ],
+      "target": "client.clients",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "client.notification_settings_channels",
+      "columns": [
+        "settings_id"
+      ],
+      "target": "client.notification_settings",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "client.notification_settings",
+      "columns": [
+        "client_id"
+      ],
+      "target": "client.clients",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "client.organization_bank_accounts",
+      "columns": [
+        "organization_id"
+      ],
+      "target": "client.organizations",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "client.organizations",
+      "columns": [
+        "client_id"
+      ],
+      "target": "client.clients",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "client.payment_settings",
+      "columns": [
+        "client_id"
+      ],
+      "target": "client.clients",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "client.vehicles",
+      "columns": [
+        "client_id"
+      ],
+      "target": "client.clients",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "contract.contract_inbox_events",
+      "columns": [
+        "signing_attempt_id"
+      ],
+      "target": "contract.contract_signing_attempts",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "contract.contract_lifecycle_status_history",
+      "columns": [
+        "contract_id"
+      ],
+      "target": "contract.contracts",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "contract.contract_signing_attempts",
+      "columns": [
+        "contract_id"
+      ],
+      "target": "contract.contracts",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "contract.contract_signing_status_history",
+      "columns": [
+        "signing_attempt_id"
+      ],
+      "target": "contract.contract_signing_attempts",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "contract.contracts",
+      "columns": [
+        "client_id"
+      ],
+      "target": "client.clients",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "contract.contracts",
+      "columns": [
+        "contract_template_id"
+      ],
+      "target": "contract.contract_templates",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "contract.contracts",
+      "columns": [
+        "current_signing_attempt_id",
+        "id"
+      ],
+      "target": "contract.contract_signing_attempts",
+      "targetColumns": [
+        "id",
+        "contract_id"
+      ]
+    },
+    {
+      "source": "employee.employees",
+      "columns": [
+        "role_id"
+      ],
+      "target": "employee.employee_roles",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.access_points",
+      "columns": [
+        "operational_status_id"
+      ],
+      "target": "facility.operational_statuses",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.access_points",
+      "columns": [
+        "parking_id"
+      ],
+      "target": "facility.parkings",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.parking_places",
+      "columns": [
+        "operational_status_id"
+      ],
+      "target": "facility.operational_statuses",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.parking_places",
+      "columns": [
+        "sector_id"
+      ],
+      "target": "facility.sectors",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.parking_schedules",
+      "columns": [
+        "parking_id"
+      ],
+      "target": "facility.parkings",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.parkings",
+      "columns": [
+        "operational_status_id"
+      ],
+      "target": "facility.operational_statuses",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.parkings",
+      "columns": [
+        "parking_type_id"
+      ],
+      "target": "facility.parking_types",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.sectors",
+      "columns": [
+        "operational_status_id"
+      ],
+      "target": "facility.operational_statuses",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.sectors",
+      "columns": [
+        "parking_id"
+      ],
+      "target": "facility.parkings",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.sectors",
+      "columns": [
+        "zone_type_id"
+      ],
+      "target": "facility.zone_types",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.zone_type_tariffs",
+      "columns": [
+        "zone_type_id"
+      ],
+      "target": "facility.zone_types",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.zone_type_vehicle_types",
+      "columns": [
+        "vehicle_type_id"
+      ],
+      "target": "facility.vehicle_types",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "facility.zone_type_vehicle_types",
+      "columns": [
+        "zone_type_id"
+      ],
+      "target": "facility.zone_types",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "notification.notifications",
+      "columns": [
+        "notification_template_id"
+      ],
+      "target": "notification.notification_templates",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "payment.debts",
+      "columns": [
+        "invoice_id"
+      ],
+      "target": "payment.invoices",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "payment.payments",
+      "columns": [
+        "invoice_id"
+      ],
+      "target": "payment.invoices",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "payment.payments",
+      "columns": [
+        "payment_method_id"
+      ],
+      "target": "payment.payment_methods",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "payment.receipts",
+      "columns": [
+        "payment_id"
+      ],
+      "target": "payment.payments",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "payment.refunds",
+      "columns": [
+        "payment_id"
+      ],
+      "target": "payment.payments",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "session.parking_sessions",
+      "columns": [
+        "booking_id"
+      ],
+      "target": "booking.bookings",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "tariff.tariff_rates",
+      "columns": [
+        "tariff_id"
+      ],
+      "target": "tariff.tariffs",
+      "targetColumns": [
+        "id"
+      ]
+    },
+    {
+      "source": "tariff.tariffs",
+      "columns": [
+        "tariff_type_id"
+      ],
+      "target": "tariff.tariff_types",
+      "targetColumns": [
+        "id"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "name": "access.v_access_decision_context_v1",
+      "dependencies": [
+        "booking.v_access_active_booking_v1",
+        "client.v_access_vehicle_identity_v1",
+        "contract.v_access_active_contract_by_client_v1",
+        "payment.v_access_financial_clearance_v1",
+        "session.v_access_active_session_v1"
+      ]
+    },
+    {
+      "name": "booking.v_access_active_booking_v1",
+      "dependencies": [
+        "booking.bookings"
+      ]
+    },
+    {
+      "name": "client.v_access_vehicle_identity_v1",
+      "dependencies": [
+        "client.clients",
+        "client.vehicles"
+      ]
+    },
+    {
+      "name": "contract.v_access_active_contract_by_client_v1",
+      "dependencies": [
+        "contract.v_access_active_contract_by_client"
+      ]
+    },
+    {
+      "name": "contract.v_access_active_contract_by_client",
+      "dependencies": [
+        "contract.v_contract_current_state"
+      ]
+    },
+    {
+      "name": "contract.v_contract_current_state",
+      "dependencies": [
+        "contract.contract_signing_attempts",
+        "contract.contracts"
+      ]
+    },
+    {
+      "name": "facility.v_access_point_v1",
+      "dependencies": [
+        "facility.access_points",
+        "facility.operational_statuses"
+      ]
+    },
+    {
+      "name": "facility.v_booking_inventory_v1",
+      "dependencies": [
+        "facility.operational_statuses",
+        "facility.parking_places",
+        "facility.sectors"
+      ]
+    },
+    {
+      "name": "payment.v_access_financial_clearance_v1",
+      "dependencies": [
+        "payment.debts"
+      ]
+    },
+    {
+      "name": "report.v_access_activity_v1",
+      "dependencies": [
+        "access.access_logs"
+      ]
+    },
+    {
+      "name": "session.v_access_active_session_v1",
+      "dependencies": [
+        "session.parking_sessions"
+      ]
+    }
+  ],
+  "logicalIds": [
+    {
+      "source": "access.access_logs.access_point_id",
+      "sourceOwner": "Access",
+      "target": "facility.access_points / Facility",
+      "kind": "historical",
+      "indexed": true,
+      "lifecycle": "append-only; сохраняется после деактивации target"
+    },
+    {
+      "source": "access.access_logs.parking_session_id",
+      "sourceOwner": "Access",
+      "target": "session.parking_sessions / Session",
+      "kind": "historical",
+      "indexed": true,
+      "lifecycle": "append-only; сохраняется после деактивации target"
+    },
+    {
+      "source": "access.access_logs.vehicle_id",
+      "sourceOwner": "Access",
+      "target": "client.vehicles / Customer",
+      "kind": "historical",
+      "indexed": true,
+      "lifecycle": "append-only; сохраняется после деактивации target"
+    },
+    {
+      "source": "auth.client_accounts.client_id",
+      "sourceOwner": "Customer",
+      "target": "client.clients / Customer",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "auth.client_accounts.provider_subject_id",
+      "sourceOwner": "Customer",
+      "target": "внешний IdP / External",
+      "kind": "external",
+      "indexed": true,
+      "lifecycle": "immutable; scoped UNIQUE; сверка контракта"
+    },
+    {
+      "source": "auth.employee_accounts.employee_id",
+      "sourceOwner": "Employee",
+      "target": "employee.employees / Employee",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "booking.booking_status_history.changed_by_client_id",
+      "sourceOwner": "Booking",
+      "target": "client.clients / Customer",
+      "kind": "historical",
+      "indexed": true,
+      "lifecycle": "append-only; сохраняется после деактивации target"
+    },
+    {
+      "source": "booking.booking_status_history.changed_by_employee_id",
+      "sourceOwner": "Booking",
+      "target": "employee.employees / Employee",
+      "kind": "historical",
+      "indexed": true,
+      "lifecycle": "append-only; сохраняется после деактивации target"
+    },
+    {
+      "source": "booking.bookings.contract_id",
+      "sourceOwner": "Booking",
+      "target": "contract.contracts / Contract",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "booking.bookings.parking_place_id",
+      "sourceOwner": "Booking",
+      "target": "facility.parking_places / Facility",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "booking.bookings.tariff_id",
+      "sourceOwner": "Booking",
+      "target": "tariff.tariffs / Tariff",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "booking.bookings.vehicle_id",
+      "sourceOwner": "Booking",
+      "target": "client.vehicles / Customer",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "client.payment_settings.external_payer_id",
+      "sourceOwner": "Customer",
+      "target": "внешний платежный профиль / External",
+      "kind": "external",
+      "indexed": true,
+      "lifecycle": "immutable; scoped UNIQUE; сверка контракта"
+    },
+    {
+      "source": "client.vehicles.vehicle_type_id",
+      "sourceOwner": "Customer",
+      "target": "facility.vehicle_types / Facility",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "contract.contract_inbox_events.external_event_id",
+      "sourceOwner": "Contract",
+      "target": "внешнее событие ЭДО / External",
+      "kind": "external",
+      "indexed": true,
+      "lifecycle": "immutable; scoped UNIQUE; сверка контракта"
+    },
+    {
+      "source": "contract.contract_lifecycle_status_history.source_event_id",
+      "sourceOwner": "Contract",
+      "target": "внешнее событие / External",
+      "kind": "external",
+      "indexed": true,
+      "lifecycle": "immutable; scoped UNIQUE; сверка контракта"
+    },
+    {
+      "source": "contract.contract_lifecycle_status_history.transition_id",
+      "sourceOwner": "Contract",
+      "target": "справочник переходов Contract / Contract",
+      "kind": "transition",
+      "indexed": true,
+      "lifecycle": "закрытый набор/CHECK; история append-only"
+    },
+    {
+      "source": "contract.contract_signing_attempts.edo_document_id",
+      "sourceOwner": "Contract",
+      "target": "внешний документ ЭДО / External",
+      "kind": "external",
+      "indexed": true,
+      "lifecycle": "immutable; scoped UNIQUE; сверка контракта"
+    },
+    {
+      "source": "contract.contract_signing_status_history.source_event_id",
+      "sourceOwner": "Contract",
+      "target": "внешнее событие / External",
+      "kind": "external",
+      "indexed": true,
+      "lifecycle": "immutable; scoped UNIQUE; сверка контракта"
+    },
+    {
+      "source": "contract.contract_signing_status_history.transition_id",
+      "sourceOwner": "Contract",
+      "target": "справочник переходов Contract / Contract",
+      "kind": "transition",
+      "indexed": true,
+      "lifecycle": "закрытый набор/CHECK; история append-only"
+    },
+    {
+      "source": "contract.contracts.current_signing_attempt_id",
+      "sourceOwner": "Contract",
+      "target": "contract.contract_signing_attempts / Contract",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "facility.parking_places.override_tariff_id",
+      "sourceOwner": "Facility",
+      "target": "tariff.tariffs / Tariff",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "facility.zone_type_tariffs.tariff_id",
+      "sourceOwner": "Facility",
+      "target": "tariff.tariffs / Tariff",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "integration.outbox_events.aggregate_id",
+      "sourceOwner": "Integration Infrastructure",
+      "target": "aggregate_type задает агрегат / dynamic",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "notification.notifications.client_id",
+      "sourceOwner": "Notification",
+      "target": "client.clients / Customer",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "notification.notifications.initiator_employee_id",
+      "sourceOwner": "Notification",
+      "target": "employee.employees / Employee",
+      "kind": "historical",
+      "indexed": true,
+      "lifecycle": "append-only; сохраняется после деактивации target"
+    },
+    {
+      "source": "notification.notifications.subject_id",
+      "sourceOwner": "Notification",
+      "target": "subject_type задает агрегат / Polymorphic",
+      "kind": "polymorphic",
+      "indexed": true,
+      "lifecycle": "парный CHECK; target без hard delete; verify-data.sql"
+    },
+    {
+      "source": "payment.debts.client_id",
+      "sourceOwner": "Payment",
+      "target": "client.clients / Customer",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "payment.invoices.booking_id",
+      "sourceOwner": "Payment",
+      "target": "booking.bookings / Booking",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "payment.invoices.contract_id",
+      "sourceOwner": "Payment",
+      "target": "contract.contracts / Contract",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "payment.payments.provider_id",
+      "sourceOwner": "Payment",
+      "target": "внешняя операция PSP / External",
+      "kind": "external",
+      "indexed": true,
+      "lifecycle": "immutable; scoped UNIQUE; сверка контракта"
+    },
+    {
+      "source": "payment.refunds.refund_provider_id",
+      "sourceOwner": "Payment",
+      "target": "внешний возврат PSP / External",
+      "kind": "external",
+      "indexed": true,
+      "lifecycle": "immutable; scoped UNIQUE; сверка контракта"
+    },
+    {
+      "source": "pii.benefit_documents.benefit_category_id",
+      "sourceOwner": "Customer",
+      "target": "client.benefit_categories / Customer",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "pii.benefit_documents.client_id",
+      "sourceOwner": "Customer",
+      "target": "client.clients / Customer",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "pii.passport_data.client_id",
+      "sourceOwner": "Customer",
+      "target": "client.clients / Customer",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "support.appeals.client_id",
+      "sourceOwner": "Support",
+      "target": "client.clients / Customer",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    },
+    {
+      "source": "support.appeals.employee_id",
+      "sourceOwner": "Support",
+      "target": "employee.employees / Employee",
+      "kind": "historical",
+      "indexed": true,
+      "lifecycle": "append-only; сохраняется после деактивации target"
+    },
+    {
+      "source": "support.appeals.subject_id",
+      "sourceOwner": "Support",
+      "target": "subject_type задает агрегат / Polymorphic",
+      "kind": "polymorphic",
+      "indexed": true,
+      "lifecycle": "парный CHECK; target без hard delete; verify-data.sql"
+    },
+    {
+      "source": "tariff.tariffs.benefit_category_id",
+      "sourceOwner": "Tariff",
+      "target": "client.benefit_categories / Customer",
+      "kind": "logical",
+      "indexed": true,
+      "lifecycle": "target status/tombstone, без hard delete; сироты — verify-data.sql"
+    }
+  ]
+}
