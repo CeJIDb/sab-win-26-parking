@@ -23,6 +23,17 @@ PWSH="/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
 
 play_paplay() {
   command -v paplay >/dev/null 2>&1 || return 1
+
+  # Codex hooks can run without the desktop session variables. Reconnect to
+  # the current user's PulseAudio socket when it is available.
+  local runtime_dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+  if [ -z "${XDG_RUNTIME_DIR:-}" ] && [ -d "$runtime_dir" ]; then
+    export XDG_RUNTIME_DIR="$runtime_dir"
+  fi
+  if [ -z "${PULSE_SERVER:-}" ] && [ -S "$runtime_dir/pulse/native" ]; then
+    export PULSE_SERVER="unix:$runtime_dir/pulse/native"
+  fi
+
   case "$mode" in
     stop)   paplay --volume="$VOLUME" "$LINUX_STOP"   2>/dev/null ;;
     notify) paplay --volume="$VOLUME" "$LINUX_NOTIFY" 2>/dev/null ;;
