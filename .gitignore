@@ -11,6 +11,10 @@ __pycache__/
 # Node
 node_modules/
 
+# Repository-managed binary tools and verification renders
+.cache/drawio/
+.cache/drawio-render-check/
+
 # Local npm pack artifacts
 skillsmp-mcp-server-1.0.0.tgz
 
