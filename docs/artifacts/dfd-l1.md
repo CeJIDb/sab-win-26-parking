@@ -28,21 +28,21 @@ DFD Level 1 декомпозирует центральный процесс «�
 - Этап проекта: Этап 5. Техническое проектирование решения. Интеграции
 - Тип артефакта: DFD Level 1 (декомпозиция)
 - Каноничный источник: этот Markdown-документ, включая словарь потоков и трассировочные таблицы.
-- Визуальное приложение: [JPG](assets/dfd-l1.jpg) и [исходник draw.io](assets/dfd-l1.drawio) отражают предыдущую редакцию диаграммы. До отдельного обновления визуального приложения при расхождении побеждает Markdown.
+- Визуальное приложение: [JPG](assets/dfd-l1.jpg) и [исходник draw.io](assets/dfd-l1.drawio) синхронизированы с модульной картой и правилами владения.
 - Сопутствующие источники:
   - [C4 L3 — Component](../architecture/c4/c4-diagrams.md) — 20 компонентов и 10 внешних систем (1:1)
   - [ERD нормализованная модель](../architecture/database/erd/erd-normalized-er-model.md) — таблицы внутри единой БД, сгруппированные по агрегатам
   - [ADR-003: Модульный монолит](../architecture/adr/adr-003-modular-monolith.md) — единая PostgreSQL для основного процесса (инвариант 5)
   - [ADR-005: Стратегия чтения данных Access Control](../architecture/adr/adr-005-access-control-direct-db-read.md) — прямое чтение чужих агрегатов через именованные SQL view
-  - [ADR-006: Расчет доступности ПМ при бронировании](../architecture/adr/adr-006-facility-availability-read.md) — Booking сам считает «свободно на интервал»: свой `bookings` плюс инвентарь Facility через `v_booking_inventory`
+  - [ADR-006: Расчет доступности ПМ при бронировании](../architecture/adr/adr-006-facility-availability-read.md) — Booking сам считает «свободно на интервал»: свой `bookings` плюс инвентарь Facility через `v_booking_inventory_v1`
   - [Контекстная диаграмма (DFD L0)](context-diagram.md) — внешние потоки для балансировки (акторы остаются на L0)
 - Статус: рабочая версия
 
 ## Диаграмма
 
-![DFD Level 1 — визуальное приложение предыдущей редакции](assets/dfd-l1.jpg)
+![DFD Level 1](assets/dfd-l1.jpg)
 
-Редактируемый источник визуального приложения — [draw.io (`dfd-l1.drawio`)](assets/dfd-l1.drawio). В текущем изменении визуальные файлы не обновлялись; независимый от транспорта поток подтверждения полной оплаты и уточненный состав проверки доступа зафиксированы в каноничном словаре ниже.
+Редактируемый источник визуального приложения — [draw.io (`dfd-l1.drawio`)](assets/dfd-l1.drawio). Источник и JPG-экспорт обновлены вместе; каноничный словарь ниже уточняет семантику каждого потока.
 
 ## Текстовое описание
 
@@ -56,7 +56,9 @@ DFD Level 1 декомпозирует центральный процесс «�
 - Сплошная фиолетовая стрелка — соединение компонента с собственным адаптером.
 - Пунктирная стрелка — соединение с внешней системой или с БД.
 
-Хранилище показано как один узел `PostgreSQL [Container]` с описанием «Клиенты, брони, сессии, договоры», а не как 11 отдельных D1–D11: физически это одна PostgreSQL ([ADR-003 инв. 5](../architecture/adr/adr-003-modular-monolith.md)), и разделение на агрегаты — атрибут логической модели данных в [ERD](../architecture/database/erd/erd-normalized-er-model.md), а не отдельные хранилища потоков на L1. Принципы владения сохраняются: каждый агрегат в БД пишется только своим владельцем-сервисом; чтения чужих агрегатов допускаются (см. [ADR-005](../architecture/adr/adr-005-access-control-direct-db-read.md)).
+Хранилище показано как один экземпляр PostgreSQL, но не как общий R/W. Каждый модуль пишет только в собственную схему. Межмодульное чтение идет через provider-owned versioned views; композицию выполняет consumer. Consumer-owned snapshots принадлежат потребителю, а projections согласуются eventual.
+
+`Application Service` — слой оркестрации, а не bounded context. Он выполняет use case через публичные модульные интерфейсы в одной локальной ACID-транзакции, передает ID/value objects/snapshots, обеспечивает rollback и атомарную запись outbox. Прямой SQL к чужим базовым таблицам и network-before-commit запрещены; внешний эффект выполняется после commit и при необходимости завершается отдельной транзакцией.
 
 Каждый компонент 1:1 соответствует элементу C4 L3 (см. [таблицу A](#a-компонент--c4-l3-компонент-11-20-строк)). Адаптеры (Payment Adapter, СКУД / LPR Adapter, Display Adapter, Notification Adapter) изолируют детали протоколов внешних систем.
 
@@ -64,28 +66,28 @@ DFD Level 1 декомпозирует центральный процесс «�
 
 ### Компоненты Backend-приложения (20)
 
-| ID  | Имя                     | Назначение (по подписи в JPG)                   | Bounded context |
-| --- | ----------------------- | ----------------------------------------------- | --------------- |
-| P1  | Booking Service         | Бронирования, резервация ПМ                     | Booking         |
-| P2  | Billing Service         | Счета, задолженности, история оплат             | Billing         |
-| P3  | Client Profile Service  | Профиль клиента, паспортные данные              | Identity        |
-| P4  | Access Control Service  | Авторизация доступа, черный список              | Access Control  |
-| P5  | Session Service         | Жизненный цикл парковочной сессии               | Booking         |
-| P6  | Worker Profile Service  | Профиль сотрудника, права персонала             | Identity        |
-| P7  | Identity / Auth Service | SSO-аутентификация, создание/обновление токенов | Identity        |
-| P8  | Fleet Service           | Управление ТС клиентов и ГРЗ                    | Booking         |
-| P9  | Notification Service    | Формирование и маршрутизация уведомлений        | Notifications   |
-| P10 | Request Service         | Обращения пользователей, инциденты              | Support         |
-| P11 | Tariff Service          | Создание, публикация, архивирование тарифов     | Billing         |
-| P12 | Facility Service        | Секторы, парковочные места, КПП                 | Access Control  |
-| P13 | Analytics Service       | Формирование отчетов и метрик                   | Analytics       |
-| P14 | Contract Service        | Договоры, шаблоны, продление                    | Contracts       |
-| P15 | Payment Service         | Платежи, возвраты, чеки                         | Billing         |
-| P16 | Pricing Service         | Расчет стоимости, скидки, льготы                | Billing         |
-| P17 | СКУД / LPR Adapter      | Интеграция со шлагбаумом и камерами ГРЗ         | Access Control  |
-| P18 | Display Adapter         | Интеграция с информационными табло              | Access Control  |
-| P19 | Payment Adapter         | Интеграция с платежной системой                 | Billing         |
-| P20 | Notification Adapter    | Интеграция с сервисом уведомлений               | Notifications   |
+| ID  | Имя                        | Назначение (по подписи в JPG)                 | Bounded context |
+| --- | -------------------------- | --------------------------------------------- | --------------- |
+| P1  | Booking Service            | Бронирования, резервация ПМ                   | Booking         |
+| P2  | Integration Infrastructure | Демонстрационный outbox без гарантий доставки | —               |
+| P3  | Customer Module            | Клиенты, организации, ТС и ГРЗ                | Customer        |
+| P4  | Access Module              | Решения доступа и операционный аудит          | Access          |
+| P5  | Session Module             | Жизненный цикл парковочной сессии             | Session         |
+| P6  | Employee Module            | Сотрудники и роли                             | Employee        |
+| P7  | Application Service        | Оркестрация use case и локальной транзакции   | —               |
+| P8  | Security Support           | Вспомогательные схемы `auth` и `pii`          | —               |
+| P9  | Notification Module        | Формирование и маршрутизация уведомлений      | Notification    |
+| P10 | Support Module             | Обращения пользователей, инциденты            | Support         |
+| P11 | Tariff Module              | Создание, публикация, архивирование тарифов   | Tariff          |
+| P12 | Facility Module            | Секторы, парковочные места, КПП               | Facility        |
+| P13 | Analytics Module           | Производные витрины и отчеты                  | Analytics       |
+| P14 | Contract Module            | Договоры, шаблоны, продление                  | Contract        |
+| P15 | Payment Module             | Счета, платежи, долги, возвраты и чеки        | Payment         |
+| P16 | Calculation Module         | Расчет стоимости, скидки, льготы              | Calculation     |
+| P17 | SkudAdapter                | Интеграция со шлагбаумом и камерами ГРЗ       | SkudAdapter     |
+| P18 | DisplayAdapter             | Интеграция с информационными табло            | DisplayAdapter  |
+| P19 | Payment Adapter            | Интеграция с платежным провайдером            | —               |
+| P20 | Notification Adapter       | Интеграция с провайдером уведомлений          | —               |
 
 ### Хранилище
 
@@ -93,19 +95,19 @@ DFD Level 1 декомпозирует центральный процесс «�
 
 | Агрегат                 | Владелец-сервис (W) | Ключевые ERD-таблицы                                                                                                                                |
 | ----------------------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Доступ                  | P4                  | access_logs, access_points                                                                                                                          |
+| Доступ                  | P4                  | `access.access_logs`                                                                                                                                |
 | Бронирование            | P1                  | bookings, booking_status_history                                                                                                                    |
 | Парковочная сессия      | P5                  | parking_sessions                                                                                                                                    |
 | Тариф                   | P11                 | tariffs, tariff_types, tariff_rates, zone_type_tariffs                                                                                              |
-| Платеж                  | P15 / P2            | payments, invoices, payment_methods, receipts, refunds, debts                                                                                       |
+| Платеж                  | P15                 | payments, invoices, payment_methods, receipts, refunds, debts                                                                                       |
 | Договор                 | P14                 | contracts, contract_templates, contract_signing_attempts, contract_signing_status_history, contract_lifecycle_status_history, contract_inbox_events |
-| Клиент                  | P3 / P8             | clients, client_accounts, vehicles, vehicle_types, passport_data                                                                                    |
+| Клиент                  | P3                  | clients, client_accounts, vehicles, vehicle_types, organizations                                                                                    |
 | Сотрудник               | P6                  | employees, employee_roles, employee_accounts                                                                                                        |
-| Инфраструктура парковки | P12                 | parkings, sectors, parking_places, parking_schedules                                                                                                |
-| Уведомление             | P9                  | notifications, notification_templates, outbox_events                                                                                                |
+| Инфраструктура парковки | P12                 | parkings, sectors, parking_places, parking_schedules, `access_points`                                                                               |
+| Уведомление             | P9                  | notifications, notification_templates                                                                                                               |
 | Обращение               | P10                 | appeals                                                                                                                                             |
 
-> **Чтение чужих агрегатов** разрешено только через именованные SQL view; запись в чужие таблицы запрещена. Контракт чтения для горячего пути allow/deny на КПП зафиксирован в [ADR-005](../architecture/adr/adr-005-access-control-direct-db-read.md), для расчета доступности при бронировании — в [ADR-006](../architecture/adr/adr-006-facility-availability-read.md).
+`integration.outbox_events` принадлежит Integration Infrastructure и показан как демонстрационный объект без гарантий доставки. Зарегистрированные межконтекстные FK `Contract → Customer` и `Session → Booking` используют `RESTRICT`; остальные связи передаются как logical ID.
 
 ### Внешние системы (10)
 
@@ -128,19 +130,19 @@ DFD Level 1 декомпозирует центральный процесс «�
 
 ### 1. Бронирование и оплата
 
-P7 (Identity / Auth Service) проверяет учетные данные через SSO (E6) и получает токен (`E6 → P7`); токен передается в P3 (Client Profile Service) для контекста сессии. P1 (Booking Service) получает параметры брони от пользователя, читает из БД справочники для валидации (`ТС, ПМ, договор, тариф`) и передает параметры в P16 (Pricing Service: «Параметры бронирования» / «Стоимость»). P1 сам считает доступность на нужный интервал по [ADR-006](../architecture/adr/adr-006-facility-availability-read.md): соединяет свой агрегат `bookings` с инвентарем мест P12 (`parking_places`, `sectors`, `zone_types`, `zone_type_vehicle_types`, `operational_statuses`), который читает через именованный read-only SQL view `v_booking_inventory` (паттерн consumer-owned view, симметричен ADR-005). После подтверждения P1 пишет бронь в свой агрегат (`Бронирование, событие` → DB) — этот write и есть резервирование; отдельная команда P12 не нужна, поле «Зарезервировано» в `parking_places` не материализуется ([ERD `parking_places`](../architecture/database/erd/erd-normalized-er-model.md#parking_places)). P12 для P18 (табло) и E15 (сайт-визитка) продолжает отдавать «свободно сейчас» на собственных данных (`is_occupied + operational_status`) — это другая по семантике задача, и она `bookings` не требует.
+P7 (`Application Service`) получает аутентифицированный контекст из вспомогательной схемы `auth` и координирует бронирование через публичные интерфейсы P3 Customer, P12 Facility, P11 Tariff, P16 Calculation и P1 Booking. Инвентарь Facility читается через provider-owned versioned view; P1 выполняет consumer composition со своими бронированиями. Запись Booking и outbox атомарна, прямой SQL к базовым таблицам Facility запрещен. Платежный запрос инициируется только после commit.
 
 P1 передает «Сумма к оплате» в P15 (Payment Service). P15 формирует платежное поручение и отправляет его через P19 (Payment Adapter) во внешнюю Платежную систему (E7: «Платеж, возврат» / «Статус платежа, статус возврата, чек»). P15 сохраняет результат в БД (`Счет, платеж, чек, возврат, метод платежа, событие`) и возвращает `Статус платежа` в P4 (для горячего пути на КПП — UC-12.6 ветка 3а). При подтверждении полной оплаты долгосрочного договора P15 передает P14 независимый от транспорта поток «Подтверждение полной оплаты» (S10). Поток не задает REST, очередь или внутрипроцессный вызов и не присваивает статус «Активен» напрямую. Автоуведомления и обновления жизненного цикла после оплаты опираются на доменные события: P1, P15, P5, P14, P2 пишут события в `outbox_events` в одной транзакции с записью своего агрегата ([ADR-003](../architecture/adr/adr-003-modular-monolith.md) инв. 4), а P9 и P1 обрабатывают относящиеся к ним события. P9 (Notification Service) формирует задание для P20 (Notification Adapter), который отправляет SMS / push / email через E8. Транспорт S10 на L1 намеренно не выбран и не выводится из механики уведомлений или жизненного цикла бронирования.
 
 ### 2. Контроль доступа на КПП
 
-E10 (СКУД / LPR) передает событие въезда/выезда в P17 (СКУД / LPR Adapter: «Команда шлагбаума» / «Событие въезд/выезд»), а тот — в P4 (Access Control Service). По [ADR-005](../architecture/adr/adr-005-access-control-direct-db-read.md) P4 за один SQL-запрос читает из общей БД политику доступа: `ТС, бронирование, профиль клиента, платеж, долг, договор`. Договор может участвовать в положительном решении только при значении «Активен» атрибута `статусЖизненногоЦикла` и незаполненной `датаАрхивирования`; остальные статусы жизненного цикла и архивная отметка дают `deny`, а `статусПодписания` сам по себе не дает доступ. Для краткосрочного бронирования на выезде дельта к оплате — функция от текущей длительности активной парковочной сессии (UC-12.6 ветка 3а): P4 синхронно получает от P15 «Статус платежа» и опирается на P5 (Session Service), которому делегирована длительность активной ПС. P5 передает «Длительность ПС» в P16 (Pricing Service) и получает стоимость, P5 же шлет в P12 «Занятость ПМ» при открытии и закрытии сессии (UC-12.4 / UC-12.8) и пишет ПС в БД (`ПС, событие`).
+E10 (СКУД / LPR) передает событие в P17 SkudAdapter, затем P7 Application Service оркестрирует публичные интерфейсы Access, Session, Booking, Customer, Contract, Payment и Calculation. Access компонует provider-owned versioned views и пишет решение с операционным аудитом в `access`; `access_points` остается у Facility. Изменения Session, Booking и Facility фиксируются в одной локальной транзакции либо откатываются вместе. Команда шлагбауму и обновление табло выполняются только после commit; результат внешнего эффекта при необходимости фиксируется отдельным commit.
 
 P4 на въезде дает команду P5 открыть парковочную сессию (`Событие въезд/выезд`), пишет в свой агрегат `Доступ, событие` и возвращает решение в P17 (`Команда шлагбаума`); на табло — через P18 (`Сообщение для отображения`). P5, в свою очередь, шлет «Событие въезд/выезд» в P1, чтобы Booking перевел бронь в соответствующий статус. Ручные решения охранника КПП поступают в P4 через UI рабочего места и на L1 не показаны как отдельный поток.
 
 ### 3. Договор и биллинг
 
-P14 (Contract Service) формирует договор по входящим данным и шаблонам, при необходимости читает из БД профиль клиента (`Профиль клиента`), пишет договор, попытки подписания, входящие события и две истории состояний в БД (`Договор, событие`) и отправляет договор на подпись контрагенту через ЭДО (E12: «Договор на подпись» / «Подписанный договор»). События ЭДО меняют статус текущей попытки подписания, но не присваивают договору статус «Активен». P14 отдельно проверяет условия активации после подтверждения полной оплаты от P15 (S10), события подписания, наступления даты начала или снятия блокировки. P2 (Billing Service) выступает единой точкой интеграции с 1С (E13: «Платеж, возврат, долг»): агрегирует данные оплат, парковочных сессий, клиентов и финансовых данных договоров, формирует одну сводную выгрузку в 1С и принимает мастер-данные (справочники, реквизиты, акты сверки) одной стрелкой. Это сохраняет единую точку интеграции и согласуется с C4 L3.
+P14 Contract формирует договор и владеет его lifecycle; связь с P3 Customer защищена зарегистрированным межконтекстным FK `RESTRICT`. P15 Payment владеет всей финансовой моделью и формирует данные для 1С. Вызовы ЭДО и 1С выполняются после локального commit; полученный результат обрабатывается отдельной завершающей транзакцией.
 
 ### 4. Аналитика и отчетность
 
@@ -148,7 +150,7 @@ P13 (Analytics Service) читает из БД сырые данные по аг
 
 ## Словарь потоков данных
 
-Словарь фиксирует каноничную логическую модель. Большинство подписей совпадает с визуальным приложением предыдущей редакции; S10 и уточнение D10 добавлены только в Markdown и будут перенесены в визуальное приложение отдельно. Префиксы ID:
+Словарь фиксирует каноничную логическую модель и семантику подписей визуального приложения. Префиксы ID:
 
 - `F##` — внешние потоки (компонент ↔ внешняя система).
 - `A##` — фиолетовые потоки «компонент ↔ собственный адаптер».
@@ -205,75 +207,75 @@ P13 (Analytics Service) читает из БД сырые данные по аг
 
 ### D. Компоненты ↔ PostgreSQL
 
-| ID  | Сторона компонента  | Подпись на JPG                                           | Семантика                                                                                                   |
-| --- | ------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| D01 | P3 Client Profile   | Профиль клиента                                          | W: профиль клиента и паспортные данные                                                                      |
-| D02 | P2 Billing          | Платеж, возврат, долг                                    | W: счета, задолженности                                                                                     |
-| D03 | P14 Contract        | Профиль клиента                                          | R: чтение клиентских данных                                                                                 |
-| D04 | P14 Contract        | Договор, событие                                         | W: договоры + outbox-событие                                                                                |
-| D05 | P19 Payment Adapter | Счет, платеж, чек, возврат, метод платежа                | W: транзакции платежного провайдера                                                                         |
-| D06 | P15 Payment Service | Счет, платеж, чек, возврат, метод платежа, событие       | W: платежи и outbox-событие                                                                                 |
-| D07 | P1 Booking          | ТС, ПМ, договор, тариф                                   | R: справочники для валидации брони                                                                          |
-| D08 | P1 Booking          | Бронирование, событие                                    | W: брони и outbox-событие                                                                                   |
-| D09 | P5 Session          | ПС, событие                                              | W: парковочные сессии и outbox-событие                                                                      |
-| D10 | P4 Access Control   | ТС, бронирование, профиль клиента, платеж, долг, договор | R: политика доступа через `v_access_*`; договор только со статусом «Активен» без архивной отметки (ADR-005) |
-| D11 | P4 Access Control   | Доступ, событие                                          | W: `access_logs` + outbox-событие                                                                           |
-| D12 | P12 Facility        | Парковка, КПП, сектор, ПМ                                | W: инфраструктура парковки                                                                                  |
-| D13 | P6 Worker Profile   | Профиль сотрудника                                       | W: профили сотрудников                                                                                      |
-| D14 | P11 Tariff          | Тариф                                                    | W: тарифы                                                                                                   |
-| D15 | P8 Fleet            | ТС                                                       | W: ТС клиентов и ГРЗ                                                                                        |
-| D16 | P9 Notification     | Уведомление, статус события                              | W: уведомления и история доставки                                                                           |
-| D17 | P9 Notification     | Событие                                                  | R: чтение outbox-событий                                                                                    |
-| D18 | P10 Request         | Обращение                                                | W: обращения пользователей                                                                                  |
-| D19 | P13 Analytics       | Событие                                                  | R: чтение событий для витрин                                                                                |
-| D20 | P13 Analytics       | Отчет                                                    | W: витрины в схеме `report`                                                                                 |
+| ID  | Сторона компонента  | Подпись на JPG                                           | Семантика                                                                                      |
+| --- | ------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| D01 | P3 Customer         | Клиент, организация, ТС                                  | W: модель клиента в схеме `client`                                                             |
+| D02 | P2 Integration      | Outbox-событие                                           | W: демонстрационный `integration.outbox_events`; гарантии доставки не заявлены                 |
+| D03 | P14 Contract        | Профиль клиента                                          | R: чтение клиентских данных                                                                    |
+| D04 | P14 Contract        | Договор, событие                                         | W: договоры + outbox-событие                                                                   |
+| D05 | P19 Payment Adapter | Ответ платежного провайдера                              | Без прямой записи: результат возвращается публичному интерфейсу Payment после внешнего эффекта |
+| D06 | P15 Payment Service | Счет, платеж, чек, возврат, метод платежа, событие       | W: платежи и outbox-событие                                                                    |
+| D07 | P1 Booking          | ТС, ПМ, договор, тариф                                   | R: справочники для валидации брони                                                             |
+| D08 | P1 Booking          | Бронирование, событие                                    | W: брони и outbox-событие                                                                      |
+| D09 | P5 Session          | ПС, событие                                              | W: парковочные сессии и outbox-событие                                                         |
+| D10 | P4 Access           | ТС, бронирование, профиль клиента, платеж, долг, договор | R: provider-owned versioned views; consumer composition в Access                               |
+| D11 | P4 Access           | Доступ, событие                                          | W: `access.access_logs` + атомарная outbox-запись                                              |
+| D12 | P12 Facility        | Парковка, КПП, сектор, ПМ                                | W: инфраструктура парковки, включая `access_points`                                            |
+| D13 | P6 Worker Profile   | Профиль сотрудника                                       | W: профили сотрудников                                                                         |
+| D14 | P11 Tariff          | Тариф                                                    | W: тарифы                                                                                      |
+| D15 | P3 Customer         | ТС                                                       | W: ТС клиентов и ГРЗ в схеме `client`                                                          |
+| D16 | P9 Notification     | Уведомление, статус события                              | W: уведомления и история доставки                                                              |
+| D17 | P9 Notification     | Событие                                                  | R: чтение outbox-событий                                                                       |
+| D18 | P10 Request         | Обращение                                                | W: обращения пользователей                                                                     |
+| D19 | P13 Analytics       | Событие                                                  | R: чтение событий для витрин                                                                   |
+| D20 | P13 Analytics       | Отчет                                                    | W: витрины в схеме `report`                                                                    |
 
 ## Трассировка и балансировка
 
 ### A. Компонент → C4 L3 компонент (1:1, 20 строк)
 
-| Компонент DFD L1            | C4 L3 компонент         |
-| --------------------------- | ----------------------- |
-| P1. Booking Service         | Booking Service         |
-| P2. Billing Service         | Billing Service         |
-| P3. Client Profile Service  | Client Profile Service  |
-| P4. Access Control Service  | Access Control Service  |
-| P5. Session Service         | Session Service         |
-| P6. Worker Profile Service  | Worker Profile Service  |
-| P7. Identity / Auth Service | Identity / Auth Service |
-| P8. Fleet Service           | Fleet Service           |
-| P9. Notification Service    | Notification Service    |
-| P10. Request Service        | Request Service         |
-| P11. Tariff Service         | Tariff Service          |
-| P12. Facility Service       | Facility Service        |
-| P13. Analytics Service      | Analytics Service       |
-| P14. Contract Service       | Contract Service        |
-| P15. Payment Service        | Payment Service         |
-| P16. Pricing Service        | Pricing Service         |
-| P17. СКУД / LPR Adapter     | СКУД / LPR Adapter      |
-| P18. Display Adapter        | Display Adapter         |
-| P19. Payment Adapter        | Payment Adapter         |
-| P20. Notification Adapter   | Notification Adapter    |
+| Компонент DFD L1               | C4 L3 компонент            |
+| ------------------------------ | -------------------------- |
+| P1. Booking Service            | Booking Service            |
+| P2. Integration Infrastructure | Integration Infrastructure |
+| P3. Customer Module            | Customer Module            |
+| P4. Access Module              | Access Module              |
+| P5. Session Module             | Session Module             |
+| P6. Employee Module            | Employee Module            |
+| P7. Application Service        | Application Service        |
+| P8. Security Support           | Security Support           |
+| P9. Notification Service       | Notification Service       |
+| P10. Request Service           | Request Service            |
+| P11. Tariff Service            | Tariff Service             |
+| P12. Facility Service          | Facility Service           |
+| P13. Analytics Service         | Analytics Service          |
+| P14. Contract Service          | Contract Service           |
+| P15. Payment Service           | Payment Service            |
+| P16. Pricing Service           | Pricing Service            |
+| P17. СКУД / LPR Adapter        | СКУД / LPR Adapter         |
+| P18. Display Adapter           | Display Adapter            |
+| P19. Payment Adapter           | Payment Adapter            |
+| P20. Notification Adapter      | Notification Adapter       |
 
 ### B. Хранилище DB → ERD-таблицы по агрегатам
 
 На L1 хранилище одно — `PostgreSQL [Container]`. Логические агрегаты и владельцы записи:
 
-| Агрегат                 | Владелец-сервис (W)               | ERD-таблицы                                                                                                                                                                                 |
-| ----------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Доступ                  | P4                                | access_logs, access_points                                                                                                                                                                  |
-| Бронирование            | P1                                | bookings, booking_status_history                                                                                                                                                            |
-| Парковочная сессия      | P5                                | parking_sessions                                                                                                                                                                            |
-| Тариф                   | P11                               | tariffs, tariff_types, tariff_rates, zone_type_tariffs                                                                                                                                      |
-| Платеж                  | P15 (W) / P2 (W: invoices, debts) | payments, invoices, payment_methods, receipts, refunds, debts                                                                                                                               |
-| Договор                 | P14                               | contracts, contract_templates, contract_signing_attempts, contract_signing_status_history, contract_lifecycle_status_history, contract_inbox_events, agreement_types, agreements            |
-| Клиент                  | P3 / P8 (vehicles)                | clients, client_accounts, vehicles, vehicle_types, organizations, organization_bank_accounts, passport_data, benefit_documents, benefit_categories, notification_settings, payment_settings |
-| Сотрудник               | P6                                | employees, employee_roles, employee_accounts                                                                                                                                                |
-| Инфраструктура парковки | P12                               | parkings, parking_types, parking_schedules, sectors, zone_types, zone_type_vehicle_types, parking_places, operational_statuses                                                              |
-| Уведомление             | P9                                | notifications, notification_templates, outbox_events                                                                                                                                        |
-| Обращение               | P10                               | appeals                                                                                                                                                                                     |
+| Агрегат                 | Владелец-сервис (W) | ERD-таблицы                                                                                                                                                                      |
+| ----------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Доступ                  | P4                  | `access.access_logs`                                                                                                                                                             |
+| Бронирование            | P1                  | bookings, booking_status_history                                                                                                                                                 |
+| Парковочная сессия      | P5                  | parking_sessions                                                                                                                                                                 |
+| Тариф                   | P11                 | tariffs, tariff_types, tariff_rates, zone_type_tariffs                                                                                                                           |
+| Платеж                  | P15                 | payments, invoices, payment_methods, receipts, refunds, debts                                                                                                                    |
+| Договор                 | P14                 | contracts, contract_templates, contract_signing_attempts, contract_signing_status_history, contract_lifecycle_status_history, contract_inbox_events, agreement_types, agreements |
+| Клиент                  | P3                  | clients, client_accounts, vehicles, vehicle_types, organizations, organization_bank_accounts, benefit_documents, benefit_categories, notification_settings, payment_settings     |
+| Сотрудник               | P6                  | employees, employee_roles, employee_accounts                                                                                                                                     |
+| Инфраструктура парковки | P12                 | parkings, parking_types, parking_schedules, sectors, zone_types, zone_type_vehicle_types, parking_places, operational_statuses, access_points                                    |
+| Уведомление             | P9                  | notifications, notification_templates                                                                                                                                            |
+| Обращение               | P10                 | appeals                                                                                                                                                                          |
 
-> **Right to write.** В пределах одной БД каждая таблица пишется только своим владельцем-сервисом. Чтения чужих агрегатов — только через именованные SQL view (`v_access_*` для P4 — [ADR-005](../architecture/adr/adr-005-access-control-direct-db-read.md); `v_booking_inventory` для P1 — [ADR-006](../architecture/adr/adr-006-facility-availability-read.md)). P13 Analytics Service выполняет сквозное чтение всех таблиц в режиме read-only для построения витрин в схеме `report`.
+> **Right to write.** Каждая таблица пишется только своим модулем-владельцем. Provider владеет versioned view, consumer выполняет композицию и владеет своими snapshots. Analytics получает read-контракты и пишет только eventual projections в `report`; прямое сквозное чтение базовых таблиц не является публичным контрактом.
 
 ### C. Балансировка с L0: delta-таблица
 
@@ -316,7 +318,7 @@ P13 (Analytics Service) читает из БД сырые данные по аг
 | S10 P15 → P14 (Подтверждение полной оплаты)                            | Payment сообщает о выполнении финансового условия; Contract Service самостоятельно проверяет подпись, дату, срок и блокировки. Транспорт на L1 не фиксируется                                                                                           |
 | A05 P4 → P18 (Сообщение для отображения)                               | Access Control шлет статус допуска на табло через адаптер                                                                                                                                                                                               |
 | A06 P12 → P18 (Количество свободных ПМ)                                | Facility публикует «свободно сейчас» на табло КПП                                                                                                                                                                                                       |
-| D07 DB → P1 (ТС, ПМ, договор, тариф)                                   | Прямое read-only чтение справочников через view (`v_booking_inventory` и др.) для расчета доступности на интервал — [ADR-006](../architecture/adr/adr-006-facility-availability-read.md)                                                                |
+| D07 DB → P1 (ТС, ПМ, договор, тариф)                                   | Прямое read-only чтение справочников через view (`v_booking_inventory_v1` и др.) для расчета доступности на интервал — [ADR-006](../architecture/adr/adr-006-facility-availability-read.md)                                                             |
 | D10 DB → P4 (ТС, бронирование, профиль клиента, платеж, долг, договор) | Прямое read-only чтение чужих агрегатов через `v_access_*` для горячего пути allow/deny; договор участвует только при статусе жизненного цикла «Активен» без архивной отметки — [ADR-005](../architecture/adr/adr-005-access-control-direct-db-read.md) |
 
 ## Выводы и решения
@@ -325,7 +327,7 @@ P13 (Analytics Service) читает из БД сырые данные по аг
 - Хранилище показано как один узел `PostgreSQL [Container]` — это согласуется с физической раскладкой [ADR-003](../architecture/adr/adr-003-modular-monolith.md) (одна СУБД для основного процесса). Логические агрегаты сохраняются в [ERD](../architecture/database/erd/erd-normalized-er-model.md) и определяют владельца на запись.
 - Принцип владения данными: каждая таблица пишется только своим владельцем-сервисом. Чтения чужих агрегатов допускаются только через именованные SQL view; для горячего пути allow/deny на КПП стратегия зафиксирована в [ADR-005](../architecture/adr/adr-005-access-control-direct-db-read.md), для расчета доступности при бронировании — в [ADR-006](../architecture/adr/adr-006-facility-availability-read.md).
 - Контроль доступа P4 показан как агрегатор политики: он читает чужие агрегаты (бронь, сессия, ТС, статус, долг, договор) одной стрелкой `DB → P4` (D10) через view (ADR-005) и пишет аудит решения в свой агрегат `access_logs` (D11). Договорное view возвращает только договоры со статусом «Активен» без архивной отметки. Pricing на выезде P4 не дергает напрямую: для краткосрочного бронирования (UC-12.6 ветка 3а) расчет требуемой суммы делегирован владельцу активной ПС — P5 синхронно вызывает P16 (S08) и через S05/A03 закрывает шлагбаум.
-- Владение ПМ (`parking_places`) сохранено за Facility Service. Бронь не материализуется в `parking_places` — она хранится в `bookings` как агрегат P1 (см. [ERD `parking_places`](../architecture/database/erd/erd-normalized-er-model.md#parking_places)). P5 при открытии/закрытии сессии шлет P12 команду на изменение `is_occupied` (S09); P1 на резервирование команд не шлет — write брони в свой агрегат и есть резервирование. Расчет «свободно на интервал» делает сам P1: соединяет свой `bookings` с инвентарем P12 через именованный view `v_booking_inventory` по [ADR-006](../architecture/adr/adr-006-facility-availability-read.md). «Свободно сейчас» для табло (A06) и сайта-визитки (F11) остается у P12 на собственных данных.
+- Владение ПМ (`parking_places`) сохранено за Facility Service. Бронь не материализуется в `parking_places` — она хранится в `bookings` как агрегат P1 (см. [ERD `parking_places`](../architecture/database/erd/erd-normalized-er-model.md#parking_places)). P5 при открытии/закрытии сессии шлет P12 команду на изменение `is_occupied` (S09); P1 на резервирование команд не шлет — write брони в свой агрегат и есть резервирование. Расчет «свободно на интервал» делает сам P1: соединяет свой `bookings` с инвентарем P12 через именованный view `v_booking_inventory_v1` по [ADR-006](../architecture/adr/adr-006-facility-availability-read.md). «Свободно сейчас» для табло (A06) и сайта-визитки (F11) остается у P12 на собственных данных.
 - Автоуведомления и обновления жизненного цикла бронирования реализованы через transactional outbox: P1, P15, P5, P14, P2 пишут событие в `outbox_events` в одной транзакции с записью своего агрегата ([ADR-003](../architecture/adr/adr-003-modular-monolith.md) инв. 4); потребители — P9 (уведомления) и P1 (жизненный цикл бронирования). Запуск проверки активации по полной оплате показан отдельно как S10 без привязки к транспорту; конкретный транспорт — деталь L2.
 - Адаптеры (P17–P20, фиолетовые) изолируют детали внешних протоколов: доменные сервисы общаются с ними на языке предметной области.
 - Акторы (ФЛ, ЮЛ, охранник, управляющий, владелец) исключены из L1: они показаны на DFD L0 и в use case, повторное отображение перегружает диаграмму. Решение зафиксировано в балансировочной таблице.
@@ -336,7 +338,7 @@ P13 (Analytics Service) читает из БД сырые данные по аг
 ## Ограничения и открытые вопросы
 
 - Диаграмма не раскрывает форматы данных, SLA и транспортные протоколы (REST, WebSocket, очередь) — это уровень L2 и integration-диаграмм.
-- Outbox-шины (consumers P9 и P1) и точные read-view (`v_access_*`, `v_booking_inventory`) на L1 не отрисованы как отдельные стрелки — они инкапсулированы в подписи «…, событие» и в стрелки «DB → компонент». Полная развертка — на L2.
+- Outbox-шины (consumers P9 и P1) и точные read-view (`v_access_*`, `v_booking_inventory_v1`) на L1 не отрисованы как отдельные стрелки — они инкапсулированы в подписи «…, событие» и в стрелки «DB → компонент». Полная развертка — на L2.
 - Визуальное приложение пока не содержит S10 и полного состава D10. Каноничная семантика зафиксирована в Markdown; обновление draw.io и JPG выполняется отдельным изменением.
 
 ## Связанные документы
@@ -346,6 +348,6 @@ P13 (Analytics Service) читает из БД сырые данные по аг
 - [ERD нормализованная модель](../architecture/database/erd/erd-normalized-er-model.md) — таблицы внутри единой БД, сгруппированные по агрегатам.
 - [ADR-003: Модульный монолит](../architecture/adr/adr-003-modular-monolith.md) — закрепляет единую PostgreSQL как одно хранилище основного процесса (инвариант 5).
 - [ADR-005: Стратегия чтения данных Access Control](../architecture/adr/adr-005-access-control-direct-db-read.md) — обосновывает прямое read-only чтение чужих агрегатов P4 через именованные SQL view.
-- [ADR-006: Расчет доступности ПМ при бронировании](../architecture/adr/adr-006-facility-availability-read.md) — расчет «свободно на интервал» делает P1: соединяет свой `bookings` с инвентарем P12 через `v_booking_inventory` (паттерн consumer-owned view, симметричен ADR-005); команда P1 → P12 «резервирование» удалена как противоречащая ERD; «свободно сейчас» для P18 и E15 остается у P12 на собственных данных.
+- [ADR-006: Расчет доступности ПМ при бронировании](../architecture/adr/adr-006-facility-availability-read.md) — расчет «свободно на интервал» делает P1: соединяет свой `bookings` с инвентарем P12 через `v_booking_inventory_v1` (паттерн provider-owned view + consumer composition, симметричен ADR-005); команда P1 → P12 «резервирование» удалена как противоречащая ERD; «свободно сейчас» для P18 и E15 остается у P12 на собственных данных.
 - [Реестр use case](use-case/use-case-registry.md) — пользовательские сценарии, которые реализуют показанные потоки.
 - [Sequence Diagram UC-10.2 (онлайн-оплата)](../architecture/integration/sequence-uc-10-2-pay-online-short-term-rental.md) — детализация сценария оплаты S04 / A01–A02 / F05–F06.
