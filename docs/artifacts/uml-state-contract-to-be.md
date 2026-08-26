@@ -311,4 +311,4 @@ UC-8.8 уже проработан как отдельный администр�
 - [AS-IS StateChart договора с ФЛ](as-is/uml-state-contract-with-individual.md) — историческая модель, которая не изменяется.
 - [ADR-001: онлайн-проверка права доступа](../architecture/adr/adr-001-online-access-rights-evaluation.md) — задает проверку права доступа платформой.
 - [ADR-005: чтение данных Access Control](../architecture/adr/adr-005-access-control-direct-db-read.md) — задает read-only view для горячего пути `allow/deny`.
-- [План единой модели состояний договора](../../plans/2026-08-21-contract-status-model.md) — описывает дальнейшую синхронизацию модели, ERD, DDL и требований.
+- [Ретро единой модели состояний договора](../process/retro/2026-08-21-contract-status-model.md) — фиксирует выполненную синхронизацию модели, ERD, DDL и требований.
