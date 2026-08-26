@@ -267,7 +267,7 @@
         <mxCell id="yZ-MC-FjColxK2_kRduH-13" parent="yZ-MC-FjColxK2_kRduH-10" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2B6CB0;strokeColor=#2B6CB0;fontColor=#ffffff;arcSize=8;fontSize=12;" value="&lt;b&gt;Backend-приложение&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Container]&lt;br&gt;Бизнес-логика, REST API&lt;/font&gt;" vertex="1">
           <mxGeometry height="100" width="240" x="510.11" y="330" as="geometry" />
         </mxCell>
-        <mxCell id="yZ-MC-FjColxK2_kRduH-14" parent="yZ-MC-FjColxK2_kRduH-10" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#5a6a78;strokeColor=#3d4e5c;fontColor=#ffffff;fontSize=12;" value="&lt;b&gt;СУБД&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Container: PostgreSQL]&lt;br&gt;Клиенты, брони, сессии, договоры&lt;/font&gt;" vertex="1">
+        <mxCell id="yZ-MC-FjColxK2_kRduH-14" parent="yZ-MC-FjColxK2_kRduH-10" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#5a6a78;strokeColor=#3d4e5c;fontColor=#ffffff;fontSize=12;" value="&lt;b&gt;СУБД&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Container: PostgreSQL]&lt;br&gt;Схемы модулей: один write owner&lt;br&gt;Versioned read views&lt;/font&gt;" vertex="1">
           <mxGeometry height="140" width="160" x="440.11" y="580" as="geometry" />
         </mxCell>
         <mxCell id="yZ-MC-FjColxK2_kRduH-15" edge="1" parent="yZ-MC-FjColxK2_kRduH-10" source="yZ-MC-FjColxK2_kRduH-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#2B6CB0;fontColor=#333333;fontSize=10;" target="gw-container" value="Бронирование, оплата,&#xa;профиль&#xa;[REST / HTTPS / JSON]">
@@ -497,19 +497,19 @@
         <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-3" parent="1" style="swimlane;startSize=40;fillColor=#EEF2F7;strokeColor=#8899AA;dashed=1;dashPattern=8 4;fontSize=12;fontStyle=1;align=left;strokeWidth=2;fontColor=#1B3B6F;" value="Backend-приложение" vertex="1">
           <mxGeometry height="980" width="1490" x="430" y="610" as="geometry" />
         </mxCell>
-        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-6" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Client Profile Service&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br/&gt;Профиль клиента, паспортные данные&lt;/font&gt;" vertex="1">
+        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-6" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Customer Module&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Module: client]&lt;br/&gt;Клиенты, организации, ТС и ГРЗ&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="200" x="650" y="150" as="geometry" />
         </mxCell>
-        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-9" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Worker Profile Service&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br/&gt;Профиль сотрудника, права персонала&lt;/font&gt;" vertex="1">
+        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-9" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Employee Module&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Module: employee]&lt;br/&gt;Сотрудники и роли&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="200" x="370" y="310" as="geometry" />
         </mxCell>
-        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-10" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Identity / Auth Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br&gt;SSO-аутентификация, создание/обновление токенов&lt;/font&gt;" vertex="1">
+        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-10" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Application Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Orchestration layer]&lt;br&gt;ACID, rollback, commit → external effect&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="200" x="650" y="310" as="geometry" />
         </mxCell>
-        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-11" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Fleet Service&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br/&gt;Управление ТС клиентов и ГРЗ&lt;/font&gt;" vertex="1">
+        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-11" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Security Support&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Auxiliary: auth / pii]&lt;br/&gt;Таблицы с явными владельцами&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="200" x="930" y="310" as="geometry" />
         </mxCell>
-        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-13" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Request Service&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br/&gt;Обращения пользователей, инциденты&lt;/font&gt;" vertex="1">
+        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-13" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Support Module&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Module: support]&lt;br/&gt;Обращения пользователей, инциденты&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="200" x="370" y="470" as="geometry" />
         </mxCell>
         <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-14" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Tariff Service&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br/&gt;Создание, публикация, архивирование тарифов&lt;/font&gt;" vertex="1">
@@ -518,7 +518,7 @@
         <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-15" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Facility Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br&gt;Секторы, парковочные места, КПП&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="200" x="930" y="470" as="geometry" />
         </mxCell>
-        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-16" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Analytics Service&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br/&gt;Формирование отчётов и метрик&lt;/font&gt;" vertex="1">
+        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-16" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Analytics Module&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Module: report]&lt;br/&gt;Производные витрины и отчеты&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="190" x="90" y="630" as="geometry" />
         </mxCell>
         <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-18" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4338ca;strokeColor=#4338ca;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;СКУД / LPR Adapter&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br/&gt;Интеграция со шлагбаумом и камерами ГРЗ&lt;/font&gt;" vertex="1">
@@ -563,7 +563,7 @@
         <mxCell id="new-contract-service" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Contract Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br&gt;Договоры, шаблоны, продление&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="200" x="370" y="630" as="geometry" />
         </mxCell>
-        <mxCell id="new-pricing-service" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Pricing Service&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br/&gt;Расчёт стоимости, скидки, льготы&lt;/font&gt;" vertex="1">
+        <mxCell id="new-pricing-service" parent="1KYrEx9Fh2OQTAdQ73Rr-3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Calculation Module&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Module: calculation]&lt;br/&gt;Расчет стоимости и snapshots&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="200" x="90" y="790" as="geometry" />
         </mxCell>
         <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-45" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4b5563;strokeColor=#4b5563;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;SSO&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Software System]&lt;br/&gt;VK ID / Яндекс ID&lt;/font&gt;" vertex="1">
@@ -626,7 +626,7 @@
         <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Booking Service&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br/&gt;Бронирования, резервация ПМ&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="190" x="520" y="760" as="geometry" />
         </mxCell>
-        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Billing Service&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br/&gt;Счета, задолженности, история оплат&lt;/font&gt;" vertex="1">
+        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Integration Infrastructure&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Technical]&lt;br/&gt;Демонстрационный outbox&lt;/font&gt;" vertex="1">
           <mxGeometry height="80" width="200" x="800" y="760" as="geometry" />
         </mxCell>
         <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1B6FC8;strokeColor=#1B6FC8;fontColor=#ffffff;arcSize=8;fontSize=11;" value="&lt;b&gt;Access Control Service&lt;/b&gt;&lt;br/&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Component]&lt;br/&gt;Авторизация доступа, чёрный список&lt;/font&gt;" vertex="1">
@@ -1266,7 +1266,7 @@
         <mxCell id="oUswjFRP9Uqtqs5WksBD-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="- соединение с внешним сервисом" vertex="1">
           <mxGeometry height="30" width="250" x="235" y="1825" as="geometry" />
         </mxCell>
-        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-17" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#374151;strokeColor=#374151;fontColor=#ffffff;fontSize=11;" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Container]&lt;br&gt;Клиенты, брони, сессии, договоры&lt;/font&gt;" vertex="1">
+        <mxCell id="1KYrEx9Fh2OQTAdQ73Rr-17" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#374151;strokeColor=#374151;fontColor=#ffffff;fontSize=11;" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;[Container]&lt;br&gt;Схемы модулей: один write owner&lt;br&gt;Versioned read views&lt;/font&gt;" vertex="1">
           <mxGeometry height="100" width="200" x="1080" y="1680" as="geometry" />
         </mxCell>
         <mxCell id="e-pay-db" edge="1" parent="1" source="new-payment-service" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5a6a78;fontColor=#333333;fontSize=9;jumpStyle=arc;" target="1KYrEx9Fh2OQTAdQ73Rr-17" value="">
@@ -1295,7 +1295,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="kt1TJjzSCcL1TQvtQpb9-2" connectable="0" parent="kt1TJjzSCcL1TQvtQpb9-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;font style=&quot;font-size: 9px; color: rgb(51, 51, 51);&quot;&gt;R/W&lt;/font&gt;" vertex="1">
+        <mxCell id="kt1TJjzSCcL1TQvtQpb9-2" connectable="0" parent="kt1TJjzSCcL1TQvtQpb9-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;font style=&quot;font-size: 9px; color: rgb(51, 51, 51);&quot;&gt;write owner / versioned read views&lt;/font&gt;" vertex="1">
           <mxGeometry relative="1" x="0.7221" y="-1" as="geometry">
             <mxPoint x="1" y="92" as="offset" />
           </mxGeometry>
