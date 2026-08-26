@@ -1931,24 +1931,6 @@
       "norm_label": "verify-modular-integrity.sql"
     },
     {
-      "label": "expected_foreign_key_columns",
-      "file_type": "code",
-      "source_file": "sql/database/verify-modular-integrity.sql",
-      "source_location": "L216",
-      "id": "verify_modular_integrity_expected_foreign_key_columns",
-      "community": 328,
-      "norm_label": "expected_foreign_key_columns"
-    },
-    {
-      "label": "expected_logical_id_indexes",
-      "file_type": "code",
-      "source_file": "sql/database/verify-modular-integrity.sql",
-      "source_location": "L396",
-      "id": "verify_modular_integrity_expected_logical_id_indexes",
-      "community": 328,
-      "norm_label": "expected_logical_id_indexes"
-    },
-    {
       "label": "README.md",
       "file_type": "document",
       "source_file": "README.md",
@@ -7772,6 +7754,69 @@
       "norm_label": "\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b"
     },
     {
+      "label": "modular-integrity-matrix.md",
+      "file_type": "document",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L1",
+      "id": "docs_architecture_database_modular_integrity_matrix_md",
+      "community": 310,
+      "norm_label": "modular-integrity-matrix.md"
+    },
+    {
+      "label": "\u041c\u0430\u0442\u0440\u0438\u0446\u0430 \u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439 \u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "file_type": "document",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L1",
+      "id": "database_modular_integrity_matrix_\u043c\u0430\u0442\u0440\u0438\u0446\u0430_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "community": 310,
+      "norm_label": "\u043c\u0430\u0442\u0440\u0438\u0446\u0430 \u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0438 \u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438"
+    },
+    {
+      "label": "\u041c\u043e\u0434\u0443\u043b\u0438 \u0438 \u0441\u0445\u0435\u043c\u044b",
+      "file_type": "document",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L7",
+      "id": "database_modular_integrity_matrix_\u043c\u043e\u0434\u0443\u043b\u0438_\u0438_\u0441\u0445\u0435\u043c\u044b",
+      "community": 310,
+      "norm_label": "\u043c\u043e\u0434\u0443\u043b\u0438 \u0438 \u0441\u0445\u0435\u043c\u044b"
+    },
+    {
+      "label": "\u0418\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u0432\u043b\u0430\u0434\u0435\u043d\u0438\u044f \u0442\u0430\u0431\u043b\u0438\u0446\u0430\u043c\u0438",
+      "file_type": "document",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L28",
+      "id": "database_modular_integrity_matrix_\u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f_\u0432\u043b\u0430\u0434\u0435\u043d\u0438\u044f_\u0442\u0430\u0431\u043b\u0438\u0446\u0430\u043c\u0438",
+      "community": 310,
+      "norm_label": "\u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u0432\u043b\u0430\u0434\u0435\u043d\u0438\u044f \u0442\u0430\u0431\u043b\u0438\u0446\u0430\u043c\u0438"
+    },
+    {
+      "label": "\u041c\u0435\u0436\u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u043d\u044b\u0435 \u0432\u043d\u0435\u0448\u043d\u0438\u0435 \u043a\u043b\u044e\u0447\u0438",
+      "file_type": "document",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L34",
+      "id": "database_modular_integrity_matrix_\u043c\u0435\u0436\u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u043d\u044b\u0435_\u0432\u043d\u0435\u0448\u043d\u0438\u0435_\u043a\u043b\u044e\u0447\u0438",
+      "community": 310,
+      "norm_label": "\u043c\u0435\u0436\u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u043d\u044b\u0435 \u0432\u043d\u0435\u0448\u043d\u0438\u0435 \u043a\u043b\u044e\u0447\u0438"
+    },
+    {
+      "label": "Read-\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u044b",
+      "file_type": "document",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L41",
+      "id": "database_modular_integrity_matrix_read_\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u044b",
+      "community": 310,
+      "norm_label": "read-\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u044b"
+    },
+    {
+      "label": "\u041f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u043d\u044b\u0435 \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u044b",
+      "file_type": "document",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L55",
+      "id": "database_modular_integrity_matrix_\u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u043d\u044b\u0435_\u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u044b",
+      "community": 310,
+      "norm_label": "\u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u043d\u044b\u0435 \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u044b"
+    },
+    {
       "label": "readme.md",
       "file_type": "document",
       "source_file": "docs/architecture/database/readme.md",
@@ -7829,7 +7874,7 @@
       "label": "\u0411\u043b\u0438\u0436\u0430\u0439\u0448\u0438\u0435 \u043a\u0430\u043d\u0434\u0438\u0434\u0430\u0442\u044b \u043d\u0430 \u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u0438\u0435",
       "file_type": "document",
       "source_file": "docs/architecture/database/readme.md",
-      "source_location": "L37",
+      "source_location": "L39",
       "id": "database_readme_\u0431\u043b\u0438\u0436\u0430\u0439\u0448\u0438\u0435_\u043a\u0430\u043d\u0434\u0438\u0434\u0430\u0442\u044b_\u043d\u0430_\u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u0438\u0435",
       "community": 220,
       "norm_label": "\u0431\u043b\u0438\u0436\u0430\u0438\u0448\u0438\u0435 \u043a\u0430\u043d\u0434\u0438\u0434\u0430\u0442\u044b \u043d\u0430 \u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u0438\u0435"
@@ -7838,7 +7883,7 @@
       "label": "\u0421\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "file_type": "document",
       "source_file": "docs/architecture/database/readme.md",
-      "source_location": "L45",
+      "source_location": "L47",
       "id": "database_readme_\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435_\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "community": 220,
       "norm_label": "\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b"
@@ -9476,7 +9521,7 @@
       "label": "\u0418\u043c\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044b",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/readme.md",
-      "source_location": "L20",
+      "source_location": "L21",
       "id": "erd_readme_\u0438\u043c\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0435_\u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044b",
       "community": 246,
       "norm_label": "\u0438\u043c\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044b"
@@ -9485,7 +9530,7 @@
       "label": "\u041a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u044b \u0440\u0435\u0432\u044c\u044e",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/readme.md",
-      "source_location": "L27",
+      "source_location": "L28",
       "id": "erd_readme_\u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u044b_\u0440\u0435\u0432\u044c\u044e",
       "community": 246,
       "norm_label": "\u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u044b \u0440\u0435\u0432\u044c\u044e"
@@ -9494,7 +9539,7 @@
       "label": "\u0417\u0430\u043c\u0435\u0442\u043a\u0438",
       "file_type": "document",
       "source_file": "docs/architecture/database/erd/readme.md",
-      "source_location": "L33",
+      "source_location": "L34",
       "id": "erd_readme_\u0437\u0430\u043c\u0435\u0442\u043a\u0438",
       "community": 246,
       "norm_label": "\u0437\u0430\u043c\u0435\u0442\u043a\u0438"
@@ -9881,7 +9926,7 @@
       "label": "\u0421\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "file_type": "document",
       "source_file": "docs/process/traceability-matrix-log.md",
-      "source_location": "L153",
+      "source_location": "L155",
       "id": "process_traceability_matrix_log_\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435_\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "community": 294,
       "norm_label": "\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b"
@@ -10967,6 +11012,69 @@
       "norm_label": "\u043f\u0440\u0438\u0432\u0430\u0442\u043d\u043e\u0441\u0442\u044c"
     },
     {
+      "label": "2026-08-21-modular-integrity-policy-automation.md",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L1",
+      "id": "docs_process_retro_2026_08_21_modular_integrity_policy_automation_md",
+      "community": 329,
+      "norm_label": "2026-08-21-modular-integrity-policy-automation.md"
+    },
+    {
+      "label": "\u0420\u0435\u0442\u0440\u043e: \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f \u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438 \u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439 \u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L1",
+      "id": "retro_2026_08_21_modular_integrity_policy_automation_\u0440\u0435\u0442\u0440\u043e_\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f_\u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "community": 329,
+      "norm_label": "\u0440\u0435\u0442\u0440\u043e: \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f \u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438 \u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0438 \u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438"
+    },
+    {
+      "label": "1. \u0417\u0430\u0434\u0430\u0447\u0430",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L8",
+      "id": "retro_2026_08_21_modular_integrity_policy_automation_1_\u0437\u0430\u0434\u0430\u0447\u0430",
+      "community": 329,
+      "norm_label": "1. \u0437\u0430\u0434\u0430\u0447\u0430"
+    },
+    {
+      "label": "2. \u041a\u0430\u043a \u0440\u0435\u0448\u0430\u043b",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L13",
+      "id": "retro_2026_08_21_modular_integrity_policy_automation_2_\u043a\u0430\u043a_\u0440\u0435\u0448\u0430\u043b",
+      "community": 329,
+      "norm_label": "2. \u043a\u0430\u043a \u0440\u0435\u0448\u0430\u043b"
+    },
+    {
+      "label": "3. \u0420\u0435\u0448\u0438\u043b \u043b\u0438",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L22",
+      "id": "retro_2026_08_21_modular_integrity_policy_automation_3_\u0440\u0435\u0448\u0438\u043b_\u043b\u0438",
+      "community": 329,
+      "norm_label": "3. \u0440\u0435\u0448\u0438\u043b \u043b\u0438"
+    },
+    {
+      "label": "4. \u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L31",
+      "id": "retro_2026_08_21_modular_integrity_policy_automation_4_\u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c",
+      "community": 329,
+      "norm_label": "4. \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c"
+    },
+    {
+      "label": "5. \u041a\u0430\u043a \u0431\u044b\u043b\u043e \u0438 \u043a\u0430\u043a \u0441\u0442\u0430\u043b\u043e",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L39",
+      "id": "retro_2026_08_21_modular_integrity_policy_automation_5_\u043a\u0430\u043a_\u0431\u044b\u043b\u043e_\u0438_\u043a\u0430\u043a_\u0441\u0442\u0430\u043b\u043e",
+      "community": 329,
+      "norm_label": "5. \u043a\u0430\u043a \u0431\u044b\u043b\u043e \u0438 \u043a\u0430\u043a \u0441\u0442\u0430\u043b\u043e"
+    },
+    {
       "label": "2026-05-02-uc-8-2-functional-requirements.md",
       "file_type": "document",
       "source_file": "docs/process/retro/2026-05-02-uc-8-2-functional-requirements.md",
@@ -11294,7 +11402,7 @@
       "label": "1. \u0417\u0430\u0434\u0430\u0447\u0430",
       "file_type": "document",
       "source_file": "docs/process/retro/2026-08-26-database-manifest-drawio-render.md",
-      "source_location": "L3",
+      "source_location": "L5",
       "id": "retro_2026_08_26_database_manifest_drawio_render_1_\u0437\u0430\u0434\u0430\u0447\u0430",
       "community": 308,
       "norm_label": "1. \u0437\u0430\u0434\u0430\u0447\u0430"
@@ -11303,7 +11411,7 @@
       "label": "2. \u041a\u0430\u043a \u0440\u0435\u0448\u0430\u043b",
       "file_type": "document",
       "source_file": "docs/process/retro/2026-08-26-database-manifest-drawio-render.md",
-      "source_location": "L8",
+      "source_location": "L10",
       "id": "retro_2026_08_26_database_manifest_drawio_render_2_\u043a\u0430\u043a_\u0440\u0435\u0448\u0430\u043b",
       "community": 308,
       "norm_label": "2. \u043a\u0430\u043a \u0440\u0435\u0448\u0430\u043b"
@@ -11312,7 +11420,7 @@
       "label": "3. \u0420\u0435\u0448\u0438\u043b \u043b\u0438",
       "file_type": "document",
       "source_file": "docs/process/retro/2026-08-26-database-manifest-drawio-render.md",
-      "source_location": "L20",
+      "source_location": "L22",
       "id": "retro_2026_08_26_database_manifest_drawio_render_3_\u0440\u0435\u0448\u0438\u043b_\u043b\u0438",
       "community": 308,
       "norm_label": "3. \u0440\u0435\u0448\u0438\u043b \u043b\u0438"
@@ -11321,7 +11429,7 @@
       "label": "4. \u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c",
       "file_type": "document",
       "source_file": "docs/process/retro/2026-08-26-database-manifest-drawio-render.md",
-      "source_location": "L27",
+      "source_location": "L29",
       "id": "retro_2026_08_26_database_manifest_drawio_render_4_\u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c",
       "community": 308,
       "norm_label": "4. \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c"
@@ -11330,7 +11438,7 @@
       "label": "5. \u041a\u0430\u043a \u0431\u044b\u043b\u043e \u0438 \u043a\u0430\u043a \u0441\u0442\u0430\u043b\u043e",
       "file_type": "document",
       "source_file": "docs/process/retro/2026-08-26-database-manifest-drawio-render.md",
-      "source_location": "L34",
+      "source_location": "L36",
       "id": "retro_2026_08_26_database_manifest_drawio_render_5_\u043a\u0430\u043a_\u0431\u044b\u043b\u043e_\u0438_\u043a\u0430\u043a_\u0441\u0442\u0430\u043b\u043e",
       "community": 308,
       "norm_label": "5. \u043a\u0430\u043a \u0431\u044b\u043b\u043e \u0438 \u043a\u0430\u043a \u0441\u0442\u0430\u043b\u043e"
@@ -26447,6 +26555,24 @@
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 \u0441\u043b\u0430\u0438\u0434\u043e\u0432 demo 3"
     },
     {
+      "label": "expected_foreign_key_columns",
+      "file_type": "code",
+      "source_file": "sql/database/verify-modular-integrity.sql",
+      "source_location": "L216",
+      "community": 328,
+      "norm_label": "expected_foreign_key_columns",
+      "id": "verify_modular_integrity_expected_foreign_key_columns"
+    },
+    {
+      "label": "expected_logical_id_indexes",
+      "file_type": "code",
+      "source_file": "sql/database/verify-modular-integrity.sql",
+      "source_location": "L396",
+      "community": 328,
+      "norm_label": "expected_logical_id_indexes",
+      "id": "verify_modular_integrity_expected_logical_id_indexes"
+    },
+    {
       "label": "shared.benefit_categories",
       "file_type": "code",
       "source_file": "sql/database/chartdb-postgresql-erd-normalized.sql",
@@ -32051,7 +32177,7 @@
       "captured_at": null,
       "author": "CeJIDb",
       "contributor": null,
-      "community": 7,
+      "community": 312,
       "norm_label": "adr-002: \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 vs \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u0430\u044f \u0441\u0435\u0441\u0441\u0438\u044f",
       "id": "adr_002_booking_vs_session"
     },
@@ -32077,7 +32203,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "\u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u0430\u044f \u0441\u0435\u0441\u0441\u0438\u044f (\u0434\u043e\u043c\u0435\u043d\u043d\u0430\u044f \u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c)",
       "id": "concept_parking_session"
     },
@@ -35406,7 +35532,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "uml statechart \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430 \u0441 \u0444\u0438\u0437\u043b\u0438\u0446\u043e\u043c as-is",
       "id": "as_is_uml_state_contract_with_individual"
     },
@@ -35419,7 +35545,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "\u0436\u0438\u0437\u043d\u0435\u043d\u043d\u044b\u0438 \u0446\u0438\u043a\u043b \u0434\u043e\u0433\u043e\u0432\u043e\u0440\u0430 \u0441 \u0444\u0438\u0437\u043b\u0438\u0446\u043e\u043c (\u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044f)",
       "id": "concept_contract_lifecycle"
     },
@@ -35432,7 +35558,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "user story map",
       "id": "ref_user_story_map"
     },
@@ -35445,7 +35571,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 309,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 erd",
       "id": "ref_erd_readme"
     },
@@ -35458,7 +35584,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "\u0438\u0441\u0442\u043e\u0440\u0438\u044f \u0440\u0430\u0437\u0432\u0438\u0442\u0438\u044f \u043f\u0440\u043e\u0435\u043a\u0442\u0430",
       "id": "ref_project_journey"
     },
@@ -35575,7 +35701,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 309,
       "norm_label": "bpmn as-is \u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0438 \u043a\u043b\u0438\u0435\u043d\u0442\u0430",
       "id": "as_is_bpmn_client_identification"
     },
@@ -35588,7 +35714,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 309,
       "norm_label": "\u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f \u043a\u043b\u0438\u0435\u043d\u0442\u0430 (\u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044f)",
       "id": "concept_client_identification"
     },
@@ -35601,7 +35727,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 309,
       "norm_label": "\u0441\u0445\u0435\u043c\u0430 \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0438 as-is",
       "id": "ref_parking_as_is_diagram"
     },
@@ -35614,7 +35740,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 309,
       "norm_label": "\u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u043d\u0430\u044f \u0434\u0438\u0430\u0433\u0440\u0430\u043c\u043c\u0430",
       "id": "ref_context_diagram"
     },
@@ -35640,7 +35766,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 309,
       "norm_label": "fr parking session",
       "id": "ref_fr_parking_session"
     },
@@ -35653,7 +35779,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 309,
       "norm_label": "bpmn as-is \u043f\u043e\u0438\u0441\u043a\u0430 \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u043e\u0433\u043e \u043c\u0435\u0441\u0442\u0430",
       "id": "as_is_bpmn_search_parking_space"
     },
@@ -35666,7 +35792,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 309,
       "norm_label": "\u043f\u043e\u0438\u0441\u043a \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u043e\u0433\u043e \u043c\u0435\u0441\u0442\u0430 as-is (\u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044f)",
       "id": "concept_parking_space_search"
     },
@@ -35679,7 +35805,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 309,
       "norm_label": "bpmn as-is \u043f\u0440\u0435\u0434\u043e\u0441\u0442\u0430\u0432\u043b\u0435\u043d\u0438\u044f \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u043e\u0433\u043e \u043c\u0435\u0441\u0442\u0430",
       "id": "ref_bpmn_provide_parking_space"
     },
@@ -35692,7 +35818,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 309,
       "norm_label": "\u043a\u0430\u0440\u0442\u0430 \u043d\u0430\u0432\u0438\u0433\u0430\u0446\u0438\u0438",
       "id": "ref_navigation_map"
     },
@@ -35796,7 +35922,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "\u0430\u043d\u0430\u043b\u0438\u0437 \u0443\u0433\u0440\u043e\u0437, \u0443\u044f\u0437\u0432\u0438\u043c\u043e\u0441\u0442\u0435\u0438 \u0438 \u0438\u0445 \u0443\u0441\u0442\u0440\u0430\u043d\u0435\u043d\u0438\u0435 (\u0438\u0431-\u0430\u043d\u0430\u043b\u0438\u0437 \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0438)",
       "id": "infosec_analyze_parking"
     },
@@ -35809,7 +35935,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "\u0438\u043d\u0444\u043e\u0440\u043c\u0430\u0446\u0438\u043e\u043d\u043d\u044b\u0435 \u0430\u043a\u0442\u0438\u0432\u044b \u0441\u0438\u0441\u0442\u0435\u043c\u044b \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0438",
       "id": "concept_infosec_assets"
     },
@@ -35822,7 +35948,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "\u0440\u043e\u043b\u0435\u0432\u0430\u044f \u043c\u043e\u0434\u0435\u043b\u044c \u0434\u043e\u0441\u0442\u0443\u043f\u0430 (rbac)",
       "id": "concept_rbac"
     },
@@ -35835,7 +35961,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "\u0434\u0432\u0443\u0445\u0444\u0430\u043a\u0442\u043e\u0440\u043d\u0430\u044f \u0430\u0443\u0442\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f totp (2fa)",
       "id": "concept_2fa_totp"
     },
@@ -35848,7 +35974,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 \u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u044b",
       "id": "ref_architecture_readme"
     },
@@ -35861,7 +35987,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "iso/iec 27005 (\u0433\u043e\u0441\u0442 \u0440 \u0438\u0441\u043e/\u043c\u044d\u043a 27005)",
       "id": "ref_iso_iec_27005"
     },
@@ -35874,7 +36000,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "\u0433\u043b\u043e\u0441\u0441\u0430\u0440\u0438\u0438 \u043f\u0440\u043e\u0435\u043a\u0442\u0430",
       "id": "ref_project_glossary"
     },
@@ -35887,7 +36013,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 \u0438\u043d\u0444\u043e\u0431\u0435\u0437 \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u043e\u0432",
       "id": "infosec_readme"
     },
@@ -35900,7 +36026,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 \u043d\u0435\u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0445 \u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u0438",
       "id": "ref_nfr_readme"
     },
@@ -35913,7 +36039,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 \u0438\u043d\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u043e\u043d\u043d\u043e\u0438 \u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u044b",
       "id": "ref_integration_readme"
     },
@@ -35926,7 +36052,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "bow-tie: \u043d\u0435\u0441\u0430\u043d\u043a\u0446\u0438\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0438 \u0434\u043e\u0441\u0442\u0443\u043f \u043a \u0441\u0438\u0441\u0442\u0435\u043c\u0435 \u0438 \u0434\u0430\u043d\u043d\u044b\u043c",
       "id": "infosec_bow_tie_unauthorized_access"
     },
@@ -35939,7 +36065,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "\u0440\u0438\u0441\u043a \u043d\u0435\u0441\u0430\u043d\u043a\u0446\u0438\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u043e\u0433\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u0430 (\u0438\u0431)",
       "id": "concept_infosec_risk_unauthorized_access"
     },
@@ -35952,7 +36078,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 6,
       "norm_label": "nfr external quality",
       "id": "ref_nfr_external_quality"
     },
@@ -35965,7 +36091,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "es to-be bp: \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0444\u0438\u043b\u0435\u043c \u043a\u043b\u0438\u0435\u043d\u0442\u0430 \u0438 \u0441\u043f\u0438\u0441\u043a\u043e\u043c \u0442\u0441",
       "id": "es_tobe_bp_client_profile_and_vehicles"
     },
@@ -35978,7 +36104,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "\u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u043f\u0440\u043e\u0444\u0438\u043b\u0435\u043c \u043a\u043b\u0438\u0435\u043d\u0442\u0430 \u0438 \u0442\u0441 to-be (\u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044f)",
       "id": "concept_client_profile_vehicles_tobe"
     },
@@ -35991,7 +36117,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "nfr ui quality",
       "id": "ref_nfr_ui_quality"
     },
@@ -36004,7 +36130,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "es to-be sd: \u043a\u043e\u043c\u0430\u043d\u0434\u043d\u0430\u044f \u0434\u0438\u0430\u0433\u0440\u0430\u043c\u043c\u0430",
       "id": "es_tobe_sd_team_board"
     },
@@ -36017,7 +36143,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "es to-be sd: \u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u044b",
       "id": "ref_es_tobe_sd_contexts"
     },
@@ -36121,7 +36247,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "es to-be bp: \u043a\u0440\u0430\u0442\u043a\u043e\u0441\u0440\u043e\u0447\u043d\u043e\u0435 \u0438 \u0434\u043e\u043b\u0433\u043e\u0441\u0440\u043e\u0447\u043d\u043e\u0435 \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435, \u0434\u043e\u0433\u043e\u0432\u043e\u0440",
       "id": "es_tobe_bp_booking_and_contract"
     },
@@ -36134,7 +36260,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "\u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0438 \u0434\u043e\u0433\u043e\u0432\u043e\u0440 to-be (\u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044f)",
       "id": "concept_booking_and_contract_tobe"
     },
@@ -36147,7 +36273,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "adr-002: \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 vs \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u0430\u044f \u0441\u0435\u0441\u0441\u0438\u044f",
       "id": "ref_adr_002"
     },
@@ -36160,7 +36286,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "fr booking",
       "id": "ref_fr_booking"
     },
@@ -36173,7 +36299,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 \u043f\u0440\u043e\u0435\u043a\u0442\u0430 (project charter)",
       "id": "ref_project_charter"
     },
@@ -36186,7 +36312,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "es to-be sd: \u043f\u0440\u0435\u0434\u043e\u0441\u0442\u0430\u0432\u043b\u0435\u043d\u0438\u0435 \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u043e\u0433\u043e \u043c\u0435\u0441\u0442\u0430 \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043f\u0440\u0430\u0432\u0430 \u0434\u043e\u0441\u0442\u0443\u043f\u0430",
       "id": "es_tobe_sd_access_and_parking_flow"
     },
@@ -36199,7 +36325,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "\u0441\u043a\u0432\u043e\u0437\u043d\u043e\u0438 \u0441\u0446\u0435\u043d\u0430\u0440\u0438\u0438 \u0434\u043e\u043f\u0443\u0441\u043a\u0430 \u0438 \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0438 to-be (\u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0438\u044f)",
       "id": "concept_access_and_parking_flow"
     },
@@ -36212,7 +36338,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "\u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044f \u043f\u043e \u0433\u0440\u0437 (\u0433\u043e\u0441\u0443\u0434\u0430\u0440\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0438 \u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u043e\u043d\u043d\u044b\u0438 \u0437\u043d\u0430\u043a)",
       "id": "concept_grz_identification"
     },
@@ -36225,7 +36351,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "\u0441\u043a\u0443\u0434 (\u0441\u0438\u0441\u0442\u0435\u043c\u0430 \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044f \u0438 \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f \u0434\u043e\u0441\u0442\u0443\u043f\u043e\u043c)",
       "id": "concept_skud"
     },
@@ -36238,7 +36364,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "adr-001: \u043e\u043d\u043b\u0430\u0438\u043d-\u043e\u0446\u0435\u043d\u043a\u0430 \u043f\u0440\u0430\u0432 \u0434\u043e\u0441\u0442\u0443\u043f\u0430 \u043d\u0430 \u043a\u043f\u043f",
       "id": "ref_adr_001"
     },
@@ -36251,7 +36377,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 es to-be \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u043e\u0432",
       "id": "es_tobe_readme"
     },
@@ -36264,7 +36390,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 0,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 ddd \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u043e\u0432",
       "id": "ref_ddd_readme"
     },
@@ -36277,7 +36403,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-8.8 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0434\u043e\u0433\u043e\u0432\u043e\u0440 \u0441 \u044e\u043b \u0432 \u0430\u0434\u043c\u0438\u043d\u043a\u0435",
       "id": "use_case_uc_8_8_create_contract_ul_admin"
     },
@@ -36290,7 +36416,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "contract with legal entity (\u044e\u043b)",
       "id": "use_case_uc_8_8_contract_ul"
     },
@@ -36368,7 +36494,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c: \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0435",
       "id": "concept_entity_notification"
     },
@@ -36459,7 +36585,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "uc-12.1 \u043f\u0440\u043e\u0438\u0442\u0438 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0443\u044e \u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044e \u043d\u0430 \u0432\u044a\u0435\u0437\u0434\u0435",
       "id": "use_case_uc_12_1_pass_auto_identification_entry"
     },
@@ -36472,7 +36598,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "uc-12.4 \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u043e\u0438 \u0441\u0435\u0441\u0441\u0438\u0438",
       "id": "ref_uc_12_4_create_parking_session"
     },
@@ -36485,7 +36611,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 307,
+      "community": 306,
       "norm_label": "uc-12.8 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044c \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u0443\u044e \u0441\u0435\u0441\u0441\u0438\u044e",
       "id": "use_case_uc_12_8_complete_parking_session"
     },
@@ -36498,7 +36624,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 307,
+      "community": 306,
       "norm_label": "parking session lifecycle (\u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438\u0435)",
       "id": "use_case_uc_12_8_parking_session_lifecycle"
     },
@@ -36511,7 +36637,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-7.5 \u043f\u0440\u043e\u0441\u043c\u043e\u0442\u0440\u0435\u0442\u044c \u0441\u043f\u0438\u0441\u043e\u043a \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0438",
       "id": "use_case_uc_7_5_list_bookings"
     },
@@ -36524,7 +36650,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "use case registry",
       "id": "use_case_use_case_registry"
     },
@@ -36537,7 +36663,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "uc-12.9 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044c \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u043d\u0430 \u0432\u044b\u0435\u0437\u0434\u0435",
       "id": "use_case_uc_12_9_complete_booking_auto_exit"
     },
@@ -36550,7 +36676,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "uc-12.8 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u0442\u044c \u043f\u0441",
       "id": "ref_uc_12_8_complete_ps"
     },
@@ -36563,7 +36689,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 307,
       "norm_label": "uc-12.2 \u0441\u043e\u0437\u0434\u0430\u043d\u0438\u0435 \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f \u043f\u0440\u0438 \u0432\u044a\u0435\u0437\u0434\u0435",
       "id": "ref_uc_12_2_create_booking_auto_entry"
     },
@@ -36576,7 +36702,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-7.4 \u043e\u0442\u043c\u0435\u043d\u0438\u0442\u044c \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435",
       "id": "use_case_uc_7_4_cancel_booking"
     },
@@ -36589,7 +36715,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "booking (\u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435) domain concept",
       "id": "use_case_booking_concept"
     },
@@ -36654,7 +36780,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-5.5 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0443\u0432\u0435\u0434\u043e\u043c\u043b\u0435\u043d\u0438\u0435",
       "id": "use_case_uc_5_5"
     },
@@ -36693,7 +36819,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 307,
+      "community": 306,
       "norm_label": "uc-12.4 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u0443\u044e \u0441\u0435\u0441\u0441\u0438\u044e",
       "id": "use_case_uc_12_4_create_parking_session"
     },
@@ -36706,7 +36832,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 307,
+      "community": 306,
       "norm_label": "parking session creation (\u043f\u0441)",
       "id": "use_case_uc_12_4_ps_creation"
     },
@@ -36719,7 +36845,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 307,
+      "community": 306,
       "norm_label": "parking session (\u043f\u0430\u0440\u043a\u043e\u0432\u043e\u0447\u043d\u0430\u044f \u0441\u0435\u0441\u0441\u0438\u044f) domain concept",
       "id": "use_case_parking_session_concept"
     },
@@ -36732,7 +36858,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 307,
+      "community": 306,
       "norm_label": "\u0441\u043a\u0443\u0434 integration (access control hardware)",
       "id": "use_case_skud_integration"
     },
@@ -36745,7 +36871,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-7.6 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0432 \u0430\u0434\u043c\u0438\u043d\u043a\u0435",
       "id": "use_case_uc_7_6_create_booking_admin"
     },
@@ -36758,7 +36884,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uml use case diagram",
       "id": "use_case_use_case_diagram"
     },
@@ -36797,7 +36923,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-2.1 \u0437\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f",
       "id": "use_case_uc_2_1_register"
     },
@@ -36940,7 +37066,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 323,
+      "community": 312,
       "norm_label": "uc-12.6 \u00ab\u043f\u0440\u043e\u0438\u0442\u0438 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0443\u044e \u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u044e \u043d\u0430 \u0432\u044b\u0435\u0437\u0434\u0435\u00bb",
       "id": "use_case_uc_12_6_auto_exit"
     },
@@ -36953,7 +37079,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 6,
+      "community": 306,
       "norm_label": "uc-10.10 \u043e\u043f\u043b\u0430\u0442\u0438\u0442\u044c \u043e\u043d\u043b\u0430\u0438\u043d (\u0434\u043e\u043b\u0433\u043e\u0441\u0440\u043e\u0447\u043d\u0430\u044f \u0430\u0440\u0435\u043d\u0434\u0430)",
       "id": "use_case_uc_10_10_pay_online_long_term"
     },
@@ -36966,7 +37092,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 307,
+      "community": 306,
       "norm_label": "uc-12.2 \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438 \u043d\u0430 \u0432\u044a\u0435\u0437\u0434\u0435",
       "id": "use_case_uc_12_2_create_booking_auto_entry"
     },
@@ -36979,7 +37105,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 307,
+      "community": 306,
       "norm_label": "automatic booking on entry (\u0430\u0432\u0442\u043e\u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435)",
       "id": "use_case_uc_12_2_auto_booking"
     },
@@ -37239,7 +37365,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "nfr external quality: \u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f \u043a \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u0438, \u043d\u0430\u0434\u0435\u0436\u043d\u043e\u0441\u0442\u0438, \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u0438, \u0438\u0431",
       "id": "specs_nfr_external_quality_nfr_ext"
     },
@@ -37252,7 +37378,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "nfr-ext-perf-001: \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430 600 \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0445 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0445 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u0435\u0438",
       "id": "specs_nfr_ext_perf_001"
     },
@@ -37265,7 +37391,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "nfr-ext-perf-002: \u0432\u0440\u0435\u043c\u044f \u043e\u0442\u043a\u043b\u0438\u043a\u0430 \u043d\u0435 \u0431\u043e\u043b\u0435\u0435 2\u0441 \u0434\u043b\u044f 80% \u0437\u0430\u043f\u0440\u043e\u0441\u043e\u0432, 3\u0441 \u0434\u043b\u044f 95%",
       "id": "specs_nfr_ext_perf_002"
     },
@@ -37278,7 +37404,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "nfr-ext-rel-003: 95% \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u0431\u0435\u0437\u043e\u0442\u043a\u0430\u0437\u043d\u043e\u0438 \u0440\u0430\u0431\u043e\u0442\u044b \u0432 \u043c\u0435\u0441\u044f\u0446",
       "id": "specs_nfr_ext_rel_003"
     },
@@ -37291,7 +37417,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "nfr-ext-avl-001: \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e\u0441\u0442\u044c \u043d\u0435 \u043c\u0435\u043d\u0435\u0435 99% \u0432 \u0440\u0430\u0431\u043e\u0447\u0438\u0435 \u0447\u0430\u0441\u044b (6:00-23:00)",
       "id": "specs_nfr_ext_avl_001"
     },
@@ -37304,7 +37430,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "nfr-ext-sec-001..004: \u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u044f 152-\u0444\u0437, \u0448\u0438\u0444\u0440\u043e\u0432\u0430\u043d\u0438\u0435, https",
       "id": "specs_nfr_ext_sec_001"
     },
@@ -37317,7 +37443,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "nfr-ext-load-001: \u0434\u043e 10000 \u0437\u0430\u0440\u0435\u0433\u0438\u0441\u0442\u0440\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0445, 500 \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u0445 \u043a\u043b\u0438\u0435\u043d\u0442\u043e\u0432, \u0434\u043e 1000 \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0438 \u0432 \u0434\u0435\u043d\u044c",
       "id": "concept_nfr_load_001"
     },
@@ -37356,7 +37482,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "\u0438\u043d\u0434\u0435\u043a\u0441 \u043d\u0435\u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u044b\u0445 \u0442\u0440\u0435\u0431\u043e\u0432\u0430\u043d\u0438\u0438 nfr-*",
       "id": "specs_nfr_readme_nfr_index"
     },
@@ -37668,7 +37794,7 @@
       "captured_at": "2026-02-11",
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 330,
       "norm_label": "\u043f\u0440\u043e\u0442\u043e\u043a\u043e\u043b \u0438\u043d\u0442\u0435\u0440\u0432\u044c\u044e no4 \u2014 user story map \u0438 mvp (11 \u0444\u0435\u0432\u0440\u0430\u043b\u044f 2026)",
       "id": "interviews_protocol_4"
     },
@@ -37681,7 +37807,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 330,
       "norm_label": "mvp \u2014 \u043c\u0438\u043d\u0438\u043c\u0430\u043b\u044c\u043d\u043e \u0436\u0438\u0437\u043d\u0435\u0441\u043f\u043e\u0441\u043e\u0431\u043d\u044b\u0438 \u043f\u0440\u043e\u0434\u0443\u043a\u0442 \u043f\u0430\u0440\u043a\u043e\u0432\u043a\u0438",
       "id": "concept_mvp"
     },
@@ -37694,7 +37820,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 330,
       "norm_label": "user story map \u043f\u0440\u043e\u0435\u043a\u0442\u0430",
       "id": "concept_user_story_map"
     },
@@ -38060,7 +38186,7 @@
       "captured_at": "2026-02-11",
       "author": null,
       "contributor": null,
-      "community": 315,
+      "community": 330,
       "norm_label": "\u043f\u043b\u0430\u043d \u0438\u043d\u0442\u0435\u0440\u0432\u044c\u044e no4 (11 \u0444\u0435\u0432\u0440\u0430\u043b\u044f 2026)",
       "id": "interviews_plan_4"
     },
@@ -38151,7 +38277,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 310,
+      "community": 306,
       "norm_label": "demo 1 presentation deck (\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f \u0447\u0430\u0441\u0442\u043d\u043e\u0433\u043e \u043f\u0430\u0440\u043a\u0438\u043d\u0433\u0430)",
       "id": "demo_1_demo_1_presentation_deck"
     },
@@ -38177,7 +38303,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 310,
+      "community": 306,
       "norm_label": "demo 1 slides index",
       "id": "slides_readme_demo_1_slides_index"
     },
@@ -38190,7 +38316,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 310,
+      "community": 306,
       "norm_label": "demo 2 presentation deck (impact map, usm)",
       "id": "demo_2_demo_2_presentation_deck"
     },
@@ -38216,7 +38342,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 310,
+      "community": 306,
       "norm_label": "demo 2 slides index",
       "id": "slides_readme_demo_2_slides_index"
     },
@@ -38491,7 +38617,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 310,
+      "community": 306,
       "norm_label": "demo 4 presentation deck (\u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430)",
       "id": "demo_4_demo_4_presentation_deck"
     },
@@ -38504,7 +38630,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 310,
+      "community": 306,
       "norm_label": "demo 4 overview (\u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430)",
       "id": "demo_4_readme_demo_4_overview"
     },
@@ -38517,7 +38643,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 310,
+      "community": 306,
       "norm_label": "demo 4 slides index",
       "id": "slides_readme_demo_4_slides_index"
     },
@@ -38530,7 +38656,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 310,
+      "community": 306,
       "norm_label": "demo 3 presentation deck (\u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435)",
       "id": "demo_3_demo_3_presentation_deck"
     },
@@ -38543,7 +38669,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 310,
+      "community": 306,
       "norm_label": "demo 3 overview (\u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435)",
       "id": "demo_3_readme_demo_3_overview"
     },
@@ -38556,7 +38682,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 310,
+      "community": 306,
       "norm_label": "demo 3 slides index",
       "id": "slides_readme_demo_3_slides_index"
     },
@@ -52604,6 +52730,66 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_architecture_database_modular_integrity_matrix_md",
+      "target": "database_modular_integrity_matrix_\u043c\u0430\u0442\u0440\u0438\u0446\u0430_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "database_modular_integrity_matrix_\u043c\u0430\u0442\u0440\u0438\u0446\u0430_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "target": "database_modular_integrity_matrix_\u043c\u043e\u0434\u0443\u043b\u0438_\u0438_\u0441\u0445\u0435\u043c\u044b"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "database_modular_integrity_matrix_\u043c\u0430\u0442\u0440\u0438\u0446\u0430_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "target": "database_modular_integrity_matrix_\u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f_\u0432\u043b\u0430\u0434\u0435\u043d\u0438\u044f_\u0442\u0430\u0431\u043b\u0438\u0446\u0430\u043c\u0438"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "database_modular_integrity_matrix_\u043c\u0430\u0442\u0440\u0438\u0446\u0430_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "target": "database_modular_integrity_matrix_\u043c\u0435\u0436\u043a\u043e\u043d\u0442\u0435\u043a\u0441\u0442\u043d\u044b\u0435_\u0432\u043d\u0435\u0448\u043d\u0438\u0435_\u043a\u043b\u044e\u0447\u0438"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L41",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "database_modular_integrity_matrix_\u043c\u0430\u0442\u0440\u0438\u0446\u0430_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "target": "database_modular_integrity_matrix_read_\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u044b"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/architecture/database/modular-integrity-matrix.md",
+      "source_location": "L55",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "database_modular_integrity_matrix_\u043c\u0430\u0442\u0440\u0438\u0446\u0430_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "target": "database_modular_integrity_matrix_\u043f\u0440\u043e\u0438\u0437\u0432\u043e\u0434\u043d\u044b\u0435_\u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u044b"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "docs/architecture/database/readme.md",
       "source_location": "L1",
       "weight": 1.0,
@@ -56014,6 +56200,66 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "docs_process_retro_2026_08_21_modular_integrity_policy_automation_md",
+      "target": "retro_2026_08_21_modular_integrity_policy_automation_\u0440\u0435\u0442\u0440\u043e_\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f_\u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "retro_2026_08_21_modular_integrity_policy_automation_\u0440\u0435\u0442\u0440\u043e_\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f_\u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "target": "retro_2026_08_21_modular_integrity_policy_automation_1_\u0437\u0430\u0434\u0430\u0447\u0430"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "retro_2026_08_21_modular_integrity_policy_automation_\u0440\u0435\u0442\u0440\u043e_\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f_\u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "target": "retro_2026_08_21_modular_integrity_policy_automation_2_\u043a\u0430\u043a_\u0440\u0435\u0448\u0430\u043b"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "retro_2026_08_21_modular_integrity_policy_automation_\u0440\u0435\u0442\u0440\u043e_\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f_\u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "target": "retro_2026_08_21_modular_integrity_policy_automation_3_\u0440\u0435\u0448\u0438\u043b_\u043b\u0438"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "retro_2026_08_21_modular_integrity_policy_automation_\u0440\u0435\u0442\u0440\u043e_\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f_\u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "target": "retro_2026_08_21_modular_integrity_policy_automation_4_\u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-21-modular-integrity-policy-automation.md",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "retro_2026_08_21_modular_integrity_policy_automation_\u0440\u0435\u0442\u0440\u043e_\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f_\u043f\u043e\u043b\u0438\u0442\u0438\u043a\u0438_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0439_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
+      "target": "retro_2026_08_21_modular_integrity_policy_automation_5_\u043a\u0430\u043a_\u0431\u044b\u043b\u043e_\u0438_\u043a\u0430\u043a_\u0441\u0442\u0430\u043b\u043e"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "docs/process/retro/2026-05-02-uc-8-2-functional-requirements.md",
       "source_location": "L1",
       "weight": 1.0,
@@ -56317,9 +56563,9 @@
       "source_file": "docs/process/retro/2026-08-26-database-manifest-drawio-render.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "docs_process_retro_2026_08_26_database_manifest_drawio_render_md",
-      "target": "retro_2026_08_26_database_manifest_drawio_render_\u0440\u0435\u0442\u0440\u043e_manifest_\u0431\u0434_\u0438_\u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u043d\u044b\u0439_\u0440\u0435\u043d\u0434\u0435\u0440_draw_io",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_26_database_manifest_drawio_render_\u0440\u0435\u0442\u0440\u043e_manifest_\u0431\u0434_\u0438_\u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u043d\u044b\u0439_\u0440\u0435\u043d\u0434\u0435\u0440_draw_io"
     },
     {
       "relation": "contains",
@@ -56327,9 +56573,9 @@
       "source_file": "docs/process/retro/2026-08-26-database-manifest-drawio-render.md",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "retro_2026_08_26_database_manifest_drawio_render_\u0440\u0435\u0442\u0440\u043e_manifest_\u0431\u0434_\u0438_\u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u043d\u044b\u0439_\u0440\u0435\u043d\u0434\u0435\u0440_draw_io",
-      "target": "retro_2026_08_26_database_manifest_drawio_render_1_\u0437\u0430\u0434\u0430\u0447\u0430",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_26_database_manifest_drawio_render_1_\u0437\u0430\u0434\u0430\u0447\u0430"
     },
     {
       "relation": "contains",
@@ -56337,9 +56583,9 @@
       "source_file": "docs/process/retro/2026-08-26-database-manifest-drawio-render.md",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "retro_2026_08_26_database_manifest_drawio_render_\u0440\u0435\u0442\u0440\u043e_manifest_\u0431\u0434_\u0438_\u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u043d\u044b\u0439_\u0440\u0435\u043d\u0434\u0435\u0440_draw_io",
-      "target": "retro_2026_08_26_database_manifest_drawio_render_2_\u043a\u0430\u043a_\u0440\u0435\u0448\u0430\u043b",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_26_database_manifest_drawio_render_2_\u043a\u0430\u043a_\u0440\u0435\u0448\u0430\u043b"
     },
     {
       "relation": "contains",
@@ -56347,9 +56593,9 @@
       "source_file": "docs/process/retro/2026-08-26-database-manifest-drawio-render.md",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "retro_2026_08_26_database_manifest_drawio_render_\u0440\u0435\u0442\u0440\u043e_manifest_\u0431\u0434_\u0438_\u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u043d\u044b\u0439_\u0440\u0435\u043d\u0434\u0435\u0440_draw_io",
-      "target": "retro_2026_08_26_database_manifest_drawio_render_3_\u0440\u0435\u0448\u0438\u043b_\u043b\u0438",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_26_database_manifest_drawio_render_3_\u0440\u0435\u0448\u0438\u043b_\u043b\u0438"
     },
     {
       "relation": "contains",
@@ -56357,9 +56603,9 @@
       "source_file": "docs/process/retro/2026-08-26-database-manifest-drawio-render.md",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "retro_2026_08_26_database_manifest_drawio_render_\u0440\u0435\u0442\u0440\u043e_manifest_\u0431\u0434_\u0438_\u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u043d\u044b\u0439_\u0440\u0435\u043d\u0434\u0435\u0440_draw_io",
-      "target": "retro_2026_08_26_database_manifest_drawio_render_4_\u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_26_database_manifest_drawio_render_4_\u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c"
     },
     {
       "relation": "contains",
@@ -56367,9 +56613,9 @@
       "source_file": "docs/process/retro/2026-08-26-database-manifest-drawio-render.md",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "retro_2026_08_26_database_manifest_drawio_render_\u0440\u0435\u0442\u0440\u043e_manifest_\u0431\u0434_\u0438_\u0440\u0435\u043f\u043e\u0437\u0438\u0442\u043e\u0440\u043d\u044b\u0439_\u0440\u0435\u043d\u0434\u0435\u0440_draw_io",
-      "target": "retro_2026_08_26_database_manifest_drawio_render_5_\u043a\u0430\u043a_\u0431\u044b\u043b\u043e_\u0438_\u043a\u0430\u043a_\u0441\u0442\u0430\u043b\u043e",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_26_database_manifest_drawio_render_5_\u043a\u0430\u043a_\u0431\u044b\u043b\u043e_\u0438_\u043a\u0430\u043a_\u0441\u0442\u0430\u043b\u043e"
     },
     {
       "relation": "contains",
@@ -90024,5 +90270,5 @@
       "source_file": "docs/demo-days/demo-5/slides/demo-5-slides.pdf"
     }
   ],
-  "built_at_commit": "aa77e30e87ed68de15be25c6935d6252bf4f25ae"
+  "built_at_commit": "90f07616c13cf7515db42d7f6bae56052220f68f"
 }
