@@ -33,6 +33,8 @@ sab-win-26-parking/
 ├── scripts/                 ← скрипты сборки, линтов, atomic-commit, Claude-hooks
 │   ├── build/               ← сборка ui/ (build-templates.mjs)
 │   ├── claude-hooks/        ← хуки Claude/Codex (см. ниже)
+│   ├── database/            ← schema manifest и проверка трех DDL-представлений
+│   ├── diagrams/            ← установка и репозиторный рендер draw.io
 │   ├── docs/                ← подготовка документации (extract-docx, split-image)
 │   ├── git/                 ← atomic-commit, check-branch-name, reminder
 │   ├── graphify/            ← инкрементальное AST-обновление графа и тесты хуков
@@ -155,6 +157,10 @@ npm run lint:file-names         # имена файлов на латиницу/
 npm run lint:mermaid            # линтер mermaid-диаграмм
 npm run test:sql-oracle         # тесты проверяющего оракула SQL-практики
 npm run sql:oracle -- <команда> # описать или проверить CSV-результат задания
+npm run db:manifest:check       # сверить manifest с bootstrap и ChartDB DDL
+npm run diagrams:check          # проверить полноту draw.io render manifest
+npm run diagrams:install        # установить закрепленный draw.io в .cache/
+npm run diagrams:render         # перерендерить все draw.io-изображения
 npm run format                  # prettier --write
 npm run format:check            # prettier --check
 npm run check:branch            # имя текущей ветки
