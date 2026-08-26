@@ -12,6 +12,7 @@
 - [ADR-006: расчет доступности ПМ в Facility](#adr-006-расчет-доступности-пм-в-facility)
 - [ADR-007: Kafka event bus для онлайн-бронирования (учебный TO-BE)](#adr-007-kafka-event-bus-для-онлайн-бронирования-учебный-to-be)
 - [ADR-008: RabbitMQ для рассылки уведомлений (учебный TO-BE)](#adr-008-rabbitmq-для-рассылки-уведомлений-учебный-to-be)
+- [ADR-009: владение данными и целостность](#adr-009-владение-данными-и-целостность)
 - [Связанные документы](#связанные-документы)
 
 ## ADR-001: доступ на КПП
@@ -20,11 +21,11 @@
 
 ## ADR-002: бронирование и сессия
 
-- [ADR-002: Бронирование vs парковочная сессия](adr-002-booking-vs-session.md) — разделяет мастер-сущности и их ответственность.
+- [ADR-002: Бронирование vs парковочная сессия](adr-002-booking-vs-session.md) — разделяет мастер-сущности, закрепляет обязательную связь `Session -> Booking` и локальную ACID-транзакцию создания пары.
 
 ## ADR-003: стиль развёртывания
 
-- [ADR-003: Модульный монолит](adr-003-modular-monolith.md) — закрепляет стиль развертывания и связи с NFR и предыдущими ADR. Содержит подвыбор «транспорт асинхронной обработки (инвариант 4)» с явным сравнением Apache Kafka / RabbitMQ / Outbox-паттерн и выбором Outbox для MVP (см. слайд 42 [Demo-5](../../demo-days/demo-5/demo-5-script.md#слайд-42-асинхронные-процедуры)).
+- [ADR-003: Модульный монолит](adr-003-modular-monolith.md) — закрепляет стиль развертывания, 15 модулей и изолированные адаптеры. Политика схем, write ownership, локальных транзакций и read contracts уточнена в ADR-009.
 
 ## ADR-004: реестр организаций
 
@@ -32,11 +33,11 @@
 
 ## ADR-005: чтение данных Access Control
 
-- [ADR-005: Стратегия чтения данных Access Control в модульном монолите](adr-005-access-control-direct-db-read.md) — закрепляет прямое чтение чужих агрегатов через именованные SQL view (без записи) для горячего пути allow/deny на КПП.
+- [ADR-005: Стратегия чтения данных Access Control в модульном монолите](adr-005-access-control-direct-db-read.md) — закрепляет provider-owned read-only views и consumer-композицию для горячего пути allow/deny на КПП.
 
 ## ADR-006: расчет доступности ПМ в Facility
 
-- [ADR-006: Расчет доступности ПМ при бронировании — Booking читает инвентарь Facility через view](adr-006-facility-availability-read.md) — расчет «свободно на интервал» делает P1: соединяет свой `bookings` с инвентарем мест P12 через `v_booking_inventory` (паттерн consumer-owned view, как в ADR-005). Команда P1 → P12 «резервирование» удалена как противоречащая ERD; «свободно сейчас» для P18 и E15 остается у P12 на собственных данных.
+- [ADR-006: Расчет доступности ПМ при бронировании — Booking читает инвентарь Facility через view](adr-006-facility-availability-read.md) — `Facility` публикует `facility.v_booking_inventory_v1`, а `Booking` компонует его со своими бронированиями. Команда P1 → P12 «резервирование» удалена как противоречащая ERD.
 
 ## ADR-007: Kafka event bus для онлайн-бронирования (учебный TO-BE)
 
@@ -45,6 +46,10 @@
 ## ADR-008: RabbitMQ для рассылки уведомлений (учебный TO-BE)
 
 - [ADR-008: RabbitMQ как work queue для рассылки уведомлений (учебный TO-BE)](adr-008-rabbitmq-notification-dispatch.md) — продолжение [ADR-007](adr-007-kafka-event-bus-online-booking.md) внутри Notification bounded context. Decision: Direct exchange `notification.direct` с тремя routing keys (sms / email / push), Fanout DLX `notification.dlx` с одной `notification.dlq`, manual ack, единственный publisher в RMQ — Notification Service, Push P1 через `notification.push_inbox`. Outbox для RMQ-публикаций не вводится — заменен детерминированным `notificationId = uuid_v5(eventId, channel)` и двухэтапной дедупликацией. Явно отброшены пять антипаттернов: RMQ как event log, очередь без DLX, один queue на все каналы, прямая публикация в RMQ из Booking/Payment, auto-ack без ручной обработки.
+
+## ADR-009: владение данными и целостность
+
+- [ADR-009: Владение данными и целостность модульного монолита](adr-009-modular-monolith-data-integrity.md) — фиксирует карту `bounded context -> module -> schema -> write owner`, правила FK и logical IDs, provider-owned views, Application Service, локальные ACID-транзакции и демонстрационный `integration.outbox_events`.
 
 ## Связанные документы
 

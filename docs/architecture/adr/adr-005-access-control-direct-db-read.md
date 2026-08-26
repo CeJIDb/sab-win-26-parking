@@ -23,7 +23,7 @@ Proposed
 - активная парковочная сессия по ТС — Session (D3);
 - ТС и статус клиента (ограничен / черный список) — Client / Fleet (D7);
 - задолженность и сумма к оплате — Payment / Billing (D5);
-- действующий долгосрочный договор — Contracts (D6).
+- действующий долгосрочный договор — Contract (D6).
 
 В [C4 L3](../c4/c4-diagrams.md) этот контур описан как «Access Control сверяется с Booking, Session, Fleet, Contract, Billing». На уровне DFD L1 сверки можно реализовать тремя принципиально разными способами, каждый из которых дает разную картинку потоков данных и разные эксплуатационные характеристики.
 
@@ -55,7 +55,7 @@ P4 обращается к 5 соседним сервисам через пуб
 
 ### Option B — Прямое чтение из общей БД
 
-P4 читает чужие таблицы напрямую через именованные SQL view (`v_access_policy_lookup` или per-aggregate read-views), пишет только в свой агрегат `D1` (`access_logs`, `access_points`).
+P4 читает данные соседних модулей через provider-owned SQL views и компонует их в `access.v_access_decision_context_v1`. P4 пишет только решения и аудит в `access.access_logs`; мастер-справочник КПП `facility.access_points` остается у `Facility`.
 
 **Плюсы:**
 
@@ -92,11 +92,11 @@ P4 читает чужие таблицы напрямую через имено
 
 Ключевые инварианты решения:
 
-1. **Чтение без записи.** P4 имеет право читать чужие таблицы (`bookings`, `parking_sessions`, `vehicles`, `clients`, `debts`, `contracts`). P4 не имеет права в них писать — `INSERT`/`UPDATE`/`DELETE` остается у владельца агрегата. Контролируется на уровне репозитория (только `SELECT`-методы) и прав БД (роль `access_control_reader` без `INSERT/UPDATE/DELETE` на чужие таблицы).
-2. **Чтение через именованные view.** Все чужие чтения P4 идут через явные SQL view (`v_access_active_booking_by_grz`, `v_access_active_session_by_grz`, `v_access_client_status`, `v_access_debt_by_session`, `v_access_active_contract_by_client`). View фиксируют контракт чтения и образуют точку, где видно, какие чужие колонки используются — это упрощает миграцию схемы и code review.
-3. **Запись только в свой агрегат.** P4 пишет в `D1` (`access_logs`, `access_points`) — журнал решений и конфигурация точек доступа.
+1. **Чтение без записи.** P4 читает данные бронирований, сессий, ТС, клиентов, долгов и договоров только через публичные read contracts. `INSERT`/`UPDATE`/`DELETE` остается у write owner. В учебной БД это архитектурное правило и правило репозитория; отдельная runtime-роль P4 не создается.
+2. **Provider-owned versioned views.** `Booking`, `Session`, `Customer`, `Payment` и `Contract` публикуют именованные views над своими таблицами и владеют их семантикой. `Access` компонует их в своем репозитории или `access.v_access_decision_context_v1`; он не зависит от базовых таблиц provider.
+3. **Запись только в свой агрегат.** P4 пишет решения, причины, manual override и append-only аудит в `access.access_logs`. `facility.access_points` принадлежит `Facility`; аудит хранит только логический `access_point_id`.
 4. **На DFD L1 это отображается как direct-read семантика.** Хранилище одно (общая PostgreSQL), стрелки чтения от DB к P4 показаны явно.
-5. **Изменение чужой view — breaking change для P4.** Любое переименование колонки или удаление таблицы, которая используется во view P4, требует синхронной правки этих view и регрессионного теста allow/deny.
+5. **Изменение публичного view — versioned breaking change.** Provider обязан согласованно обновить read contract и регрессионный тест allow/deny в одном deployment. Production expand-contract остается рекомендацией, а не частью учебного DDL.
 
 Семантика договорного view фиксируется отдельно:
 
@@ -115,7 +115,7 @@ P4 читает чужие таблицы напрямую через имено
 
 ## Trade-offs
 
-- **P4 связан со схемой чужих таблиц.** Митигация — именованные view как контракт чтения; владелец схемы при breaking change обязан синхронно править view P4.
+- **P4 связан с публичными контрактами соседних модулей.** Митигация — provider-owned versioned views; изменение базовой схемы не должно становиться зависимостью P4.
 - **Слабее граница между bounded contexts.** Митигация — запрет записи на уровне репозитория и прав БД; код-ревью; статический анализ зависимостей (см. ADR-003 next steps).
 - **Сложнее последующая декомпозиция в микросервисы.** Митигация — view являются той же точкой замены: при выделении в сервис view заменяется на API-вызов один-в-один.
 - **Риск рассинхронизации логики.** Если в Booking меняется правило «активная бронь», P4 должен использовать ту же логику. Митигация — view определяет «активная бронь» на уровне SQL и является единым источником истины для всех консьюмеров.
@@ -138,8 +138,8 @@ P4 читает чужие таблицы напрямую через имено
 
 ### Mitigation
 
-- **Контракт через view:** все чужие чтения P4 — только через `v_access_*` view; прямые `SELECT` из чужих таблиц в коде P4 запрещены.
-- **Права БД:** роль `access_control_reader` имеет `SELECT` на используемые view, не имеет `INSERT/UPDATE/DELETE` на чужие таблицы.
+- **Контракт через view:** все чужие чтения P4 — только через provider-owned `v_access_*` views и составной контракт `access.v_access_decision_context_v1`; прямые `SELECT` из чужих таблиц в коде P4 запрещены.
+- **Права БД:** отдельные runtime-роли внутренних модулей не входят в учебную модель; состав и результат views проверяются SQL-тестами, а write ownership — архитектурой и репозиториями.
 - **Регрессионный тест:** ключевые UC-12.1 / UC-12.6 покрыты интеграционными тестами на полную БД; любая миграция чужой схемы прогоняет их.
 - **Матрица договорного доступа:** `ACTIVE` при `archived_at IS NULL` может участвовать в `allow`; `PENDING_ACTIVATION`, `SUSPENDED`, `CANCELLED`, `EXPIRED`, `TERMINATED`, а также запись с архивной отметкой дают `deny`. Комбинация `SIGNED + PENDING_ACTIVATION` также дает `deny`.
 - **Документация:** список view P4 поддерживается в [DFD L1](../../artifacts/dfd-l1.md) и в [ERD](../database/erd/erd-normalized-er-model.md) с указанием владельца таблиц.
@@ -147,7 +147,8 @@ P4 читает чужие таблицы напрямую через имено
 ## Next steps
 
 - **DFD L1:** добавить read-стрелки `DB → P4` с подписями по 5 агрегатам; общая БД оформляется как один узел.
-- **ERD / SQL:** определить view `v_access_active_booking_by_grz`, `v_access_active_session_by_grz`, `v_access_client_status`, `v_access_debt_by_session`, `v_access_active_contract_by_client` в схеме Access Control; договорное view использует только `lifecycle_status = ACTIVE AND archived_at IS NULL`.
+- **ERD / SQL:** provider-owned контракты зафиксированы как `booking.v_access_active_booking_v1`, `session.v_access_active_session_v1`, `client.v_access_vehicle_identity_v1`, `payment.v_access_financial_clearance_v1`, `contract.v_access_active_contract_by_client_v1` и `facility.v_access_point_v1`; составной consumer-контракт — `access.v_access_decision_context_v1`. Договорный view использует только `lifecycle_status = ACTIVE AND archived_at IS NULL` и подписанную текущую попытку.
 - **NFR / SLO:** зафиксировать latency budget allow/deny на КПП (отдельный SLO, не сводимый к NFR-EXT-PERF-002).
 - **Ревью при выделении модуля:** при кандидатуре P4 на extraction в сервис — пересмотреть стратегию: view → API.
 - **Связь с ADR-003 инв. 5:** не противоречит — записи остаются у владельцев, чтения через view допускаются.
+- **Связь с ADR-009:** владелец каждой таблицы публикует и версионирует свой read contract; `Access` отвечает только за композицию и решение `allow/deny`.

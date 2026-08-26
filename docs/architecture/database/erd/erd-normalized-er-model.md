@@ -641,7 +641,10 @@ erDiagram
 
 Этот документ фиксирует **нормализованную ER-модель** предметной области парковочной платформы на основе текущей концептуальной модели.
 
-Документ актуализируется по [DDL ERD для PostgreSQL (`public`)](../../../../sql/database/chartdb-postgresql-erd-normalized-public.sql); при расхождении приоритет отдается актуальной SQL-схеме.
+Физическая модель актуализируется по
+[каноническому PostgreSQL bootstrap](../../../../sql/database/postgresql-bootstrap.sql).
+Оба ChartDB-файла являются производными visual-only экспортами; при расхождении
+приоритет всегда у bootstrap.
 
 Связь «бронирование — парковочная сессия» и отсутствие парковочной сессии без бронирования соответствуют решению **Option D** в [ADR-002](../../adr/adr-002-booking-vs-session.md) (сессия опирается на `bookings`).
 
@@ -663,7 +666,10 @@ erDiagram
 ## Легенда имен
 
 В Mermaid используются ASCII-имена сущностей и атрибутов для совместимости с редакторами и рендерерами; в тексте ниже пояснения по-русски. Связь `CLIENT ||--o{ CONTRACT : has` отражает доменную связь «клиент — договор».
-Во всех разделах ниже кросс-контекстные связи документируются как логические ссылки (без `REFERENCES`).
+Кросс-контекстные связи по умолчанию являются logical ID. Исключения —
+зарегистрированные FK `Contract -> Customer` и `Session -> Booking` с
+`ON UPDATE/DELETE RESTRICT`; полный механизм каждой ссылки приведен в реестре
+ниже.
 
 ## Соглашения по типам данных (PostgreSQL)
 
@@ -735,7 +741,7 @@ erDiagram
 | `v_access_active_contract_by_client`           | view                                               | доступ только для `ACTIVE`, без архивной отметки и с защитной проверкой текущей попытки `SIGNED`                                                                                                                                                                                                                                                                                              |
 | `bookings`                                     | **BIGINT**                                         | FK логические; `status` `booking_status_enum`; `type` `booking_type_enum`; `start_at`/`end_at` TIMESTAMPTZ                                                                                                                                                                                                                                                                                    |
 | `invoices`                                     | **BIGINT**                                         | `type` `invoice_type_enum`; `status` `invoice_status_enum`; `amount_due_minor`                                                                                                                                                                                                                                                                                                                |
-| `parking_sessions`                             | **BIGINT**                                         | FK логические; `status` `parking_session_status_enum`                                                                                                                                                                                                                                                                                                                                         |
+| `parking_sessions`                             | **BIGINT**                                         | зарегистрированный FK `booking_id -> booking.bookings.id`; `status` `parking_session_status_enum`                                                                                                                                                                                                                                                                                             |
 | `payments`                                     | **BIGINT**                                         | FK **BIGINT** на счет; `payment_method_id` FK BIGINT → `payment_methods`; `status` `payment_status_enum`; `amount_minor`                                                                                                                                                                                                                                                                      |
 | `payment_methods`                              | **BIGINT**                                         | справочник `payment`; `code` VARCHAR UNIQUE; FK из `payments.payment_method_id`                                                                                                                                                                                                                                                                                                               |
 | `receipts`                                     | **BIGINT**                                         | FK **BIGINT** на платеж; `fiscal_number` VARCHAR UNIQUE; `fiscal_status` `receipt_fiscal_status_enum`; `amount_minor`                                                                                                                                                                                                                                                                         |
@@ -744,7 +750,7 @@ erDiagram
 | `notification_templates`                       | **BIGINT**                                         | `type` `notification_channel_enum`; `body` TEXT; `subject` VARCHAR                                                                                                                                                                                                                                                                                                                            |
 | `notifications`                                | **BIGINT**                                         | схема `notification`; `subject_type` `subject_entity_enum`; `channel` `notification_channel_enum`; `delivery_status` `notification_delivery_status_enum`; `delivery_address` VARCHAR(320) NOT NULL                                                                                                                                                                                            |
 | `appeals`                                      | **BIGINT**                                         | схема `support`; `subject_type` `subject_entity_enum`; `subject_id` BIGINT; `type` `appeal_type_enum`; `channel` `appeal_channel_enum`; `status` `appeal_status_enum`; CHECK((subject_type IS NULL)=(subject_id IS NULL))                                                                                                                                                                     |
-| `access_logs`                                  | **BIGINT**                                         | схема `report`; `access_point_id` BIGINT NOT NULL логический; `parking_session_id` BIGINT nullable логический; `vehicle_id` BIGINT nullable; `direction` `access_log_direction_enum`; `decision` `access_decision_enum`; `decided_at` TIMESTAMPTZ NOT NULL; append-only                                                                                                                       |
+| `access_logs`                                  | **BIGINT**                                         | схема `access`; `access_point_id` BIGINT NOT NULL logical; `parking_session_id` BIGINT nullable logical; `vehicle_id` BIGINT nullable; `direction` `access_log_direction_enum`; `decision` `access_decision_enum`; `decided_at` TIMESTAMPTZ NOT NULL; append-only                                                                                                                             |
 
 Индексы: на каждом столбце FK на стороне «многие» — B-tree (и частичные индексы под типовые `WHERE`, когда появятся профили нагрузки).
 
@@ -753,7 +759,7 @@ erDiagram
 - **Аудитные метки** — изменяемые таблицы имеют `created_at TIMESTAMPTZ NOT NULL DEFAULT now()` и `updated_at TIMESTAMPTZ NOT NULL DEFAULT now()`. Обновление `updated_at` обеспечивается триггером `moddatetime`. Append-only истории договора вместо них используют бизнес-время `occurred_at` и время фиксации `recorded_at`; `contract_inbox_events` использует `received_at` и `processed_at`. Для **наглядности** (и при переносе в DrawSQL) поля перечислены в разделах атрибутов ниже; в Mermaid-диаграмме часть технических меток опущена, чтобы не перегружать схему.
 - **Поля-перечисления** (`status`, `channel`, технические `type` и аналоги) — хранить как PostgreSQL `ENUM`. Конкретные имена enum-типов фиксируются в этом документе и миграциях.
 - **Бизнес-классификаторы** (`parkings.parking_type_id`, `tariffs.tariff_type_id`, `agreements.agreement_type_id`, `benefit_documents.benefit_category_id`, `tariffs.benefit_category_id`) — хранить отдельными lookup-таблицами с суррогатным `id`, стабильным `code`, отображаемым `name` и `description`.
-- **Схемная изоляция** — таблицы распределяются по PostgreSQL-схемам в соответствии с bounded context (ADR-003): `facility`, `booking`, `session`, `tariff`, `payment`, `contract`, `client`, `support`, `employee`, `notification`, `auth`, `pii`. В REFERENCES ниже имена схем опущены — уточняются в миграциях.
+- **Схемная изоляция** — stateful-таблицы распределяются по схемам `access`, `booking`, `session`, `tariff`, `payment`, `contract`, `client`, `facility`, `notification`, `support`, `employee` и `report`. Схемы `auth` и `pii` вспомогательные, владелец указан для каждой таблицы; `integration` принадлежит интеграционной инфраструктуре. Схема `calculation` зарезервирована за одноименным модулем и пока не содержит stateful-таблиц.
 
 ## Атрибуты по сущностям (PostgreSQL)
 
@@ -848,12 +854,12 @@ erDiagram
 
 ### `zone_type_vehicle_types`
 
-| Атрибут           | Тип PostgreSQL                                                                                      |
-| ----------------- | --------------------------------------------------------------------------------------------------- |
-| `zone_type_id`    | `BIGINT` `NOT NULL` `REFERENCES zone_types(id)`                                                     |
-| `vehicle_type_id` | `BIGINT` `NOT NULL` — логическая ссылка на `facility.vehicle_types(id)` (без `REFERENCES`, ADR-003) |
-| `created_at`      | `TIMESTAMPTZ` `NOT NULL` `DEFAULT now()`                                                            |
-| `updated_at`      | `TIMESTAMPTZ` `NOT NULL` `DEFAULT now()` — обновление триггером `moddatetime`                       |
+| Атрибут           | Тип PostgreSQL                                                                |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `zone_type_id`    | `BIGINT` `NOT NULL` `REFERENCES zone_types(id)`                               |
+| `vehicle_type_id` | `BIGINT` `NOT NULL` `REFERENCES facility.vehicle_types(id)`                   |
+| `created_at`      | `TIMESTAMPTZ` `NOT NULL` `DEFAULT now()`                                      |
+| `updated_at`      | `TIMESTAMPTZ` `NOT NULL` `DEFAULT now()` — обновление триггером `moddatetime` |
 
 Составной первичный ключ: `PRIMARY KEY (zone_type_id, vehicle_type_id)`.
 
@@ -1219,7 +1225,7 @@ erDiagram
 | Атрибут                      | Тип PostgreSQL                                                                              |
 | ---------------------------- | ------------------------------------------------------------------------------------------- |
 | `id`                         | `BIGINT` `GENERATED BY DEFAULT AS IDENTITY` `PRIMARY KEY`                                   |
-| `client_id`                  | `BIGINT` `NOT NULL` `REFERENCES clients(id)`                                                |
+| `client_id`                  | `BIGINT` `NOT NULL` `REFERENCES client.clients(id) ON UPDATE RESTRICT ON DELETE RESTRICT`   |
 | `contract_template_id`       | `BIGINT` `REFERENCES contract_templates(id)`                                                |
 | `contract_number`            | `VARCHAR(64)` `NOT NULL` `UNIQUE`                                                           |
 | `start_date`                 | `DATE` `NOT NULL`                                                                           |
@@ -1387,17 +1393,20 @@ Append-only история изменений статуса бронирова�
 
 ### `parking_sessions`
 
-| Атрибут      | Тип PostgreSQL                                                                |
-| ------------ | ----------------------------------------------------------------------------- |
-| `id`         | `BIGINT` `GENERATED BY DEFAULT AS IDENTITY` `PRIMARY KEY`                     |
-| `booking_id` | `BIGINT` `NOT NULL`                                                           |
-| `entry_time` | `TIMESTAMPTZ` `NOT NULL`                                                      |
-| `exit_time`  | `TIMESTAMPTZ`                                                                 |
-| `status`     | `parking_session_status_enum` `NOT NULL` — значения: `ACTIVE`, `COMPLETED`    |
-| `created_at` | `TIMESTAMPTZ` `NOT NULL` `DEFAULT now()`                                      |
-| `updated_at` | `TIMESTAMPTZ` `NOT NULL` `DEFAULT now()` — обновление триггером `moddatetime` |
+| Атрибут      | Тип PostgreSQL                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------- |
+| `id`         | `BIGINT` `GENERATED BY DEFAULT AS IDENTITY` `PRIMARY KEY`                                   |
+| `booking_id` | `BIGINT` `NOT NULL` `REFERENCES booking.bookings(id) ON UPDATE RESTRICT ON DELETE RESTRICT` |
+| `entry_time` | `TIMESTAMPTZ` `NOT NULL`                                                                    |
+| `exit_time`  | `TIMESTAMPTZ`                                                                               |
+| `status`     | `parking_session_status_enum` `NOT NULL` — значения: `ACTIVE`, `COMPLETED`                  |
+| `created_at` | `TIMESTAMPTZ` `NOT NULL` `DEFAULT now()`                                                    |
+| `updated_at` | `TIMESTAMPTZ` `NOT NULL` `DEFAULT now()` — обновление триггером `moddatetime`               |
 
-FK в `parking_sessions` хранятся без `REFERENCES`-constraint (схемная изоляция ADR-003). Детали допуска и прохода через КПП фиксируются в `access_logs`, а `parking_sessions` хранит только факт пребывания ТС на парковке.
+`parking_sessions.booking_id` — зарегистрированный межконтекстный FK с
+`RESTRICT/RESTRICT` и без `UNIQUE`: одна бронь может иметь несколько сессий.
+Детали допуска и прохода через КПП фиксируются в `access.access_logs`, а
+`parking_sessions` хранит только факт пребывания ТС на парковке.
 
 Примечание (совместимость с ранними версиями модели): ранее допускалось значение `INTERRUPTED`; теперь заменено на `COMPLETED` (причина завершения фиксируется отдельно на уровне домена/сервиса, не в этом поле).
 
@@ -1538,7 +1547,7 @@ FK в `parking_sessions` хранятся без `REFERENCES`-constraint (схе
 
 ### `access_logs`
 
-> Таблица принадлежит схеме `report`. Append-only журнал событий допуска на точках доступа `access_points`. Все FK — логические (без REFERENCES-constraint; схемная изоляция ADR-003).
+> Таблица принадлежит схеме `access`. Это append-only операционный журнал решений на точках доступа `facility.access_points`. Все его межконтекстные ссылки являются logical ID; аналитика читает журнал через provider-owned проекцию `report.v_access_activity_v1`.
 
 | Атрибут              | Тип PostgreSQL                                                          |
 | -------------------- | ----------------------------------------------------------------------- |
@@ -1556,7 +1565,7 @@ FK в `parking_sessions` хранятся без `REFERENCES`-constraint (схе
 
 ### `outbox_events`
 
-Таблица transactional outbox для публикации доменных событий во внешние интеграции.
+Демонстрационная таблица transactional outbox в схеме `integration`. Она показывает атомарную запись `доменное изменение + событие`, но не реализует доставку: claim/lease/retry API, воркер и гарантии публикации находятся вне scope учебного DDL.
 
 | Атрибут          | Тип PostgreSQL                                            |
 | ---------------- | --------------------------------------------------------- |
@@ -2520,7 +2529,7 @@ FK в `parking_sessions` хранятся без `REFERENCES`-constraint (схе
 
 ### 38. `outbox_events` — Исходящие события
 
-Назначение: transactional outbox для гарантированной публикации доменных событий во внешние интеграции и асинхронные обработчики.
+Назначение: демонстрационная запись исходящего доменного события в одной транзакции с локальным изменением. Таблица не заявляет гарантированную публикацию и не содержит operational API обработчика.
 
 Ключевые поля:
 
@@ -2540,7 +2549,7 @@ FK в `parking_sessions` хранятся без `REFERENCES`-constraint (схе
 Комментарий:
 
 - запись создается в той же транзакции, что и доменное изменение;
-- `processed_at IS NULL` означает, что событие еще не обработано или не опубликовано.
+- `processed_at IS NULL` — учебный маркер отсутствия фиксации обработки; он не задает claim/lease/retry-протокол и сам по себе не обеспечивает доставку.
 
 ---
 
@@ -2670,7 +2679,7 @@ FK в `parking_sessions` хранятся без `REFERENCES`-constraint (схе
 | `appeals.subject_type / subject_id`                    | `CHECK ((subject_type IS NULL) = (subject_id IS NULL))`        | —                                                                                                                                                                                                                  |
 | `invoices` тип/поля                                    | частично через `type CHECK`                                    | триггер или Application Service                                                                                                                                                                                    |
 | `client_accounts.password_hash` — LOCAL vs OAuth       | —                                                              | Триггер `BEFORE INSERT/UPDATE`: при LOCAL — `password_hash NOT NULL` и задан хотя бы один из `phone_e164` / `email_normalized` / `login`; при IdP — `provider_subject_id NOT NULL`, `password_hash` допустимо NULL |
-| Консистентность FK без REFERENCES                      | —                                                              | Application Service (валидация при записи)                                                                                                                                                                         |
+| Консистентность logical ID без `REFERENCES`            | —                                                              | Индекс и lifecycle без hard delete; Application Service валидирует запись, будущий `verify-data.sql` ищет сироты                                                                                                   |
 | `parking_schedules` уникальность                       | `UNIQUE (parking_id, day_of_week, effective_from)`             | —                                                                                                                                                                                                                  |
 | `organization_bank_accounts.is_primary` единственность | `CREATE UNIQUE INDEX ... WHERE is_primary = true`              | —                                                                                                                                                                                                                  |
 | `payments.provider_id` уникальность                    | `CREATE UNIQUE INDEX ... WHERE provider_id IS NOT NULL`        | —                                                                                                                                                                                                                  |
@@ -2822,9 +2831,163 @@ CREATE INDEX ON access_logs(vehicle_id) WHERE vehicle_id IS NOT NULL;         --
 
 5. **Создание настроек при регистрации клиента:** `notification_settings` и `payment_settings` имеют `UNIQUE(client_id)`. Application Service обязан создавать дефолтные записи при регистрации клиента — иначе нарушится инвариант `CLIENT 1:1 NOTIFICATION_SETTINGS`. _(Не требует изменений в схеме — это контракт Application Service.)_
 
-### 7. Схема `report` (контекст `Отчет`)
+### 7. Схемы `access`, `report`, `integration` и `calculation`
 
-Схема содержит таблицу `access_logs` — append-only журнал событий точек доступа `access_points`. Аналитические агрегаты и read-модели формируются через проекции доменных событий от `Бронирование`, `Сессия`, `Платеж`, `Доступ` и других контекстов. Физически — отдельная схема `report`; в перспективе — materialized views или отдельная read replica (ADR-003, trade-offs).
+Операционный append-only журнал `access_logs` принадлежит `Access` и хранится в
+схеме `access`. `Analytics` владеет схемой `report` и получает данные через
+проекции/read-only контракты. `integration.outbox_events` принадлежит
+`Integration Infrastructure`; это демонстрационный объект без worker API и
+гарантий доставки. Схема `calculation` зарезервирована за `Calculation` для
+потребительских расчетных snapshots.
+
+## Модульное владение и реестр целостности
+
+Канонический физический источник — [PostgreSQL bootstrap](../../../../sql/database/postgresql-bootstrap.sql). ChartDB-файлы являются только производными visual-only экспортами. Модуль — единственный логический write owner; `auth` и `pii` являются вспомогательными security-схемами, а не bounded contexts.
+
+### Реестр таблиц
+
+| Таблица                                      | Write owner                  | Роль                                 |
+| -------------------------------------------- | ---------------------------- | ------------------------------------ |
+| `facility.parking_types`                     | `Facility`                   | справочник                           |
+| `facility.zone_types`                        | `Facility`                   | справочник                           |
+| `facility.vehicle_types`                     | `Facility`                   | справочник                           |
+| `facility.operational_statuses`              | `Facility`                   | справочник                           |
+| `client.benefit_categories`                  | `Customer`                   | справочник                           |
+| `integration.outbox_events`                  | `Integration Infrastructure` | демонстрационная техническая таблица |
+| `client.agreement_types`                     | `Customer`                   | справочник                           |
+| `employee.employee_roles`                    | `Employee`                   | справочник                           |
+| `tariff.tariff_types`                        | `Tariff`                     | справочник                           |
+| `payment.payment_methods`                    | `Payment`                    | справочник                           |
+| `client.clients`                             | `Customer`                   | stateful-модель                      |
+| `facility.parkings`                          | `Facility`                   | stateful-модель                      |
+| `facility.parking_schedules`                 | `Facility`                   | stateful-модель                      |
+| `facility.sectors`                           | `Facility`                   | stateful-модель                      |
+| `facility.zone_type_vehicle_types`           | `Facility`                   | справочник                           |
+| `facility.access_points`                     | `Facility`                   | stateful-модель                      |
+| `tariff.tariffs`                             | `Tariff`                     | stateful-модель                      |
+| `facility.zone_type_tariffs`                 | `Facility`                   | связующая таблица                    |
+| `facility.parking_places`                    | `Facility`                   | stateful-модель                      |
+| `auth.client_accounts`                       | `Customer`                   | stateful-модель                      |
+| `client.notification_settings`               | `Customer`                   | stateful-модель                      |
+| `client.notification_settings_channels`      | `Customer`                   | связующая таблица                    |
+| `client.payment_settings`                    | `Customer`                   | stateful-модель                      |
+| `pii.passport_data`                          | `Customer`                   | stateful-модель                      |
+| `pii.benefit_documents`                      | `Customer`                   | stateful-модель                      |
+| `client.organizations`                       | `Customer`                   | stateful-модель                      |
+| `client.organization_bank_accounts`          | `Customer`                   | stateful-модель                      |
+| `client.agreements`                          | `Customer`                   | stateful-модель                      |
+| `employee.employees`                         | `Employee`                   | stateful-модель                      |
+| `auth.employee_accounts`                     | `Employee`                   | stateful-модель                      |
+| `client.vehicles`                            | `Customer`                   | stateful-модель                      |
+| `tariff.tariff_rates`                        | `Tariff`                     | stateful-модель                      |
+| `contract.contract_templates`                | `Contract`                   | stateful-модель                      |
+| `contract.contracts`                         | `Contract`                   | stateful-модель                      |
+| `contract.contract_signing_attempts`         | `Contract`                   | stateful-модель                      |
+| `contract.contract_signing_status_history`   | `Contract`                   | append-only история/аудит            |
+| `contract.contract_lifecycle_status_history` | `Contract`                   | append-only история/аудит            |
+| `contract.contract_inbox_events`             | `Contract`                   | stateful-модель                      |
+| `booking.bookings`                           | `Booking`                    | stateful-модель                      |
+| `booking.booking_status_history`             | `Booking`                    | append-only история/аудит            |
+| `payment.invoices`                           | `Payment`                    | stateful-модель                      |
+| `session.parking_sessions`                   | `Session`                    | stateful-модель                      |
+| `payment.payments`                           | `Payment`                    | stateful-модель                      |
+| `payment.receipts`                           | `Payment`                    | stateful-модель                      |
+| `payment.refunds`                            | `Payment`                    | stateful-модель                      |
+| `payment.debts`                              | `Payment`                    | stateful-модель                      |
+| `notification.notification_templates`        | `Notification`               | stateful-модель                      |
+| `notification.notifications`                 | `Notification`               | stateful-модель                      |
+| `support.appeals`                            | `Support`                    | stateful-модель                      |
+| `access.access_logs`                         | `Access`                     | append-only история/аудит            |
+
+Схема `calculation` принадлежит модулю `Calculation`, но таблиц пока не содержит: расчетные snapshots добавляются только вместе с использующим их агрегатом. `SkudAdapter` и `DisplayAdapter` stateful-таблиц не имеют.
+
+### Реестр полей `*_id`
+
+| Поле                                                          | Source owner                 | Target / owner                                         | Механизм               | Индекс           | Lifecycle и проверка                                                 |
+| ------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------ | ---------------------- | ---------------- | -------------------------------------------------------------------- |
+| `integration.outbox_events.aggregate_id`                      | `Integration Infrastructure` | `aggregate_type задает агрегат` / `dynamic`            | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `facility.parkings.parking_type_id`                           | `Facility`                   | `facility.parking_types` / `Facility`                  | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `facility.parkings.operational_status_id`                     | `Facility`                   | `facility.operational_statuses` / `Facility`           | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `facility.parking_schedules.parking_id`                       | `Facility`                   | `facility.parkings` / `Facility`                       | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `facility.sectors.parking_id`                                 | `Facility`                   | `facility.parkings` / `Facility`                       | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `facility.sectors.zone_type_id`                               | `Facility`                   | `facility.zone_types` / `Facility`                     | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `facility.sectors.operational_status_id`                      | `Facility`                   | `facility.operational_statuses` / `Facility`           | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `facility.zone_type_vehicle_types.zone_type_id`               | `Facility`                   | `facility.zone_types` / `Facility`                     | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `facility.zone_type_vehicle_types.vehicle_type_id`            | `Facility`                   | `facility.vehicle_types` / `Facility`                  | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `facility.access_points.parking_id`                           | `Facility`                   | `facility.parkings` / `Facility`                       | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `facility.access_points.operational_status_id`                | `Facility`                   | `facility.operational_statuses` / `Facility`           | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `tariff.tariffs.tariff_type_id`                               | `Tariff`                     | `tariff.tariff_types` / `Tariff`                       | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `tariff.tariffs.benefit_category_id`                          | `Tariff`                     | `client.benefit_categories` / `Customer`               | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `facility.zone_type_tariffs.zone_type_id`                     | `Facility`                   | `facility.zone_types` / `Facility`                     | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `facility.zone_type_tariffs.tariff_id`                        | `Facility`                   | `tariff.tariffs` / `Tariff`                            | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `facility.parking_places.sector_id`                           | `Facility`                   | `facility.sectors` / `Facility`                        | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `facility.parking_places.override_tariff_id`                  | `Facility`                   | `tariff.tariffs` / `Tariff`                            | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `facility.parking_places.operational_status_id`               | `Facility`                   | `facility.operational_statuses` / `Facility`           | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `auth.client_accounts.client_id`                              | `Customer`                   | `client.clients` / `Customer`                          | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `auth.client_accounts.provider_subject_id`                    | `Customer`                   | `внешний IdP` / `External`                             | external ID            | да               | immutable; scoped `UNIQUE`; сверка контракта                         |
+| `client.notification_settings.client_id`                      | `Customer`                   | `client.clients` / `Customer`                          | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `client.notification_settings_channels.settings_id`           | `Customer`                   | `client.notification_settings` / `Customer`            | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `client.payment_settings.client_id`                           | `Customer`                   | `client.clients` / `Customer`                          | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `client.payment_settings.external_payer_id`                   | `Customer`                   | `внешний платежный профиль` / `External`               | external ID            | да               | immutable; scoped `UNIQUE`; сверка контракта                         |
+| `pii.passport_data.client_id`                                 | `Customer`                   | `client.clients` / `Customer`                          | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `pii.benefit_documents.benefit_category_id`                   | `Customer`                   | `client.benefit_categories` / `Customer`               | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `pii.benefit_documents.client_id`                             | `Customer`                   | `client.clients` / `Customer`                          | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `client.organizations.client_id`                              | `Customer`                   | `client.clients` / `Customer`                          | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `client.organization_bank_accounts.organization_id`           | `Customer`                   | `client.organizations` / `Customer`                    | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `client.agreements.client_id`                                 | `Customer`                   | `client.clients` / `Customer`                          | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `client.agreements.agreement_type_id`                         | `Customer`                   | `client.agreement_types` / `Customer`                  | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `employee.employees.role_id`                                  | `Employee`                   | `employee.employee_roles` / `Employee`                 | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `auth.employee_accounts.employee_id`                          | `Employee`                   | `employee.employees` / `Employee`                      | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `client.vehicles.client_id`                                   | `Customer`                   | `client.clients` / `Customer`                          | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `client.vehicles.vehicle_type_id`                             | `Customer`                   | `facility.vehicle_types` / `Facility`                  | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `tariff.tariff_rates.tariff_id`                               | `Tariff`                     | `tariff.tariffs` / `Tariff`                            | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `contract.contracts.client_id`                                | `Contract`                   | `client.clients` / `Customer`                          | registered FK          | да               | `ON UPDATE/DELETE RESTRICT`; target без hard delete                  |
+| `contract.contracts.contract_template_id`                     | `Contract`                   | `contract.contract_templates` / `Contract`             | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `contract.contracts.current_signing_attempt_id`               | `Contract`                   | `contract.contract_signing_attempts` / `Contract`      | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `contract.contract_signing_attempts.contract_id`              | `Contract`                   | `contract.contracts` / `Contract`                      | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `contract.contract_signing_attempts.edo_document_id`          | `Contract`                   | `внешний документ ЭДО` / `External`                    | external ID            | да               | immutable; scoped `UNIQUE`; сверка контракта                         |
+| `contract.contract_signing_status_history.signing_attempt_id` | `Contract`                   | `contract.contract_signing_attempts` / `Contract`      | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `contract.contract_signing_status_history.transition_id`      | `Contract`                   | `справочник переходов Contract` / `Contract`           | код перехода           | да               | закрытый набор/`CHECK`; история append-only                          |
+| `contract.contract_signing_status_history.source_event_id`    | `Contract`                   | `внешнее событие` / `External`                         | external ID            | да               | immutable; scoped `UNIQUE`; сверка контракта                         |
+| `contract.contract_lifecycle_status_history.contract_id`      | `Contract`                   | `contract.contracts` / `Contract`                      | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `contract.contract_lifecycle_status_history.transition_id`    | `Contract`                   | `справочник переходов Contract` / `Contract`           | код перехода           | да               | закрытый набор/`CHECK`; история append-only                          |
+| `contract.contract_lifecycle_status_history.source_event_id`  | `Contract`                   | `внешнее событие` / `External`                         | external ID            | да               | immutable; scoped `UNIQUE`; сверка контракта                         |
+| `contract.contract_inbox_events.external_event_id`            | `Contract`                   | `внешнее событие ЭДО` / `External`                     | external ID            | да               | immutable; scoped `UNIQUE`; сверка контракта                         |
+| `contract.contract_inbox_events.signing_attempt_id`           | `Contract`                   | `contract.contract_signing_attempts` / `Contract`      | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `booking.bookings.vehicle_id`                                 | `Booking`                    | `client.vehicles` / `Customer`                         | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `booking.bookings.parking_place_id`                           | `Booking`                    | `facility.parking_places` / `Facility`                 | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `booking.bookings.contract_id`                                | `Booking`                    | `contract.contracts` / `Contract`                      | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `booking.bookings.tariff_id`                                  | `Booking`                    | `tariff.tariffs` / `Tariff`                            | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `booking.booking_status_history.booking_id`                   | `Booking`                    | `booking.bookings` / `Booking`                         | внутримодульный FK     | нет, обоснованно | родитель удаляется только после зависимых строк                      |
+| `booking.booking_status_history.changed_by_employee_id`       | `Booking`                    | `employee.employees` / `Employee`                      | historical logical ID  | да               | append-only; сохраняется после деактивации target                    |
+| `booking.booking_status_history.changed_by_client_id`         | `Booking`                    | `client.clients` / `Customer`                          | historical logical ID  | да               | append-only; сохраняется после деактивации target                    |
+| `payment.invoices.booking_id`                                 | `Payment`                    | `booking.bookings` / `Booking`                         | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `payment.invoices.contract_id`                                | `Payment`                    | `contract.contracts` / `Contract`                      | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `session.parking_sessions.booking_id`                         | `Session`                    | `booking.bookings` / `Booking`                         | registered FK          | да               | `ON UPDATE/DELETE RESTRICT`; target без hard delete                  |
+| `payment.payments.invoice_id`                                 | `Payment`                    | `payment.invoices` / `Payment`                         | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `payment.payments.payment_method_id`                          | `Payment`                    | `payment.payment_methods` / `Payment`                  | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `payment.payments.provider_id`                                | `Payment`                    | `внешняя операция PSP` / `External`                    | external ID            | да               | immutable; scoped `UNIQUE`; сверка контракта                         |
+| `payment.receipts.payment_id`                                 | `Payment`                    | `payment.payments` / `Payment`                         | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `payment.refunds.payment_id`                                  | `Payment`                    | `payment.payments` / `Payment`                         | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `payment.refunds.refund_provider_id`                          | `Payment`                    | `внешний возврат PSP` / `External`                     | external ID            | да               | immutable; scoped `UNIQUE`; сверка контракта                         |
+| `payment.debts.invoice_id`                                    | `Payment`                    | `payment.invoices` / `Payment`                         | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `payment.debts.client_id`                                     | `Payment`                    | `client.clients` / `Customer`                          | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `notification.notifications.notification_template_id`         | `Notification`               | `notification.notification_templates` / `Notification` | внутримодульный FK     | да               | родитель удаляется только после зависимых строк                      |
+| `notification.notifications.client_id`                        | `Notification`               | `client.clients` / `Customer`                          | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `notification.notifications.initiator_employee_id`            | `Notification`               | `employee.employees` / `Employee`                      | historical logical ID  | да               | append-only; сохраняется после деактивации target                    |
+| `notification.notifications.subject_id`                       | `Notification`               | `subject_type задает агрегат` / `Polymorphic`          | polymorphic logical ID | да               | парный `CHECK`; target без hard delete; `verify-data.sql`            |
+| `support.appeals.client_id`                                   | `Support`                    | `client.clients` / `Customer`                          | logical ID             | да               | target status/tombstone, без hard delete; сироты — `verify-data.sql` |
+| `support.appeals.employee_id`                                 | `Support`                    | `employee.employees` / `Employee`                      | historical logical ID  | да               | append-only; сохраняется после деактивации target                    |
+| `support.appeals.subject_id`                                  | `Support`                    | `subject_type задает агрегат` / `Polymorphic`          | polymorphic logical ID | да               | парный `CHECK`; target без hard delete; `verify-data.sql`            |
+| `access.access_logs.access_point_id`                          | `Access`                     | `facility.access_points` / `Facility`                  | historical logical ID  | да               | append-only; сохраняется после деактивации target                    |
+| `access.access_logs.parking_session_id`                       | `Access`                     | `session.parking_sessions` / `Session`                 | historical logical ID  | да               | append-only; сохраняется после деактивации target                    |
+| `access.access_logs.vehicle_id`                               | `Access`                     | `client.vehicles` / `Customer`                         | historical logical ID  | да               | append-only; сохраняется после деактивации target                    |
+
+### Контракты чтения и транзакционная граница
+
+Versioned provider-owned views: `client.v_access_vehicle_identity_v1`, `booking.v_access_active_booking_v1`, `session.v_access_active_session_v1`, `payment.v_access_financial_clearance_v1`, `contract.v_contract_current_state`, `contract.v_access_active_contract_by_client`, `contract.v_access_active_contract_by_client_v1`, `facility.v_access_point_v1` и `facility.v_booking_inventory_v1`. `access.v_access_decision_context_v1` является consumer composition только над публичными views. `report.v_access_activity_v1` — eventual read-проекция операционного журнала `access.access_logs`.
+
+Application Service оркестрирует один use case через публичные интерфейсы модулей: локальные изменения и `integration.outbox_events` фиксируются в одной ACID-транзакции. Сетевые вызовы к СКУД, ЭДО, PSP и каналам уведомлений до commit запрещены. Outbox демонстрационный: claim/lease/retry API и гарантии доставки не заявлены.
 
 ## Статус документа
 
