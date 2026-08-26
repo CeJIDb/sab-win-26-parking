@@ -2,7 +2,7 @@
 
 **Дата:** 2026-08-26
 **Длительность:** несколько рабочих сессий
-**Связанный план:** [2026-08-21-modular-monolith-data-integrity.md](../../../plans/2026-08-21-modular-monolith-data-integrity.md)
+**Связанный план:** `2026-08-21-modular-monolith-data-integrity.md` (удален после завершения)
 **Агент:** Codex с тремя волнами субагентов
 
 ## 1. Задача
@@ -25,7 +25,7 @@
 
 В следующий раз стоит заранее иметь репозиторный способ рендера draw.io и единый машиночитаемый manifest таблиц, FK, logical ID и views. Это уменьшит ручное сравнение трех DDL-представлений и исключит временную установку инструментов в `/tmp`.
 
-Follow-up выполнен в [плане manifest БД и draw.io renderer](../../../plans/2026-08-26-database-manifest-drawio-render.md): добавлены проверяемый schema manifest и закрепленный репозиторный renderer без установки в `/tmp`.
+Follow-up выполнен; [результат сохранен в ретро manifest БД и draw.io renderer](2026-08-26-database-manifest-drawio-render.md): добавлены проверяемый schema manifest и закрепленный репозиторный renderer без установки в `/tmp`.
 
 ## 5. Как было и как стало
 
