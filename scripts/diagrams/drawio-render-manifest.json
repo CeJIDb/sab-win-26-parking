@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "renderer": {
+    "name": "draw.io Desktop",
+    "version": "31.3.2",
+    "cacheDir": ".cache/drawio",
+    "platforms": {
+      "linux-x64": {
+        "fileName": "drawio-x86_64-31.3.2.AppImage",
+        "url": "https://github.com/jgraph/drawio-desktop/releases/download/v31.3.2/drawio-x86_64-31.3.2.AppImage",
+        "sha256": "ca06cbe33876d22e92fc397d12bc164501016d18d200093690be3b312feec791"
+      }
+    }
+  },
+  "diagrams": [
+    {
+      "source": "docs/architecture/c4/assets/parking-c4.drawio",
+      "pages": [
+        {
+          "page": 1,
+          "name": "L1 - System Context",
+          "output": "docs/architecture/c4/assets/c4-l1-system-context.png",
+          "format": "png",
+          "scale": 1,
+          "border": 0
+        },
+        {
+          "page": 2,
+          "name": "L2 - Containers",
+          "output": "docs/architecture/c4/assets/c4-l2-container.png",
+          "format": "png",
+          "scale": 1,
+          "border": 0
+        },
+        {
+          "page": 3,
+          "name": "L3 - Components",
+          "output": "docs/architecture/c4/assets/c4-l3-component.png",
+          "format": "png",
+          "scale": 1,
+          "border": 0
+        }
+      ]
+    },
+    {
+      "source": "docs/architecture/integration/assets/kafka.drawio",
+      "pages": [
+        {
+          "page": 1,
+          "name": "k-l1",
+          "output": "docs/architecture/integration/assets/k-l1.jpg",
+          "format": "jpg",
+          "scale": 1,
+          "border": 0,
+          "quality": 90
+        },
+        {
+          "page": 2,
+          "name": "k-l2",
+          "output": "docs/architecture/integration/assets/k-l2.jpg",
+          "format": "jpg",
+          "scale": 1,
+          "border": 0,
+          "quality": 90
+        }
+      ]
+    },
+    {
+      "source": "docs/architecture/integration/assets/rbq.drawio",
+      "pages": [
+        {
+          "page": 1,
+          "name": "r-l1",
+          "output": "docs/architecture/integration/assets/r-l1.png",
+          "format": "png",
+          "scale": 1,
+          "border": 0,
+          "transparent": true
+        },
+        {
+          "page": 2,
+          "name": "r-l2",
+          "output": "docs/architecture/integration/assets/r-l2.png",
+          "format": "png",
+          "scale": 1,
+          "border": 0,
+          "transparent": true
+        }
+      ]
+    },
+    {
+      "source": "docs/artifacts/assets/dfd-l1.drawio",
+      "pages": [
+        {
+          "page": 1,
+          "name": "dfd-l1",
+          "output": "docs/artifacts/assets/dfd-l1.jpg",
+          "format": "jpg",
+          "scale": 1,
+          "border": 0,
+          "quality": 90
+        }
+      ]
+    }
+  ]
+}
