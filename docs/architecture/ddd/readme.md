@@ -10,10 +10,11 @@
 ## Ключевые документы
 
 - [ES TO-BE SD: Контексты](es-tobe-sd-contexts.md) — фиксирует выделенные контексты и их связи.
-- [DDD bounded contexts](ddd-bounded-contexts.md) — описывает bounded contexts и контекстную карту проекта.
+- [DDD bounded contexts](ddd-bounded-contexts.md) — описывает 15 bounded contexts, физическое владение состоянием, read contracts и правила межмодульной оркестрации.
 
 ## Связанные документы
 
 - [Индекс архитектуры](../readme.md) — верхний каталог архитектурных материалов.
 - [Индекс C4 материалов](../c4/readme.md) — показывает, как доменные контексты переходят в C4-модель.
 - [Индекс архитектуры данных](../database/readme.md) — связывает DDD с моделью данных и ERD.
+- [ADR-009: Владение данными и целостность](../adr/adr-009-modular-monolith-data-integrity.md) — фиксирует нормативную карту модулей, схем и write ownership.
