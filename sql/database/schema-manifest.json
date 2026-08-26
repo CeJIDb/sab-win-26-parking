@@ -1,5 +1,5 @@
 {
-  "formatVersion": 1,
+  "formatVersion": 2,
   "canonicalDdl": "sql/database/postgresql-bootstrap.sql",
   "derivedDdl": [
     {
@@ -12,6 +12,522 @@
       "role": "flat-visual",
       "flattenSchemas": true,
       "includeLogicalRelations": true
+    }
+  ],
+  "modules": [
+    {
+      "id": "access",
+      "name": "Access",
+      "schemas": [
+        "access",
+        "report"
+      ]
+    },
+    {
+      "id": "booking",
+      "name": "Booking",
+      "schemas": [
+        "booking"
+      ]
+    },
+    {
+      "id": "calculation",
+      "name": "Calculation",
+      "schemas": [
+        "calculation"
+      ]
+    },
+    {
+      "id": "contract",
+      "name": "Contract",
+      "schemas": [
+        "contract"
+      ]
+    },
+    {
+      "id": "customer",
+      "name": "Customer",
+      "schemas": [
+        "auth",
+        "client",
+        "pii"
+      ]
+    },
+    {
+      "id": "employee",
+      "name": "Employee",
+      "schemas": [
+        "employee"
+      ]
+    },
+    {
+      "id": "facility",
+      "name": "Facility",
+      "schemas": [
+        "facility"
+      ]
+    },
+    {
+      "id": "integration-infrastructure",
+      "name": "Integration Infrastructure",
+      "schemas": [
+        "integration"
+      ]
+    },
+    {
+      "id": "notification",
+      "name": "Notification",
+      "schemas": [
+        "notification"
+      ]
+    },
+    {
+      "id": "payment",
+      "name": "Payment",
+      "schemas": [
+        "payment"
+      ]
+    },
+    {
+      "id": "session",
+      "name": "Session",
+      "schemas": [
+        "session"
+      ]
+    },
+    {
+      "id": "support",
+      "name": "Support",
+      "schemas": [
+        "support"
+      ]
+    },
+    {
+      "id": "tariff",
+      "name": "Tariff",
+      "schemas": [
+        "tariff"
+      ]
+    }
+  ],
+  "tableOwnerOverrides": [
+    {
+      "table": "auth.employee_accounts",
+      "owner": "employee",
+      "rationale": "Общая auth-схема хранит учетные записи двух модулей; эта таблица принадлежит Employee."
+    }
+  ],
+  "crossContextFks": [
+    {
+      "foreignKey": "contract.contracts(client_id)->client.clients(id)",
+      "lifecycle": "ON UPDATE RESTRICT; ON DELETE RESTRICT; Customer не удаляется до завершения связанных договоров.",
+      "rationale": "Физическая ссылка фиксирует юридически значимого владельца договора."
+    },
+    {
+      "foreignKey": "session.parking_sessions(booking_id)->booking.bookings(id)",
+      "lifecycle": "ON UPDATE RESTRICT; ON DELETE RESTRICT; Booking сохраняется вместе с историей парковочной сессии.",
+      "rationale": "Физическая ссылка обеспечивает однозначную связь сессии с бронированием."
+    }
+  ],
+  "readContracts": [
+    {
+      "view": "access.v_access_decision_context_v1",
+      "owner": "access",
+      "consumers": [
+        "access"
+      ],
+      "columns": [
+        {
+          "name": "vehicle_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "client_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "license_plate",
+          "dataType": "character varying(32)"
+        },
+        {
+          "name": "client_status",
+          "dataType": "public.client_status_enum"
+        },
+        {
+          "name": "booking_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "parking_place_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "contract_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "start_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "end_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "booking_status",
+          "dataType": "public.booking_status_enum"
+        },
+        {
+          "name": "contract_status",
+          "dataType": "public.contract_lifecycle_status_enum"
+        },
+        {
+          "name": "signing_status",
+          "dataType": "public.contract_signing_status_enum"
+        },
+        {
+          "name": "parking_session_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "active_debt_count",
+          "dataType": "bigint"
+        },
+        {
+          "name": "outstanding_amount_minor",
+          "dataType": "numeric"
+        }
+      ]
+    },
+    {
+      "view": "booking.v_access_active_booking_v1",
+      "owner": "booking",
+      "consumers": [
+        "access"
+      ],
+      "columns": [
+        {
+          "name": "booking_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "vehicle_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "parking_place_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "contract_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "tariff_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "start_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "end_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "status",
+          "dataType": "public.booking_status_enum"
+        }
+      ]
+    },
+    {
+      "view": "client.v_access_vehicle_identity_v1",
+      "owner": "customer",
+      "consumers": [
+        "access"
+      ],
+      "columns": [
+        {
+          "name": "vehicle_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "client_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "license_plate",
+          "dataType": "character varying(32)"
+        },
+        {
+          "name": "client_status",
+          "dataType": "public.client_status_enum"
+        }
+      ]
+    },
+    {
+      "view": "contract.v_access_active_contract_by_client_v1",
+      "owner": "contract",
+      "consumers": [
+        "access"
+      ],
+      "columns": [
+        {
+          "name": "contract_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "client_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "contract_number",
+          "dataType": "character varying(64)"
+        },
+        {
+          "name": "start_date",
+          "dataType": "date"
+        },
+        {
+          "name": "end_date",
+          "dataType": "date"
+        },
+        {
+          "name": "lifecycle_status",
+          "dataType": "public.contract_lifecycle_status_enum"
+        },
+        {
+          "name": "lifecycle_version",
+          "dataType": "bigint"
+        },
+        {
+          "name": "activated_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "terminated_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "archived_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "current_signing_attempt_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "attempt_no",
+          "dataType": "integer"
+        },
+        {
+          "name": "signing_route",
+          "dataType": "public.contract_signing_route_enum"
+        },
+        {
+          "name": "signing_status",
+          "dataType": "public.contract_signing_status_enum"
+        },
+        {
+          "name": "document_version",
+          "dataType": "character varying(64)"
+        },
+        {
+          "name": "client_signed_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "owner_signed_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "manual_verified_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "signature_deadline_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "completed_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "contract_created_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "contract_updated_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "signing_attempt_updated_at",
+          "dataType": "timestamp with time zone"
+        }
+      ]
+    },
+    {
+      "view": "facility.v_access_point_v1",
+      "owner": "facility",
+      "consumers": [
+        "access"
+      ],
+      "columns": [
+        {
+          "name": "access_point_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "parking_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "name",
+          "dataType": "character varying(200)"
+        },
+        {
+          "name": "type",
+          "dataType": "public.access_point_type_enum"
+        },
+        {
+          "name": "direction",
+          "dataType": "public.access_point_direction_enum"
+        },
+        {
+          "name": "operational_status",
+          "dataType": "character varying(64)"
+        }
+      ]
+    },
+    {
+      "view": "facility.v_booking_inventory_v1",
+      "owner": "facility",
+      "consumers": [
+        "booking"
+      ],
+      "columns": [
+        {
+          "name": "parking_place_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "parking_place_number",
+          "dataType": "character varying(32)"
+        },
+        {
+          "name": "override_tariff_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "sector_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "parking_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "zone_type_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "operational_status",
+          "dataType": "character varying(64)"
+        }
+      ]
+    },
+    {
+      "view": "payment.v_access_financial_clearance_v1",
+      "owner": "payment",
+      "consumers": [
+        "access"
+      ],
+      "columns": [
+        {
+          "name": "client_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "active_debt_count",
+          "dataType": "bigint"
+        },
+        {
+          "name": "outstanding_amount_minor",
+          "dataType": "numeric"
+        }
+      ]
+    },
+    {
+      "view": "report.v_access_activity_v1",
+      "owner": "access",
+      "consumers": [
+        "support"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "occurred_at",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "direction",
+          "dataType": "public.access_log_direction_enum"
+        },
+        {
+          "name": "access_point_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "parking_session_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "vehicle_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "decision",
+          "dataType": "public.access_decision_enum"
+        },
+        {
+          "name": "reason",
+          "dataType": "text"
+        }
+      ]
+    },
+    {
+      "view": "session.v_access_active_session_v1",
+      "owner": "session",
+      "consumers": [
+        "access"
+      ],
+      "columns": [
+        {
+          "name": "parking_session_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "booking_id",
+          "dataType": "bigint"
+        },
+        {
+          "name": "entry_time",
+          "dataType": "timestamp with time zone"
+        },
+        {
+          "name": "status",
+          "dataType": "public.parking_session_status_enum"
+        }
+      ]
+    }
+  ],
+  "derivedArtifacts": [
+    {
+      "path": "docs/architecture/database/modular-integrity-matrix.md",
+      "generator": "modular-integrity-matrix"
     }
   ],
   "tables": [
@@ -173,19 +689,6 @@
       ]
     },
     {
-      "name": "client.notification_settings_channels",
-      "columns": [
-        "settings_id",
-        "channel",
-        "created_at",
-        "updated_at"
-      ],
-      "primaryKey": [
-        "settings_id",
-        "channel"
-      ]
-    },
-    {
       "name": "client.notification_settings",
       "columns": [
         "id",
@@ -200,6 +703,19 @@
       ],
       "primaryKey": [
         "id"
+      ]
+    },
+    {
+      "name": "client.notification_settings_channels",
+      "columns": [
+        "settings_id",
+        "channel",
+        "created_at",
+        "updated_at"
+      ],
+      "primaryKey": [
+        "settings_id",
+        "channel"
       ]
     },
     {
@@ -878,6 +1394,7 @@
   ],
   "foreignKeys": [
     {
+      "key": "booking.booking_status_history(booking_id)->booking.bookings(id)",
       "source": "booking.booking_status_history",
       "columns": [
         "booking_id"
@@ -885,9 +1402,12 @@
       "target": "booking.bookings",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "client.agreements(agreement_type_id)->client.agreement_types(id)",
       "source": "client.agreements",
       "columns": [
         "agreement_type_id"
@@ -895,9 +1415,12 @@
       "target": "client.agreement_types",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "client.agreements(client_id)->client.clients(id)",
       "source": "client.agreements",
       "columns": [
         "client_id"
@@ -905,19 +1428,12 @@
       "target": "client.clients",
       "targetColumns": [
         "id"
-      ]
-    },
-    {
-      "source": "client.notification_settings_channels",
-      "columns": [
-        "settings_id"
       ],
-      "target": "client.notification_settings",
-      "targetColumns": [
-        "id"
-      ]
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "client.notification_settings(client_id)->client.clients(id)",
       "source": "client.notification_settings",
       "columns": [
         "client_id"
@@ -925,9 +1441,25 @@
       "target": "client.clients",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "client.notification_settings_channels(settings_id)->client.notification_settings(id)",
+      "source": "client.notification_settings_channels",
+      "columns": [
+        "settings_id"
+      ],
+      "target": "client.notification_settings",
+      "targetColumns": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
+    },
+    {
+      "key": "client.organization_bank_accounts(organization_id)->client.organizations(id)",
       "source": "client.organization_bank_accounts",
       "columns": [
         "organization_id"
@@ -935,9 +1467,12 @@
       "target": "client.organizations",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "client.organizations(client_id)->client.clients(id)",
       "source": "client.organizations",
       "columns": [
         "client_id"
@@ -945,9 +1480,12 @@
       "target": "client.clients",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "client.payment_settings(client_id)->client.clients(id)",
       "source": "client.payment_settings",
       "columns": [
         "client_id"
@@ -955,9 +1493,12 @@
       "target": "client.clients",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "client.vehicles(client_id)->client.clients(id)",
       "source": "client.vehicles",
       "columns": [
         "client_id"
@@ -965,9 +1506,12 @@
       "target": "client.clients",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "contract.contract_inbox_events(signing_attempt_id)->contract.contract_signing_attempts(id)",
       "source": "contract.contract_inbox_events",
       "columns": [
         "signing_attempt_id"
@@ -975,9 +1519,12 @@
       "target": "contract.contract_signing_attempts",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "contract.contract_lifecycle_status_history(contract_id)->contract.contracts(id)",
       "source": "contract.contract_lifecycle_status_history",
       "columns": [
         "contract_id"
@@ -985,9 +1532,12 @@
       "target": "contract.contracts",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "contract.contract_signing_attempts(contract_id)->contract.contracts(id)",
       "source": "contract.contract_signing_attempts",
       "columns": [
         "contract_id"
@@ -995,9 +1545,12 @@
       "target": "contract.contracts",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "contract.contract_signing_status_history(signing_attempt_id)->contract.contract_signing_attempts(id)",
       "source": "contract.contract_signing_status_history",
       "columns": [
         "signing_attempt_id"
@@ -1005,9 +1558,12 @@
       "target": "contract.contract_signing_attempts",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "contract.contracts(client_id)->client.clients(id)",
       "source": "contract.contracts",
       "columns": [
         "client_id"
@@ -1015,9 +1571,12 @@
       "target": "client.clients",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "RESTRICT",
+      "onDelete": "RESTRICT"
     },
     {
+      "key": "contract.contracts(contract_template_id)->contract.contract_templates(id)",
       "source": "contract.contracts",
       "columns": [
         "contract_template_id"
@@ -1025,9 +1584,12 @@
       "target": "contract.contract_templates",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "contract.contracts(current_signing_attempt_id,id)->contract.contract_signing_attempts(id,contract_id)",
       "source": "contract.contracts",
       "columns": [
         "current_signing_attempt_id",
@@ -1037,9 +1599,12 @@
       "targetColumns": [
         "id",
         "contract_id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "employee.employees(role_id)->employee.employee_roles(id)",
       "source": "employee.employees",
       "columns": [
         "role_id"
@@ -1047,9 +1612,12 @@
       "target": "employee.employee_roles",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.access_points(operational_status_id)->facility.operational_statuses(id)",
       "source": "facility.access_points",
       "columns": [
         "operational_status_id"
@@ -1057,9 +1625,12 @@
       "target": "facility.operational_statuses",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.access_points(parking_id)->facility.parkings(id)",
       "source": "facility.access_points",
       "columns": [
         "parking_id"
@@ -1067,9 +1638,12 @@
       "target": "facility.parkings",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.parking_places(operational_status_id)->facility.operational_statuses(id)",
       "source": "facility.parking_places",
       "columns": [
         "operational_status_id"
@@ -1077,9 +1651,12 @@
       "target": "facility.operational_statuses",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.parking_places(sector_id)->facility.sectors(id)",
       "source": "facility.parking_places",
       "columns": [
         "sector_id"
@@ -1087,9 +1664,12 @@
       "target": "facility.sectors",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.parking_schedules(parking_id)->facility.parkings(id)",
       "source": "facility.parking_schedules",
       "columns": [
         "parking_id"
@@ -1097,9 +1677,12 @@
       "target": "facility.parkings",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.parkings(operational_status_id)->facility.operational_statuses(id)",
       "source": "facility.parkings",
       "columns": [
         "operational_status_id"
@@ -1107,9 +1690,12 @@
       "target": "facility.operational_statuses",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.parkings(parking_type_id)->facility.parking_types(id)",
       "source": "facility.parkings",
       "columns": [
         "parking_type_id"
@@ -1117,9 +1703,12 @@
       "target": "facility.parking_types",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.sectors(operational_status_id)->facility.operational_statuses(id)",
       "source": "facility.sectors",
       "columns": [
         "operational_status_id"
@@ -1127,9 +1716,12 @@
       "target": "facility.operational_statuses",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.sectors(parking_id)->facility.parkings(id)",
       "source": "facility.sectors",
       "columns": [
         "parking_id"
@@ -1137,9 +1729,12 @@
       "target": "facility.parkings",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.sectors(zone_type_id)->facility.zone_types(id)",
       "source": "facility.sectors",
       "columns": [
         "zone_type_id"
@@ -1147,9 +1742,12 @@
       "target": "facility.zone_types",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.zone_type_tariffs(zone_type_id)->facility.zone_types(id)",
       "source": "facility.zone_type_tariffs",
       "columns": [
         "zone_type_id"
@@ -1157,9 +1755,12 @@
       "target": "facility.zone_types",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.zone_type_vehicle_types(vehicle_type_id)->facility.vehicle_types(id)",
       "source": "facility.zone_type_vehicle_types",
       "columns": [
         "vehicle_type_id"
@@ -1167,9 +1768,12 @@
       "target": "facility.vehicle_types",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "facility.zone_type_vehicle_types(zone_type_id)->facility.zone_types(id)",
       "source": "facility.zone_type_vehicle_types",
       "columns": [
         "zone_type_id"
@@ -1177,9 +1781,12 @@
       "target": "facility.zone_types",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "notification.notifications(notification_template_id)->notification.notification_templates(id)",
       "source": "notification.notifications",
       "columns": [
         "notification_template_id"
@@ -1187,9 +1794,12 @@
       "target": "notification.notification_templates",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "payment.debts(invoice_id)->payment.invoices(id)",
       "source": "payment.debts",
       "columns": [
         "invoice_id"
@@ -1197,9 +1807,12 @@
       "target": "payment.invoices",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "payment.payments(invoice_id)->payment.invoices(id)",
       "source": "payment.payments",
       "columns": [
         "invoice_id"
@@ -1207,9 +1820,12 @@
       "target": "payment.invoices",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "payment.payments(payment_method_id)->payment.payment_methods(id)",
       "source": "payment.payments",
       "columns": [
         "payment_method_id"
@@ -1217,9 +1833,12 @@
       "target": "payment.payment_methods",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "payment.receipts(payment_id)->payment.payments(id)",
       "source": "payment.receipts",
       "columns": [
         "payment_id"
@@ -1227,9 +1846,12 @@
       "target": "payment.payments",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "payment.refunds(payment_id)->payment.payments(id)",
       "source": "payment.refunds",
       "columns": [
         "payment_id"
@@ -1237,9 +1859,12 @@
       "target": "payment.payments",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "session.parking_sessions(booking_id)->booking.bookings(id)",
       "source": "session.parking_sessions",
       "columns": [
         "booking_id"
@@ -1247,9 +1872,12 @@
       "target": "booking.bookings",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "RESTRICT",
+      "onDelete": "RESTRICT"
     },
     {
+      "key": "tariff.tariff_rates(tariff_id)->tariff.tariffs(id)",
       "source": "tariff.tariff_rates",
       "columns": [
         "tariff_id"
@@ -1257,9 +1885,12 @@
       "target": "tariff.tariffs",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     },
     {
+      "key": "tariff.tariffs(tariff_type_id)->tariff.tariff_types(id)",
       "source": "tariff.tariffs",
       "columns": [
         "tariff_type_id"
@@ -1267,7 +1898,9 @@
       "target": "tariff.tariff_types",
       "targetColumns": [
         "id"
-      ]
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION"
     }
   ],
   "views": [
@@ -1295,15 +1928,15 @@
       ]
     },
     {
-      "name": "contract.v_access_active_contract_by_client_v1",
-      "dependencies": [
-        "contract.v_access_active_contract_by_client"
-      ]
-    },
-    {
       "name": "contract.v_access_active_contract_by_client",
       "dependencies": [
         "contract.v_contract_current_state"
+      ]
+    },
+    {
+      "name": "contract.v_access_active_contract_by_client_v1",
+      "dependencies": [
+        "contract.v_access_active_contract_by_client"
       ]
     },
     {
