@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sab-win-26-parking.local/schema-manifest.schema.json",
+  "title": "Database schema manifest v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formatVersion",
+    "canonicalDdl",
+    "derivedDdl",
+    "tables",
+    "foreignKeys",
+    "views",
+    "logicalIds",
+    "modules",
+    "tableOwnerOverrides",
+    "crossContextFks",
+    "readContracts",
+    "derivedArtifacts"
+  ],
+  "properties": {
+    "formatVersion": {
+      "type": "integer",
+      "const": 2
+    },
+    "canonicalDdl": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "derivedDdl": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/derivedDdl"
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/table"
+      }
+    },
+    "foreignKeys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/foreignKey"
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/view"
+      }
+    },
+    "logicalIds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/logicalId"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/module"
+      }
+    },
+    "tableOwnerOverrides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tableOwnerOverride"
+      }
+    },
+    "crossContextFks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/crossContextFk"
+      }
+    },
+    "readContracts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/readContract"
+      }
+    },
+    "derivedArtifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/derivedArtifact"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stringList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "nonEmptyStringList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      },
+      "uniqueItems": true
+    },
+    "derivedDdl": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "role", "flattenSchemas"],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "role": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "flattenSchemas": {
+          "type": "boolean"
+        },
+        "includeLogicalRelations": {
+          "type": "boolean"
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "columns", "primaryKey"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "columns": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "primaryKey": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "foreignKeyAction": {
+      "type": "string",
+      "enum": ["NO ACTION", "RESTRICT", "CASCADE", "SET NULL", "SET DEFAULT"]
+    },
+    "foreignKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "source",
+        "columns",
+        "target",
+        "targetColumns",
+        "onUpdate",
+        "onDelete"
+      ],
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "columns": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "target": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "targetColumns": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "onUpdate": {
+          "$ref": "#/$defs/foreignKeyAction"
+        },
+        "onDelete": {
+          "$ref": "#/$defs/foreignKeyAction"
+        }
+      }
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "dependencies"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/stringList"
+        }
+      }
+    },
+    "logicalId": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "sourceOwner", "target", "kind", "indexed", "lifecycle"],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "sourceOwner": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "target": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "indexed": {
+          "type": "boolean"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "schemas"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "schemas": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        }
+      }
+    },
+    "tableOwnerOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["table", "owner", "rationale"],
+      "properties": {
+        "table": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "owner": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "crossContextFk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["foreignKey", "lifecycle", "rationale"],
+      "properties": {
+        "foreignKey": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "readContractColumn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "dataType"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dataType": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "readContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["view", "owner", "consumers", "columns"],
+      "properties": {
+        "view": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "owner": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "consumers": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/readContractColumn"
+          }
+        }
+      }
+    },
+    "derivedArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "generator"],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "generator": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    }
+  }
+}
