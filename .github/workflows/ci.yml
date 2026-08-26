@@ -52,6 +52,12 @@ jobs:
   database-smoke:
     runs-on: ubuntu-latest
     needs: policy-checks
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGDATABASE: parking
+      PGUSER: parking
+      PGPASSWORD: parking
     services:
       postgres:
         image: postgres:16
@@ -70,17 +76,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Apply PostgreSQL bootstrap
-        env:
-          PGPASSWORD: parking
         run: >-
           psql --host=localhost --username=parking --dbname=parking
           --set=ON_ERROR_STOP=1
           --file=sql/database/postgresql-bootstrap.sql
 
+      - name: Compare schema manifest with PostgreSQL catalog
+        run: npm run db:manifest:check:postgres
+
       - name: Verify modular integrity
-        env:
-          PGPASSWORD: parking
         run: >-
           psql --host=localhost --username=parking --dbname=parking
           --set=ON_ERROR_STOP=1
