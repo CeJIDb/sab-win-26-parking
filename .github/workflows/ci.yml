@@ -48,3 +48,40 @@ jobs:
 
       - name: Run CI checks
         run: npm run ci:check
+
+  database-smoke:
+    runs-on: ubuntu-latest
+    needs: policy-checks
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: parking
+          POSTGRES_USER: parking
+          POSTGRES_PASSWORD: parking
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready --username=parking --dbname=parking"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Apply PostgreSQL bootstrap
+        env:
+          PGPASSWORD: parking
+        run: >-
+          psql --host=localhost --username=parking --dbname=parking
+          --set=ON_ERROR_STOP=1
+          --file=sql/database/postgresql-bootstrap.sql
+
+      - name: Verify modular integrity
+        env:
+          PGPASSWORD: parking
+        run: >-
+          psql --host=localhost --username=parking --dbname=parking
+          --set=ON_ERROR_STOP=1
+          --file=sql/database/verify-modular-integrity.sql
