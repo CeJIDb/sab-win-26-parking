@@ -6,6 +6,13 @@ import { fileURLToPath } from "node:url";
 
 import { parse } from "pgsql-ast-parser";
 
+import { buildDerivedArtifacts } from "./schema-manifest-artifacts.mjs";
+import {
+  foreignKeyKey,
+  validateManifestPolicy,
+  validateManifestSchema,
+} from "./schema-manifest-policy.mjs";
+
 const scriptPath = fileURLToPath(import.meta.url);
 const repoRoot = path.resolve(path.dirname(scriptPath), "../..");
 const manifestPath = path.join(repoRoot, "sql/database/schema-manifest.json");
@@ -15,9 +22,26 @@ function qualifiedName(name) {
 }
 
 function sortByJson(items) {
-  return [...items].sort((left, right) =>
-    JSON.stringify(left).localeCompare(JSON.stringify(right)),
-  );
+  return [...items].sort((left, right) => {
+    const leftJson = JSON.stringify(left);
+    const rightJson = JSON.stringify(right);
+    return leftJson < rightJson ? -1 : leftJson > rightJson ? 1 : 0;
+  });
+}
+
+function normalizeForeignKeyAction(action) {
+  return String(action ?? "NO ACTION")
+    .replaceAll("_", " ")
+    .toUpperCase();
+}
+
+function manifestForeignKey(foreignKey, constraint) {
+  const result = {
+    ...foreignKey,
+    onUpdate: normalizeForeignKeyAction(constraint.onUpdate),
+    onDelete: normalizeForeignKeyAction(constraint.onDelete),
+  };
+  return { key: foreignKeyKey(result), ...result };
 }
 
 function canonicalName(name, canonicalByBareName) {
@@ -82,8 +106,14 @@ export function extractCatalog(sql, canonicalByBareName = null) {
   const foreignKeys = [];
   const indexes = [];
   const views = [];
+  const schemas = [];
 
   for (const statement of statements) {
+    if (statement.type === "create schema") {
+      schemas.push(statement.name.name);
+      continue;
+    }
+
     if (statement.type === "create table") {
       const tableName = normalizeName(statement.name);
       const primaryKey = [];
@@ -108,12 +138,17 @@ export function extractCatalog(sql, canonicalByBareName = null) {
           }
 
           if (constraint.type === "reference") {
-            foreignKeys.push({
-              source: tableName,
-              columns: [column.name.name],
-              target: normalizeName(constraint.foreignTable),
-              targetColumns: columnNames(constraint.foreignColumns),
-            });
+            foreignKeys.push(
+              manifestForeignKey(
+                {
+                  source: tableName,
+                  columns: [column.name.name],
+                  target: normalizeName(constraint.foreignTable),
+                  targetColumns: columnNames(constraint.foreignColumns),
+                },
+                constraint,
+              ),
+            );
           }
         }
       }
@@ -134,12 +169,17 @@ export function extractCatalog(sql, canonicalByBareName = null) {
         }
 
         if (constraint.type === "foreign key") {
-          foreignKeys.push({
-            source: tableName,
-            columns: columnNames(constraint.localColumns),
-            target: normalizeName(constraint.foreignTable),
-            targetColumns: columnNames(constraint.foreignColumns),
-          });
+          foreignKeys.push(
+            manifestForeignKey(
+              {
+                source: tableName,
+                columns: columnNames(constraint.localColumns),
+                target: normalizeName(constraint.foreignTable),
+                targetColumns: columnNames(constraint.foreignColumns),
+              },
+              constraint,
+            ),
+          );
         }
       }
 
@@ -155,12 +195,17 @@ export function extractCatalog(sql, canonicalByBareName = null) {
       for (const change of statement.changes) {
         const constraint = change.constraint;
         if (change.type === "add constraint" && constraint?.type === "foreign key") {
-          foreignKeys.push({
-            source: normalizeName(statement.table),
-            columns: columnNames(constraint.localColumns),
-            target: normalizeName(constraint.foreignTable),
-            targetColumns: columnNames(constraint.foreignColumns),
-          });
+          foreignKeys.push(
+            manifestForeignKey(
+              {
+                source: normalizeName(statement.table),
+                columns: columnNames(constraint.localColumns),
+                target: normalizeName(constraint.foreignTable),
+                targetColumns: columnNames(constraint.foreignColumns),
+              },
+              constraint,
+            ),
+          );
         }
       }
       continue;
@@ -189,6 +234,7 @@ export function extractCatalog(sql, canonicalByBareName = null) {
   }
 
   return {
+    schemas: [...new Set(schemas)].sort(),
     tables: sortByJson(tables),
     foreignKeys: sortByJson(foreignKeys),
     indexes: sortByJson(indexes),
@@ -198,7 +244,7 @@ export function extractCatalog(sql, canonicalByBareName = null) {
 
 function itemKey(category, item) {
   if (category === "foreignKeys") {
-    return `${item.source}(${item.columns.join(",")}) -> ${item.target}(${item.targetColumns.join(",")})`;
+    return item.key ?? foreignKeyKey(item);
   }
   return item.name;
 }
@@ -310,10 +356,18 @@ export function visualManifest(manifest) {
     }
 
     foreignKeys.push({
+      key: foreignKeyKey({
+        source: source.table,
+        columns: [source.column],
+        target,
+        targetColumns: ["id"],
+      }),
       source: source.table,
       columns: [source.column],
       target,
       targetColumns: ["id"],
+      onUpdate: "NO ACTION",
+      onDelete: "NO ACTION",
     });
   }
 
@@ -344,6 +398,8 @@ export function checkRepositoryManifest(manifest) {
   const canonicalCatalog = extractCatalog(readSql(manifest.canonicalDdl));
   const expected = structuralManifest(canonicalCatalog);
   const errors = [
+    ...validateManifestSchema(manifest),
+    ...validateManifestPolicy(manifest, canonicalCatalog),
     ...diffCatalog(manifest, expected, "schema-manifest.json"),
     ...validateLogicalIds(manifest, canonicalCatalog),
   ];
@@ -360,6 +416,15 @@ export function checkRepositoryManifest(manifest) {
     errors.push(
       ...diffCatalog(derivedExpected, structuralManifest(derivedCatalog), derivedDdl.path),
     );
+  }
+
+  for (const artifact of buildDerivedArtifacts(manifest)) {
+    const artifactPath = path.join(repoRoot, artifact.path);
+    if (!fs.existsSync(artifactPath)) {
+      errors.push(`${artifact.path}: отсутствует производный артефакт`);
+    } else if (fs.readFileSync(artifactPath, "utf8") !== artifact.content) {
+      errors.push(`${artifact.path}: отличается от schema manifest`);
+    }
   }
 
   return { errors, canonicalCatalog };
@@ -380,7 +445,20 @@ function main() {
 
   if (process.argv.includes("--write")) {
     const refreshed = refreshManifest(manifest, canonicalCatalog);
+    const validationErrors = [
+      ...validateManifestSchema(refreshed),
+      ...validateManifestPolicy(refreshed, canonicalCatalog),
+    ];
+    if (validationErrors.length > 0) {
+      console.error("Schema manifest не прошел валидацию:");
+      validationErrors.forEach((error) => console.error(`- ${error}`));
+      process.exitCode = 1;
+      return;
+    }
     fs.writeFileSync(manifestPath, `${JSON.stringify(refreshed, null, 2)}\n`);
+    for (const artifact of buildDerivedArtifacts(refreshed)) {
+      fs.writeFileSync(path.join(repoRoot, artifact.path), artifact.content);
+    }
     printSummary(refreshed, canonicalCatalog);
     console.log(`Обновлен ${path.relative(repoRoot, manifestPath)}.`);
     return;
