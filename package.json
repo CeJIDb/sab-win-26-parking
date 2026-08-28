@@ -7,8 +7,9 @@
     "doc": "docs"
   },
   "scripts": {
-    "test": "npm run test:smoke && npm run test:sql-oracle && npm run test:graphify-hooks && npm run test:db-manifest && npm run test:diagrams",
+    "test": "npm run test:smoke && npm run test:sound-hook && npm run test:sql-oracle && npm run test:graphify-hooks && npm run test:db-manifest && npm run test:diagrams",
     "test:smoke": "npm run build",
+    "test:sound-hook": "node --test ./scripts/claude-hooks/play-sound.test.mjs",
     "test:sql-oracle": "node --test ./scripts/sql-practice/verify-query-result.test.mjs",
     "test:graphify-hooks": "node --test ./scripts/graphify/update-ast-on-change.test.mjs",
     "test:db-manifest": "node --test ./scripts/database/schema-manifest.test.mjs ./scripts/database/schema-manifest-artifacts.test.mjs ./scripts/database/postgres-catalog.test.mjs",
@@ -42,8 +43,8 @@
     "build:css": "sass ui/scss/wireframe.scss ui/wireframe.css --no-source-map",
     "build:templates": "node ./scripts/build/build-templates.mjs",
     "build": "npm run build:css && npm run build:templates",
-    "ci:check": "npm run lint:md && npm run lint:md:custom && npm run lint:md-links && npm run lint:file-names && npm run check:plans && npm run test:sql-oracle && npm run test:graphify-hooks && npm run db:manifest:check && npm run test:db-manifest && npm run diagrams:check && npm run test:diagrams && npm run build && npm run lint:mermaid",
-    "ci:check:changed": "npm run format:changed:check && npm run lint:md:changed && node ./scripts/lint/check-markdown.mjs --changed-only && node ./scripts/lint/check-file-names.mjs --changed-only && npm run lint:md-links && npm run check:plans && npm run test:sql-oracle && npm run test:graphify-hooks && npm run db:manifest:check && npm run test:db-manifest && npm run diagrams:check && npm run test:diagrams && npm run lint:mermaid",
+    "ci:check": "npm run lint:md && npm run lint:md:custom && npm run lint:md-links && npm run lint:file-names && npm run check:plans && npm run test:sound-hook && npm run test:sql-oracle && npm run test:graphify-hooks && npm run db:manifest:check && npm run test:db-manifest && npm run diagrams:check && npm run test:diagrams && npm run build && npm run lint:mermaid",
+    "ci:check:changed": "npm run format:changed:check && npm run lint:md:changed && node ./scripts/lint/check-markdown.mjs --changed-only && node ./scripts/lint/check-file-names.mjs --changed-only && npm run lint:md-links && npm run check:plans && npm run test:sound-hook && npm run test:sql-oracle && npm run test:graphify-hooks && npm run db:manifest:check && npm run test:db-manifest && npm run diagrams:check && npm run test:diagrams && npm run lint:mermaid",
     "commit": "npm run format:changed && npm run ci:check:changed && npm run commit:atomic",
     "commit:quiet": "npm run --silent format:changed >/dev/null && npm run --silent ci:check:changed >/dev/null && npm run --silent commit:atomic",
     "commit:all": "npm run format && npm run ci:check && npm run commit:atomic",
