@@ -233,7 +233,9 @@ BEGIN
         DELETE FROM booking.bookings WHERE id = created_booking_id;
         RAISE EXCEPTION 'DBV032 Session -> Booking RESTRICT was not enforced';
     EXCEPTION
-        WHEN foreign_key_violation THEN NULL;
+        -- PostgreSQL 18 reports ON DELETE RESTRICT as SQLSTATE 23001;
+        -- older releases used the generic foreign-key violation SQLSTATE.
+        WHEN foreign_key_violation OR restrict_violation THEN NULL;
     END;
 END
 $verify_dml$;
