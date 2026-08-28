@@ -1,16 +1,16 @@
 # Graph Report - sab-win-26-mine-parking  (2026-08-28)
 
 ## Corpus Check
-- 189 files · ~458,595 words
+- 190 files · ~459,378 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4271 nodes · 4809 edges · 333 communities (289 shown, 44 thin omitted)
+- 4280 nodes · 4817 edges · 334 communities (290 shown, 44 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 123 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9255130d`
+- Built from commit: `497a1391`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -347,6 +347,7 @@
 - [[_COMMUNITY_Community 330|Community 330]]
 - [[_COMMUNITY_Community 331|Community 331]]
 - [[_COMMUNITY_Community 332|Community 332]]
+- [[_COMMUNITY_Community 333|Community 333]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `Атрибуты по сущностям (PostgreSQL)` - 54 edges
@@ -392,7 +393,7 @@
 - **Сценарий въезда: СКУД ГРЗ → идентификация → бронирование → доступ → сессия** — slides_demo5_skud_lpr, slides_demo5_uc_auto_identification, slides_demo5_entity_booking, slides_demo5_entity_parking_session [EXTRACTED 1.00]
 - **Поток онлайн-оплаты: ЛК → система → Платежная система → ОФД → уведомления** — slides_demo5_uc_online_payment, slides_demo5_payment_gateway, slides_demo5_uml_sequence, slides_demo5_notification_service [EXTRACTED 1.00]
 
-## Communities (333 total, 44 thin omitted)
+## Communities (334 total, 44 thin omitted)
 
 ### Community 0 - "Business Processes & Access Flow"
 Cohesion: 0.22
@@ -1159,16 +1160,16 @@ Cohesion: 0.25
 Nodes (8): 7. Бронирование (заранее, почасовое), Выбрать параметры брони, Изменить бронь, Отменить бронь, Подтвердить бронь, Проверить доступность и стоимость, Продлить бронь, Создать бронь
 
 ### Community 220 - "Community 220"
-Cohesion: 0.25
-Nodes (7): Ближайшие кандидаты на добавление, Индекс архитектуры данных и БД, Назначение, Оглавление, Связанные документы, Текущие опорные материалы, Что хранить в разделе
+Cohesion: 0.2
+Nodes (9): Ближайшие кандидаты на добавление, Индекс архитектуры данных и БД, Используйте PostgreSQL 18 как единственный baseline, Назначение, Оглавление, Проверяйте совместимость с PostgreSQL 17 и 18, Связанные документы, Текущие опорные материалы (+1 more)
 
 ### Community 221 - "Community 221"
 Cohesion: 0.25
 Nodes (7): База данных, Бэкенд, Декомпозиция по компонентам архитектуры, Название задачи, Постановка задачи: <краткое название>, Требование, Фронтенд
 
 ### Community 222 - "Community 222"
-Cohesion: 0.14
-Nodes (13): code:mermaid (erDiagram), Related Documents, Table of Contents, Аудитные поля и перечисления (применяются ко всем таблицам), Деньги, время, текст, булевы, Идемпотентность и внешние платежные ссылки, Идентификаторы: везде `BIGINT`, Легенда имен (+5 more)
+Cohesion: 0.17
+Nodes (11): code:mermaid (erDiagram), Related Documents, Table of Contents, Контракты чтения и транзакционная граница, Легенда имен, Модульное владение и реестр целостности, Назначение документа, Нормализованная ER-модель (+3 more)
 
 ### Community 223 - "Community 223"
 Cohesion: 0.25
@@ -1311,8 +1312,8 @@ Cohesion: 0.33
 Nodes (5): DoD (Done), DoR (Ready), Exceptions, PR Definition of Ready / Definition of Done, Оглавление
 
 ### Community 258 - "Community 258"
-Cohesion: 0.24
-Nodes (10): Demo 1 Presentation Deck (Автоматизация частного паркинга), Demo 2 Presentation Deck (Impact Map, USM), Demo 3 Presentation Deck (Функциональное проектирование), Demo 3 Overview (Функциональное проектирование), Demo 4 Presentation Deck (Архитектура), Demo 4 Overview (Архитектура), Demo 1 Slides Index, Demo 2 Slides Index (+2 more)
+Cohesion: 0.33
+Nodes (6): Аудитные поля и перечисления (применяются ко всем таблицам), Деньги, время, текст, булевы, Идемпотентность и внешние платежные ссылки, Идентификаторы: везде `BIGINT`, Сводка: сущность — PK и типы ключевых полей, Соглашения по типам данных (PostgreSQL)
 
 ### Community 259 - "Community 259"
 Cohesion: 0.4
@@ -1543,15 +1544,19 @@ Cohesion: 0.29
 Nodes (6): 1. Задача, 2. Как решал, 3. Решил ли, 4. Эффективность, 5. Как было и как стало, Ретро: read-only аудит внешнего PostgreSQL
 
 ### Community 332 - "Community 332"
-Cohesion: 0.5
-Nodes (4): Контракты чтения и транзакционная граница, Модульное владение и реестр целостности, Реестр полей `*_id`, Реестр таблиц
+Cohesion: 0.24
+Nodes (10): Demo 1 Presentation Deck (Автоматизация частного паркинга), Demo 2 Presentation Deck (Impact Map, USM), Demo 3 Presentation Deck (Функциональное проектирование), Demo 3 Overview (Функциональное проектирование), Demo 4 Presentation Deck (Архитектура), Demo 4 Overview (Архитектура), Demo 1 Slides Index, Demo 2 Slides Index (+2 more)
+
+### Community 333 - "Community 333"
+Cohesion: 0.29
+Nodes (6): 1. Задача, 2. Как решал, 3. Решил ли, 4. Эффективность, 5. Как было и как стало, Ретро: миграция baseline на PostgreSQL 18
 
 ## Ambiguous Edges - Review These
 - `Traceability Matrix Template` → `FR: Парковочная сессия`  [AMBIGUOUS]
   docs/process/templates/traceability-matrix-template.md · relation: references
 
 ## Knowledge Gaps
-- **2801 isolated node(s):** `client.benefit_categories`, `integration.outbox_events`, `client.benefit_categories`, `integration.outbox_events`, `auth.client_accounts` (+2796 more)
+- **2808 isolated node(s):** `client.benefit_categories`, `integration.outbox_events`, `client.benefit_categories`, `integration.outbox_events`, `auth.client_accounts` (+2803 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **44 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -1562,12 +1567,12 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
 - **Why does `Traceability Matrix Log` connect `NFR & Security Analysis` to `Messaging Architecture (Kafka/RabbitMQ)`, `Requirements Traceability IDs`, `UC-8.2 Contract Creation`, `Process Governance & DoD`, `Community 248`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
-- **Why does `ADR-003: Модульный монолит` connect `Architectural Decisions (ADR)` to `Community 312`, `Community 199`?**
-  _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Why does `Transactional Outbox Pattern` connect `Architectural Decisions (ADR)` to `NFR & Security Analysis`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
+- **Why does `ADR-003: Модульный монолит` connect `Architectural Decisions (ADR)` to `Community 312`, `Community 199`?**
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **What connects `client.benefit_categories`, `integration.outbox_events`, `client.benefit_categories` to the rest of the system?**
-  _2801 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2808 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Demo-4 Architecture Presentation` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
 - **Should `ACS / LPR Integration` be split into smaller, more focused modules?**

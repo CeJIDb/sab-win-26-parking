@@ -12,8 +12,8 @@
     "hash": "36c0a8044ec11892dea3670d7beb8f38"
   },
   "/home/cejidb/sab-win-26-mine-parking/sql/database/verify-modular-integrity.sql": {
-    "mtime": 1787764818.8713822,
-    "hash": "7cc538eb1a756cf7492d936c8547df06"
+    "mtime": 1787916357.5744655,
+    "hash": "8f655ff762061f116955ce9d963913b0"
   },
   "/home/cejidb/sab-win-26-mine-parking/README.md": {
     "mtime": 1778782140.3483334,
@@ -32,159 +32,159 @@
     "hash": "84924b6f4ac7063ec3a7c715f59f2a04"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/index.html": {
-    "mtime": 1787901778.9973223,
+    "mtime": 1787916803.898082,
     "hash": "663946b9dfb84cd36a0314177c5f3fa3"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/guard/notifications.html": {
-    "mtime": 1787901778.9315815,
+    "mtime": 1787916803.840739,
     "hash": "34b9893f5f740d4341abb8afeb690c42"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/guard/log.html": {
-    "mtime": 1787901778.925018,
+    "mtime": 1787916803.834845,
     "hash": "1a35336982c895363ec3f28e1ff4cb69"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/guard/profile.html": {
-    "mtime": 1787901778.9279428,
+    "mtime": 1787916803.837734,
     "hash": "d04cff3bea8e00c638f5a7f18daeb541"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/guard/index.html": {
-    "mtime": 1787901778.921341,
+    "mtime": 1787916803.8321457,
     "hash": "9d6e8b2440fabae6c2599d0fbc9fec20"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/guard/plate-history.html": {
-    "mtime": 1787901778.9290633,
+    "mtime": 1787916803.839177,
     "hash": "3e2d0ac597f2090ce455cab6c73ce5b6"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/guard/client-summary.html": {
-    "mtime": 1787901778.9264443,
+    "mtime": 1787916803.8363557,
     "hash": "97af25497a86d3c9cafffd2e947a8cc1"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/client/notifications.html": {
-    "mtime": 1787901778.9014397,
+    "mtime": 1787916803.8185225,
     "hash": "9dbeb7078c5031b3f45da1bc380c5c30"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/client/sessions-history.html": {
-    "mtime": 1787901778.887882,
+    "mtime": 1787916803.8062806,
     "hash": "f92e8dae8461a8b96296afd28679a3b2"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/client/contracts.html": {
-    "mtime": 1787901778.8919587,
+    "mtime": 1787916803.8099089,
     "hash": "d28b55248a6213874857e4106a1e6bfa"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/client/contract-sign.html": {
-    "mtime": 1787901778.895807,
+    "mtime": 1787916803.8133347,
     "hash": "5d5fb795adc5d9af24260185f7386623"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/client/payment-external.html": {
-    "mtime": 1787901778.8992295,
+    "mtime": 1787916803.8156295,
     "hash": "b82f908f2bed92df07ff94abd4306a13"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/client/profile.html": {
-    "mtime": 1787901778.914174,
+    "mtime": 1787916803.8272083,
     "hash": "936b6e41e4b104a12843a97ad08c1de3"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/client/contracts-create.html": {
-    "mtime": 1787901778.8937976,
+    "mtime": 1787916803.8118784,
     "hash": "9699664fa1371f4e37a0dca0ef5951a2"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/client/payment-settings.html": {
-    "mtime": 1787901778.897741,
+    "mtime": 1787916803.8145752,
     "hash": "4d0e9d4502ec652705140ffbc84c0cc1"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/client/bookings.html": {
-    "mtime": 1787901778.884928,
+    "mtime": 1787916803.8038049,
     "hash": "3b839f641c60ba1ea78c26e7f6bbfd2b"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/client/dashboard.html": {
-    "mtime": 1787901778.8735075,
+    "mtime": 1787916803.7949436,
     "hash": "3b02e40daed9f92a18460e0165662a41"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/notifications.html": {
-    "mtime": 1787901778.970366,
+    "mtime": 1787916803.8729165,
     "hash": "02767884dd704c539fb789043fd79a63"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/sectors.html": {
-    "mtime": 1787901778.9471226,
+    "mtime": 1787916803.8533208,
     "hash": "04d0460667ae883c69cd91a600b131d2"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/admins.html": {
-    "mtime": 1787901778.9660525,
+    "mtime": 1787916803.8695824,
     "hash": "cc41324821cd6c80f00d2dc0d09fcd8f"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/contracts.html": {
-    "mtime": 1787901778.9548805,
+    "mtime": 1787916803.8604612,
     "hash": "e3b331f7ce3f408833211381e4793981"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/client-sessions.html": {
-    "mtime": 1787901778.9780064,
+    "mtime": 1787916803.879977,
     "hash": "e6c57d862a79493dd4a2e958405dcbaf"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/analytics.html": {
-    "mtime": 1787901778.9759002,
+    "mtime": 1787916803.8786085,
     "hash": "054882ff02f5d4958067f6d4bbfdca76"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/profile.html": {
-    "mtime": 1787901778.9391656,
+    "mtime": 1787916803.8468137,
     "hash": "88c7700d2075d5da4718c953ba026425"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/kpp-log.html": {
-    "mtime": 1787901778.9825547,
+    "mtime": 1787916803.8845487,
     "hash": "5b51db5a33c1e0888dc1a4da85a547ed"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/contracts-create.html": {
-    "mtime": 1787901778.957311,
+    "mtime": 1787916803.8627503,
     "hash": "59dabe9722712f9543bd667f3ba76b03"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/kpp-panel.html": {
-    "mtime": 1787901778.981224,
+    "mtime": 1787916803.8833601,
     "hash": "93498801acab5efe398d0e7e5900b857"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/bookings.html": {
-    "mtime": 1787901778.9607644,
+    "mtime": 1787916803.8659341,
     "hash": "4350f49d2b1d9def212c601c721316e9"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/requests.html": {
-    "mtime": 1787901778.9744399,
+    "mtime": 1787916803.877572,
     "hash": "1c7746a31b664f098e8ea46bfdbdd43f"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/tariffs.html": {
-    "mtime": 1787901778.951824,
+    "mtime": 1787916803.8583806,
     "hash": "5a479054972302bc57d64eca5f530e31"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/index.html": {
-    "mtime": 1787901778.9376373,
+    "mtime": 1787916803.8454227,
     "hash": "24a30723c98c9a9ed2992d625e0b5b38"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/notifications-manage.html": {
-    "mtime": 1787901778.9722924,
+    "mtime": 1787916803.8758013,
     "hash": "f32a52025e1b842ec4d2290f80b38864"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/sessions.html": {
-    "mtime": 1787901778.9496057,
+    "mtime": 1787916803.8554292,
     "hash": "2aeac6c58c5cca82e67fede5ab8bc634"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/debts.html": {
-    "mtime": 1787901778.9686992,
+    "mtime": 1787916803.8714929,
     "hash": "963442215679055fef696124c51dc550"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/client-summary.html": {
-    "mtime": 1787901778.9796875,
+    "mtime": 1787916803.8820302,
     "hash": "99c167815c4d44631aaddec0d6079e58"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/admin/clients.html": {
-    "mtime": 1787901778.963104,
+    "mtime": 1787916803.8673668,
     "hash": "bd7c207f9d1df58ed1de92bc4556c4b0"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/site/contacts.html": {
-    "mtime": 1787901778.990155,
+    "mtime": 1787916803.8937438,
     "hash": "4973569173a7e7bec40c719bc9418f66"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/site/login.html": {
-    "mtime": 1787901778.9948835,
+    "mtime": 1787916803.8957613,
     "hash": "a041197b50d327cf67aee9218f63cc9b"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/site/parking-map.html": {
-    "mtime": 1787901778.9958026,
+    "mtime": 1787916803.8967404,
     "hash": "5e553addb2ae33a079c0652936995de3"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/site/staff-login.html": {
@@ -192,19 +192,19 @@
     "hash": "ab353ce501ef3a14fbff8dfd79d5a516"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/site/rules.html": {
-    "mtime": 1787901778.9872375,
+    "mtime": 1787916803.8926358,
     "hash": "e103b772f7792fe615df957b4ef6aa85"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/site/tariffs.html": {
-    "mtime": 1787901778.9860806,
+    "mtime": 1787916803.8912535,
     "hash": "b0f43aa16b2afe03b16c7be5886ca435"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/site/register.html": {
-    "mtime": 1787901778.9936874,
+    "mtime": 1787916803.894892,
     "hash": "9b9c3b887e2b207742a2d2b4c4375b90"
   },
   "/home/cejidb/sab-win-26-mine-parking/ui/site/index.html": {
-    "mtime": 1787901778.9849844,
+    "mtime": 1787916803.8885183,
     "hash": "90c41f510e3db7b1a967e87f6ba27932"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/styleguide.md": {
@@ -392,8 +392,8 @@
     "hash": "23a9c7542125d19d80e402fb5300471d"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/architecture/database/readme.md": {
-    "mtime": 1787750948.7434587,
-    "hash": "ec934738a106d49d4198efd391c78c97"
+    "mtime": 1787915981.7720363,
+    "hash": "f0a516865e934734353b6d7d1127424d"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/architecture/database/erd/erd-normalized-er-model.md": {
     "mtime": 1787731013.5079305,
@@ -404,8 +404,8 @@
     "hash": "02601b9fcde3add91a83a69d4258ea5c"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/architecture/database/erd/readme.md": {
-    "mtime": 1787764938.6762106,
-    "hash": "9f82b36331686268c02638e748f7aaaf"
+    "mtime": 1787915926.3002133,
+    "hash": "65275ad4c1b7a74afbd7bb25606ef28e"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/process/release-checklist.md": {
     "mtime": 1775473358.2586744,
@@ -428,8 +428,8 @@
     "hash": "af53d908dbd362e95374d5d1a9f5c755"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/process/traceability-matrix-log.md": {
-    "mtime": 1787764938.6806107,
-    "hash": "129f0e9ca5fa9179c6aff5d0ecd5e9b4"
+    "mtime": 1787916574.8451717,
+    "hash": "4093d3b84915989f726d253f298593c1"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/process/first-contribution-path.md": {
     "mtime": 1775473807.6186593,
@@ -470,6 +470,10 @@
   "/home/cejidb/sab-win-26-mine-parking/docs/process/templates/readme.md": {
     "mtime": 1787237685.7670896,
     "hash": "577a71a7053da777e12fa00eec516ea5"
+  },
+  "/home/cejidb/sab-win-26-mine-parking/docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md": {
+    "mtime": 1787916763.1068666,
+    "hash": "7074fc273fd1177be45cb462c62a9eba"
   },
   "/home/cejidb/sab-win-26-mine-parking/docs/process/retro/README.md": {
     "mtime": 1777188929.6327634,
