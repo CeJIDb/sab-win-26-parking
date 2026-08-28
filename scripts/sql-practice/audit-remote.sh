@@ -8,6 +8,7 @@ readonly SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 readonly SQL_FILE="${SCRIPT_DIR}/audit-read-only.sql"
 readonly TEST_FILE="${SCRIPT_DIR}/audit-read-only.test.mjs"
 readonly WRAPPER_FILE="${SCRIPT_DIR}/audit-remote.sh"
+readonly BASELINE_FILE="${SCRIPT_DIR}/../database/postgres-baseline.mjs"
 readonly TARGET_DATABASE="parking_sql_practice"
 
 declare -A AUDIT_STATUS=(
@@ -148,7 +149,7 @@ validate_postgresql_snapshot() {
   version_num=${lines[4]}
   [[ ${version_num} =~ ^[0-9]{6}$ ]] || return 1
   major_version=$((10#${version_num} / 10000))
-  [[ ${major_version} -eq 16 ]] || return 1
+  [[ ${major_version} -eq ${EXPECTED_POSTGRES_MAJOR} ]] || return 1
   [[ ${lines[6]} == Europe/Moscow ]] || return 1
 
   database_line=${lines[${#lines[@]}-3]}
@@ -169,6 +170,10 @@ required_commands=(ssh ssh-keyscan ssh-keygen sha256sum node stat cmp)
 for required_command in "${required_commands[@]}"; do
   command -v "${required_command}" >/dev/null 2>&1 || fail inputs
 done
+
+EXPECTED_POSTGRES_MAJOR=$(node "${BASELINE_FILE}" major 2>"${TEMP_DIR}/baseline.err") || fail inputs
+readonly EXPECTED_POSTGRES_MAJOR
+[[ ${EXPECTED_POSTGRES_MAJOR} =~ ^[1-9][0-9]*$ ]] || fail inputs
 
 required_variables=(
   PARKING_SQL_SSH_HOST
@@ -227,7 +232,7 @@ case ${PARKING_SQL_SSH_HOST_KEY_ALGORITHM} in
 esac
 AUDIT_STATUS[inputs]="pass"
 
-artifact_files=("${WRAPPER_FILE}" "${SQL_FILE}" "${TEST_FILE}")
+artifact_files=("${WRAPPER_FILE}" "${SQL_FILE}" "${TEST_FILE}" "${BASELINE_FILE}")
 for artifact_file in "${artifact_files[@]}"; do
   [[ ! -L ${artifact_file} && -f ${artifact_file} ]] || fail artifacts
 done
@@ -241,6 +246,7 @@ fi
 AUDIT_STATUS[artifacts]="pass"
 
 cat >"${TEMP_DIR}/command-manifest.txt" <<'MANIFEST'
+node <repo>/scripts/database/postgres-baseline.mjs major
 ssh-keyscan -T 10 -p <redacted-port> -t <allowlisted-key-type> <redacted-host>
 ssh -F /dev/null -T -o BatchMode=yes -o ConnectionAttempts=1 -o ConnectTimeout=10 -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=<temporary-file> -o GlobalKnownHostsFile=/dev/null -o ClearAllForwardings=yes -o PermitLocalCommand=no -o RequestTTY=no -p <redacted-port> -i <redacted-key> -l <redacted-user> <redacted-host> hostname
 ssh <same-strict-options> docker ps --no-trunc --filter name=<redacted-exact-name> --filter status=running --format {{.ID}}

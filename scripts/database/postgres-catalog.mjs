@@ -1,3 +1,5 @@
+import { assertPostgresMajor } from "./postgres-baseline.mjs";
+
 const rowValue = (row, ...names) => names.map((name) => row[name]).find((value) => value != null);
 
 const qualifiedName = (row) =>
@@ -29,17 +31,6 @@ export const PG_ACTIONS = Object.freeze({
   d: "SET DEFAULT",
 });
 
-export function assertPostgres16(versionNum) {
-  const numericVersion = Number.parseInt(String(versionNum), 10);
-  const major = Number.isFinite(numericVersion) ? Math.floor(numericVersion / 10_000) : NaN;
-
-  if (major !== 16) {
-    throw new Error(`PostgreSQL 16 required, got server_version_num ${versionNum}`);
-  }
-
-  return major;
-}
-
 function managedSchemas(manifest) {
   const modules = Array.isArray(manifest.modules)
     ? manifest.modules
@@ -64,6 +55,13 @@ function indexedLogicalIdParts(manifest) {
 const QUERIES = Object.freeze({
   version: `/* postgres-catalog:version */
 SELECT current_setting('server_version_num')::integer AS server_version_num`,
+  extensions: `/* postgres-catalog:extensions */
+SELECT extension_record.extname AS extension_name,
+       extension_record.extversion AS extension_version,
+       namespace_record.nspname AS schema_name
+FROM pg_extension AS extension_record
+JOIN pg_namespace AS namespace_record ON namespace_record.oid = extension_record.extnamespace
+ORDER BY extension_record.extname`,
   schemas: `/* postgres-catalog:schemas */
 SELECT n.nspname AS schema_name
 FROM pg_namespace AS n
@@ -129,7 +127,10 @@ WHERE constraint_record.contype = 'f'
 ORDER BY source_namespace.nspname, source_table.relname,
          constraint_record.oid, source_key.ordinality`,
   views: `/* postgres-catalog:views */
-SELECT n.nspname AS schema_name, c.relname AS relation_name
+SELECT n.nspname AS schema_name,
+       c.relname AS relation_name,
+       c.relkind AS relation_kind,
+       pg_get_viewdef(c.oid, true) AS view_definition
 FROM pg_class AS c
 JOIN pg_namespace AS n ON n.oid = c.relnamespace
 WHERE n.nspname = ANY($1::text[])
@@ -187,6 +188,75 @@ WHERE EXISTS (
     AND indexed_column.attname = requested.column_name
 )
 ORDER BY requested.ordinality`,
+  constraints: `/* postgres-catalog:constraints */
+SELECT n.nspname AS schema_name,
+       c.relname AS relation_name,
+       constraint_record.conname AS constraint_name,
+       constraint_record.contype AS constraint_type,
+       constraint_record.convalidated AS is_validated,
+       constraint_record.conenforced AS is_enforced,
+       pg_get_constraintdef(constraint_record.oid, true) AS definition
+FROM pg_constraint AS constraint_record
+JOIN pg_class AS c ON c.oid = constraint_record.conrelid
+JOIN pg_namespace AS n ON n.oid = c.relnamespace
+WHERE n.nspname = ANY($1::text[])
+ORDER BY n.nspname, c.relname, constraint_record.conname`,
+  generatedColumns: `/* postgres-catalog:generated-columns */
+SELECT n.nspname AS schema_name,
+       c.relname AS relation_name,
+       a.attname AS column_name,
+       a.attgenerated AS generation_kind,
+       pg_get_expr(default_record.adbin, default_record.adrelid) AS generation_expression
+FROM pg_class AS c
+JOIN pg_namespace AS n ON n.oid = c.relnamespace
+JOIN pg_attribute AS a ON a.attrelid = c.oid
+LEFT JOIN pg_attrdef AS default_record
+  ON default_record.adrelid = c.oid AND default_record.adnum = a.attnum
+WHERE n.nspname = ANY($1::text[])
+  AND c.relkind IN ('r', 'p')
+  AND a.attnum > 0
+  AND NOT a.attisdropped
+  AND a.attgenerated <> ''
+ORDER BY n.nspname, c.relname, a.attnum`,
+  indexes: `/* postgres-catalog:indexes */
+SELECT n.nspname AS schema_name,
+       table_record.relname AS relation_name,
+       index_relation.relname AS index_name,
+       index_record.indisvalid AS is_valid,
+       index_record.indisready AS is_ready,
+       index_record.indisprimary AS is_primary,
+       index_record.indisunique AS is_unique,
+       pg_get_expr(index_record.indexprs, index_record.indrelid) AS expressions,
+       pg_get_expr(index_record.indpred, index_record.indrelid) AS predicate
+FROM pg_index AS index_record
+JOIN pg_class AS table_record ON table_record.oid = index_record.indrelid
+JOIN pg_namespace AS n ON n.oid = table_record.relnamespace
+JOIN pg_class AS index_relation ON index_relation.oid = index_record.indexrelid
+WHERE n.nspname = ANY($1::text[])
+ORDER BY n.nspname, table_record.relname, index_relation.relname`,
+  enumTypes: `/* postgres-catalog:enum-types */
+SELECT n.nspname AS schema_name,
+       type_record.typname AS type_name,
+       enum_record.enumlabel AS enum_label,
+       enum_record.enumsortorder AS sort_order
+FROM pg_type AS type_record
+JOIN pg_namespace AS n ON n.oid = type_record.typnamespace
+JOIN pg_enum AS enum_record ON enum_record.enumtypid = type_record.oid
+WHERE n.nspname = ANY($1::text[])
+ORDER BY n.nspname, type_record.typname, enum_record.enumsortorder`,
+  userFunctions: `/* postgres-catalog:user-functions */
+SELECT n.nspname AS schema_name,
+       procedure_record.proname AS function_name,
+       procedure_record.prokind AS function_kind,
+       pg_get_function_identity_arguments(procedure_record.oid) AS identity_arguments,
+       procedure_record.prosecdef AS security_definer,
+       procedure_record.proconfig AS configuration
+FROM pg_proc AS procedure_record
+JOIN pg_namespace AS n ON n.oid = procedure_record.pronamespace
+WHERE n.nspname = ANY($1::text[])
+  AND procedure_record.prokind IN ('f', 'p')
+ORDER BY n.nspname, procedure_record.proname,
+         pg_get_function_identity_arguments(procedure_record.oid)`,
 });
 
 export async function inspectPostgresCatalog(client, manifest) {
@@ -198,7 +268,7 @@ export async function inspectPostgresCatalog(client, manifest) {
   }
 
   const versionNum = rowValue(versionResult.rows?.[0] ?? {}, "server_version_num");
-  assertPostgres16(versionNum);
+  assertPostgresMajor(versionNum);
 
   const schemas = managedSchemas(manifest);
   const indexedIds = indexedLogicalIdParts(manifest);
@@ -206,6 +276,7 @@ export async function inspectPostgresCatalog(client, manifest) {
 
   try {
     await client.query("SET search_path TO pg_catalog");
+    resultSets.extensions = await client.query(QUERIES.extensions);
     resultSets.schemas = await client.query(QUERIES.schemas);
     resultSets.tableColumns = await client.query(QUERIES.tableColumns, [schemas]);
     resultSets.primaryKeys = await client.query(QUERIES.primaryKeys, [schemas]);
@@ -218,6 +289,11 @@ export async function inspectPostgresCatalog(client, manifest) {
       indexedIds.map((item) => item.table),
       indexedIds.map((item) => item.column),
     ]);
+    resultSets.constraints = await client.query(QUERIES.constraints, [schemas]);
+    resultSets.generatedColumns = await client.query(QUERIES.generatedColumns, [schemas]);
+    resultSets.indexes = await client.query(QUERIES.indexes, [schemas]);
+    resultSets.enumTypes = await client.query(QUERIES.enumTypes, [schemas]);
+    resultSets.userFunctions = await client.query(QUERIES.userFunctions, [schemas]);
   } catch (error) {
     throw new Error(`PostgreSQL catalog read failed: ${error.message}`, { cause: error });
   }
@@ -240,7 +316,7 @@ function normalizeColumns(rows) {
 
 export function normalizePostgresCatalog(resultSets) {
   const versionNum = rowValue(resultRows(resultSets, "version")[0] ?? {}, "server_version_num");
-  const serverMajor = assertPostgres16(versionNum);
+  const serverMajor = assertPostgresMajor(versionNum);
   const tableRows = resultRows(resultSets, "tableColumns");
   const primaryKeyRows = resultRows(resultSets, "primaryKeys");
   const viewRows = resultRows(resultSets, "views");
@@ -320,6 +396,60 @@ export function normalizePostgresCatalog(resultSets) {
     columns: normalizeColumns(viewColumnRows.filter((row) => qualifiedName(row) === name)),
   }));
 
+  const booleanValue = (value) => value === true || value === "t";
+  const constraints = resultRows(resultSets, "constraints").map((row) => ({
+    name: `${rowValue(row, "schema_name", "schema")}.${rowValue(row, "relation_name", "table_name")}.${rowValue(row, "constraint_name", "name")}`,
+    type: rowValue(row, "constraint_type", "type"),
+    validated: booleanValue(rowValue(row, "is_validated", "validated", "convalidated")),
+    enforced: booleanValue(rowValue(row, "is_enforced", "enforced", "conenforced")),
+    definition: rowValue(row, "definition", "constraint_definition"),
+  }));
+  const generatedColumns = resultRows(resultSets, "generatedColumns").map((row) => ({
+    name: `${qualifiedName(row)}.${rowValue(row, "column_name", "column")}`,
+    kind: rowValue(row, "generation_kind", "kind", "attgenerated"),
+    expression: rowValue(row, "generation_expression", "expression"),
+  }));
+  const indexes = resultRows(resultSets, "indexes").map((row) => ({
+    name: `${qualifiedName(row)}.${rowValue(row, "index_name")}`,
+    valid: booleanValue(rowValue(row, "is_valid", "valid", "indisvalid")),
+    ready: booleanValue(rowValue(row, "is_ready", "ready", "indisready")),
+    primary: booleanValue(rowValue(row, "is_primary", "primary", "indisprimary")),
+    unique: booleanValue(rowValue(row, "is_unique", "unique", "indisunique")),
+    expressions: rowValue(row, "expressions", "index_expressions") ?? null,
+    predicate: rowValue(row, "predicate", "index_predicate") ?? null,
+  }));
+  const enumTypesByName = new Map();
+  for (const row of resultRows(resultSets, "enumTypes")) {
+    const name = `${rowValue(row, "schema_name", "schema")}.${rowValue(row, "type_name", "name")}`;
+    if (!enumTypesByName.has(name)) enumTypesByName.set(name, []);
+    enumTypesByName.get(name).push({
+      label: rowValue(row, "enum_label", "label"),
+      position: Number(rowValue(row, "sort_order", "position", "enumsortorder")),
+    });
+  }
+  const enumTypes = [...enumTypesByName.entries()].map(([name, labels]) => ({
+    name,
+    labels: labels
+      .sort((left, right) => left.position - right.position)
+      .map((label) => label.label),
+  }));
+  const extensions = resultRows(resultSets, "extensions").map((row) => ({
+    name: rowValue(row, "extension_name", "name"),
+    version: rowValue(row, "extension_version", "version"),
+    schema: rowValue(row, "schema_name", "schema"),
+  }));
+  const userFunctions = resultRows(resultSets, "userFunctions").map((row) => ({
+    name: `${rowValue(row, "schema_name", "schema")}.${rowValue(row, "function_name", "name")}(${rowValue(row, "identity_arguments", "arguments") ?? ""})`,
+    kind: rowValue(row, "function_kind", "kind"),
+    securityDefiner: booleanValue(rowValue(row, "security_definer", "securityDefiner")),
+    configuration: rowValue(row, "configuration", "proconfig") ?? [],
+  }));
+  const compatibilityViews = viewRows.map((row) => ({
+    name: qualifiedName(row),
+    kind: rowValue(row, "relation_kind", "kind", "relkind"),
+    definition: rowValue(row, "view_definition", "definition") ?? null,
+  }));
+
   return {
     serverMajor,
     schemas: uniqueSorted(
@@ -331,6 +461,15 @@ export function normalizePostgresCatalog(resultSets) {
     indexedLogicalIds: uniqueSorted(
       resultRows(resultSets, "indexedLogicalIds").map((row) => rowValue(row, "source")),
     ),
+    compatibility: {
+      constraints: sortByName(constraints),
+      generatedColumns: sortByName(generatedColumns),
+      indexes: sortByName(indexes),
+      views: sortByName(compatibilityViews),
+      enumTypes: sortByName(enumTypes),
+      extensions: sortByName(extensions),
+      userFunctions: sortByName(userFunctions),
+    },
   };
 }
 
@@ -422,6 +561,48 @@ export function comparePostgresCatalog(manifest, catalog) {
   for (const source of expectedIndexed) {
     if (!catalog.indexedLogicalIds.includes(source)) {
       errors.push(`logicalIds: missing valid index ${source}`);
+    }
+  }
+
+  const compatibility = catalog.compatibility;
+  if (compatibility) {
+    for (const constraint of compatibility.constraints ?? []) {
+      if (!constraint.validated)
+        errors.push(`compatibility: constraint not validated ${constraint.name}`);
+      if (!constraint.enforced)
+        errors.push(`compatibility: constraint not enforced ${constraint.name}`);
+    }
+    for (const column of compatibility.generatedColumns ?? []) {
+      if (!["s", "v"].includes(column.kind)) {
+        errors.push(`compatibility: ambiguous generated column ${column.name}`);
+      } else {
+        errors.push(`compatibility: unexpected generated column ${column.name}`);
+      }
+    }
+    for (const index of compatibility.indexes ?? []) {
+      if (!index.valid) errors.push(`compatibility: invalid index ${index.name}`);
+      if (!index.ready) errors.push(`compatibility: index not ready ${index.name}`);
+    }
+    for (const view of compatibility.views ?? []) {
+      if (!["v", "m"].includes(view.kind) || !view.definition) {
+        errors.push(`compatibility: unreadable view ${view.name}`);
+      }
+    }
+    for (const enumType of compatibility.enumTypes ?? []) {
+      if (
+        enumType.labels.length === 0 ||
+        uniqueSorted(enumType.labels).length !== enumType.labels.length
+      ) {
+        errors.push(`compatibility: invalid enum ${enumType.name}`);
+      }
+    }
+    for (const extension of compatibility.extensions ?? []) {
+      if (extension.name !== "plpgsql") {
+        errors.push(`compatibility: unexpected extension ${extension.name}`);
+      }
+    }
+    for (const userFunction of compatibility.userFunctions ?? []) {
+      errors.push(`compatibility: unexpected user function ${userFunction.name}`);
     }
   }
 
