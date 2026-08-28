@@ -1,10 +1,142 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const auditSqlPath = fileURLToPath(new URL("./audit-read-only.sql", import.meta.url));
 const auditWrapperPath = fileURLToPath(new URL("./audit-remote.sh", import.meta.url));
+const baselinePath = fileURLToPath(new URL("../database/postgres-baseline.mjs", import.meta.url));
+const ciWorkflowPath = fileURLToPath(new URL("../../.github/workflows/ci.yml", import.meta.url));
+
+function writeExecutable(path, content) {
+  writeFileSync(path, content, { mode: 0o700 });
+  chmodSync(path, 0o700);
+}
+
+function runAuditWrapper({
+  serverVersionNum = "180001",
+  failBaseline = false,
+  malformedSecondSnapshot = false,
+} = {}) {
+  const fixtureDir = mkdtempSync(join(tmpdir(), "parking-sql-audit-test-"));
+  const binDir = join(fixtureDir, "bin");
+  const keyPath = join(fixtureDir, "id_ed25519");
+  const remoteLog = join(fixtureDir, "remote.log");
+  const snapshotCountPath = join(fixtureDir, "snapshot-count");
+  const fingerprint = `SHA256:${"A".repeat(43)}`;
+  const containerId = "a".repeat(64);
+  const imageId = `sha256:${"b".repeat(64)}`;
+
+  try {
+    writeFileSync(keyPath, "offline-test-key\n", { mode: 0o600 });
+    chmodSync(keyPath, 0o600);
+    mkdirSync(binDir);
+
+    writeExecutable(
+      join(binDir, "node"),
+      `#!/usr/bin/env bash
+set -Eeuo pipefail
+if [[ \${AUDIT_TEST_BASELINE_FAILURE:-0} == 1 && \${1-} == *postgres-baseline.mjs ]]; then
+  exit 23
+fi
+exec ${JSON.stringify(process.execPath)} "$@"
+`,
+    );
+    writeExecutable(
+      join(binDir, "ssh-keyscan"),
+      `#!/usr/bin/env bash
+set -Eeuo pipefail
+printf '[audit.example]:2222 ssh-ed25519 AAAATESTKEY\\n'
+printf 'ssh-keyscan\\n' >>"\${AUDIT_TEST_REMOTE_LOG}"
+`,
+    );
+    writeExecutable(
+      join(binDir, "ssh-keygen"),
+      `#!/usr/bin/env bash
+set -Eeuo pipefail
+printf '256 ${fingerprint} audit.example (ED25519)\\n'
+`,
+    );
+    writeExecutable(
+      join(binDir, "ssh"),
+      `#!/usr/bin/env bash
+set -Eeuo pipefail
+printf 'ssh %s\\n' "$*" >>"\${AUDIT_TEST_REMOTE_LOG}"
+case " $* " in
+  *" hostname ") printf 'audit-host\\n' ;;
+  *" docker ps "*) printf '${containerId}\\n' ;;
+  *" docker inspect "*) printf 'running,${imageId},${containerId},2026-08-28T00:00:00Z\\n' ;;
+  *" docker exec "*)
+    cat >/dev/null
+    snapshot_count=0
+    if [[ -f \${AUDIT_TEST_SNAPSHOT_COUNT_PATH} ]]; then
+      snapshot_count=$(<"\${AUDIT_TEST_SNAPSHOT_COUNT_PATH}")
+    fi
+    snapshot_count=$((snapshot_count + 1))
+    printf '%s\\n' "\${snapshot_count}" >"\${AUDIT_TEST_SNAPSHOT_COUNT_PATH}"
+    if [[ \${AUDIT_TEST_SERVER_VERSION_NUM} == malformed || (\${AUDIT_TEST_MALFORMED_SECOND_SNAPSHOT} == 1 && \${snapshot_count} -eq 2) ]]; then
+      printf 'malformed\\n'
+      exit 0
+    fi
+    server_major=$((10#\${AUDIT_TEST_SERVER_VERSION_NUM} / 10000))
+    printf 'postgres|audit_admin|on|on\\n'
+    printf 'on\\non\\n%s.1\\n%s\\nEurope/Moscow\\nEurope/Moscow\\n' "\${server_major}" "\${AUDIT_TEST_SERVER_VERSION_NUM}"
+    printf 'plpgsql|1.0\\nplpgsql|1.0|1.0\\n'
+    printf 'parking_sql_practice|f\\nowner|parking_owner|f\\nstudent|parking_student|f\\n'
+    ;;
+  *) exit 64 ;;
+esac
+`,
+    );
+
+    const result = spawnSync("bash", [auditWrapperPath], {
+      cwd: fileURLToPath(new URL("../..", import.meta.url)),
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        PATH: `${binDir}:${process.env.PATH}`,
+        PARKING_SQL_AUDIT_WRAPPER_CHILD: "1",
+        AUDIT_TEST_BASELINE_FAILURE: failBaseline ? "1" : "0",
+        AUDIT_TEST_REMOTE_LOG: remoteLog,
+        AUDIT_TEST_SNAPSHOT_COUNT_PATH: snapshotCountPath,
+        AUDIT_TEST_SERVER_VERSION_NUM: serverVersionNum,
+        AUDIT_TEST_MALFORMED_SECOND_SNAPSHOT: malformedSecondSnapshot ? "1" : "0",
+        PARKING_SQL_SSH_HOST: "audit.example",
+        PARKING_SQL_SSH_PORT: "2222",
+        PARKING_SQL_SSH_USER: "auditor",
+        PARKING_SQL_SSH_KEY_PATH: keyPath,
+        PARKING_SQL_EXPECTED_HOSTNAME: "audit-host",
+        PARKING_SQL_SSH_HOST_KEY_ALGORITHM: "ssh-ed25519",
+        PARKING_SQL_SSH_HOST_KEY_FINGERPRINT: fingerprint,
+        PARKING_SQL_SSH_HOST_KEY_VERIFIED: "yes",
+        PARKING_SQL_PG_CONTAINER: "postgres-audit",
+        PARKING_SQL_PG_IMAGE_ID: imageId,
+        PARKING_SQL_PG_ADMIN_USER: "audit_admin",
+        PARKING_SQL_DATABASE: "parking_sql_practice",
+        PARKING_SQL_OWNER_ROLE: "parking_owner",
+        PARKING_SQL_STUDENT_ROLE: "parking_student",
+      },
+    });
+
+    return {
+      ...result,
+      remoteCalls: existsSync(remoteLog) ? readFileSync(remoteLog, "utf8") : "",
+    };
+  } finally {
+    rmSync(fixtureDir, { recursive: true, force: true });
+  }
+}
 
 const allowedFunctions = new Set(["count", "current_database", "current_setting"]);
 
@@ -558,3 +690,52 @@ test(
     assert.doesNotMatch(wrapper, /local state image_id container_id started_at extra/);
   },
 );
+
+test(
+  "offline wrapper accepts only the configured PostgreSQL baseline major",
+  { skip: Boolean(process.env.PARKING_SQL_AUDIT_WRAPPER_CHILD) },
+  () => {
+    const accepted = runAuditWrapper({ serverVersionNum: "180001" });
+    assert.equal(accepted.status, 0, accepted.stderr || accepted.stdout);
+    assert.match(accepted.stdout, /postgresql-policy: pass/);
+    assert.match(accepted.stdout, /drift: pass/);
+
+    for (const serverVersionNum of ["160015", "170006", "190001"]) {
+      const rejected = runAuditWrapper({ serverVersionNum });
+      assert.equal(rejected.status, 1, `unexpected status for ${serverVersionNum}`);
+      assert.match(rejected.stdout, /postgresql-policy: fail/);
+      assert.doesNotMatch(rejected.stdout, /drift: pass/);
+    }
+  },
+);
+
+test(
+  "offline wrapper rejects malformed snapshots and baseline CLI failure",
+  { skip: Boolean(process.env.PARKING_SQL_AUDIT_WRAPPER_CHILD) },
+  () => {
+    const malformed = runAuditWrapper({ serverVersionNum: "malformed" });
+    assert.equal(malformed.status, 1);
+    assert.match(malformed.stdout, /postgresql-policy: fail/);
+
+    const malformedAfter = runAuditWrapper({ malformedSecondSnapshot: true });
+    assert.equal(malformedAfter.status, 1);
+    assert.match(malformedAfter.stdout, /postgresql-policy: pass/);
+    assert.match(malformedAfter.stdout, /drift: fail/);
+
+    const baselineFailure = runAuditWrapper({ failBaseline: true });
+    assert.equal(baselineFailure.status, 1);
+    assert.match(baselineFailure.stdout, /inputs: fail/);
+    assert.equal(baselineFailure.remoteCalls, "", "baseline failure must precede remote commands");
+  },
+);
+
+test("CI PostgreSQL image matches the baseline CLI projection", () => {
+  const baseline = spawnSync(process.execPath, [baselinePath, "image"], { encoding: "utf8" });
+  assert.equal(baseline.status, 0, baseline.stderr);
+  const expectedImage = baseline.stdout.trim();
+  assert.match(expectedImage, /^postgres:[1-9][0-9]*$/);
+
+  const workflow = readFileSync(ciWorkflowPath, "utf8");
+  const configuredImage = workflow.match(/^\s*image:\s*(postgres:[1-9][0-9]*)\s*$/m)?.[1];
+  assert.equal(configuredImage, expectedImage);
+});
