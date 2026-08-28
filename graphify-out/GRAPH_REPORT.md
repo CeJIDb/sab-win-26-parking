@@ -1,16 +1,16 @@
-# Graph Report - sab-win-26-mine-parking  (2026-08-26)
+# Graph Report - sab-win-26-mine-parking  (2026-08-28)
 
 ## Corpus Check
-- 188 files · ~458,312 words
+- 189 files · ~458,595 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4264 nodes · 4803 edges · 331 communities (287 shown, 44 thin omitted)
+- 4271 nodes · 4809 edges · 333 communities (289 shown, 44 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 123 edges (avg confidence: 0.88)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `90f07616`
+- Built from commit: `9255130d`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -345,6 +345,8 @@
 - [[_COMMUNITY_Community 328|Community 328]]
 - [[_COMMUNITY_Community 329|Community 329]]
 - [[_COMMUNITY_Community 330|Community 330]]
+- [[_COMMUNITY_Community 331|Community 331]]
+- [[_COMMUNITY_Community 332|Community 332]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `Атрибуты по сущностям (PostgreSQL)` - 54 edges
@@ -390,11 +392,11 @@
 - **Сценарий въезда: СКУД ГРЗ → идентификация → бронирование → доступ → сессия** — slides_demo5_skud_lpr, slides_demo5_uc_auto_identification, slides_demo5_entity_booking, slides_demo5_entity_parking_session [EXTRACTED 1.00]
 - **Поток онлайн-оплаты: ЛК → система → Платежная система → ОФД → уведомления** — slides_demo5_uc_online_payment, slides_demo5_payment_gateway, slides_demo5_uml_sequence, slides_demo5_notification_service [EXTRACTED 1.00]
 
-## Communities (331 total, 44 thin omitted)
+## Communities (333 total, 44 thin omitted)
 
 ### Community 0 - "Business Processes & Access Flow"
-Cohesion: 0.18
-Nodes (15): UML StateChart договора с физлицом AS-IS, Бронирование и договор TO-BE (концепция), Управление профилем клиента и ТС TO-BE (концепция), Жизненный цикл договора с физлицом (концепция), ES TO-BE BP: Краткосрочное и долгосрочное бронирование, договор, ES TO-BE BP: Управление профилем клиента и списком ТС, Индекс ES TO-BE артефактов, ES TO-BE SD: Командная диаграмма (+7 more)
+Cohesion: 0.22
+Nodes (15): Сквозной сценарий допуска и парковки TO-BE (концепция), Бронирование и договор TO-BE (концепция), Управление профилем клиента и ТС TO-BE (концепция), Идентификация по ГРЗ (государственный регистрационный знак), ES TO-BE BP: Краткосрочное и долгосрочное бронирование, договор, ES TO-BE BP: Управление профилем клиента и списком ТС, Индекс ES TO-BE артефактов, ES TO-BE SD: Предоставление парковочного места и проверка права доступа (+7 more)
 
 ### Community 1 - "C4 L3 Architecture & Adapters"
 Cohesion: 0.25
@@ -1165,8 +1167,8 @@ Cohesion: 0.25
 Nodes (7): База данных, Бэкенд, Декомпозиция по компонентам архитектуры, Название задачи, Постановка задачи: <краткое название>, Требование, Фронтенд
 
 ### Community 222 - "Community 222"
-Cohesion: 0.17
-Nodes (11): code:mermaid (erDiagram), Related Documents, Table of Contents, Контракты чтения и транзакционная граница, Легенда имен, Модульное владение и реестр целостности, Назначение документа, Нормализованная ER-модель (+3 more)
+Cohesion: 0.14
+Nodes (13): code:mermaid (erDiagram), Related Documents, Table of Contents, Аудитные поля и перечисления (применяются ко всем таблицам), Деньги, время, текст, булевы, Идемпотентность и внешние платежные ссылки, Идентификаторы: везде `BIGINT`, Легенда имен (+5 more)
 
 ### Community 223 - "Community 223"
 Cohesion: 0.25
@@ -1309,8 +1311,8 @@ Cohesion: 0.33
 Nodes (5): DoD (Done), DoR (Ready), Exceptions, PR Definition of Ready / Definition of Done, Оглавление
 
 ### Community 258 - "Community 258"
-Cohesion: 0.33
-Nodes (6): Аудитные поля и перечисления (применяются ко всем таблицам), Деньги, время, текст, булевы, Идемпотентность и внешние платежные ссылки, Идентификаторы: везде `BIGINT`, Сводка: сущность — PK и типы ключевых полей, Соглашения по типам данных (PostgreSQL)
+Cohesion: 0.24
+Nodes (10): Demo 1 Presentation Deck (Автоматизация частного паркинга), Demo 2 Presentation Deck (Impact Map, USM), Demo 3 Presentation Deck (Функциональное проектирование), Demo 3 Overview (Функциональное проектирование), Demo 4 Presentation Deck (Архитектура), Demo 4 Overview (Архитектура), Demo 1 Slides Index, Demo 2 Slides Index (+2 more)
 
 ### Community 259 - "Community 259"
 Cohesion: 0.4
@@ -1441,12 +1443,12 @@ Cohesion: 0.29
 Nodes (6): 1. Что делали, 2. Как делали, 3. Что получилось, 4. Что можно улучшить, 5. До и после, Ретро: единая модель состояний договора
 
 ### Community 306 - "Community 306"
-Cohesion: 0.07
-Nodes (45): Автоматическое распознавание госномеров (ANPR), Интеграция с ЭДО (электронный документооборот), Сущность: Бронирование, Сущность: Договор, Сущность: Уведомление, Сущность: Парковочная сессия (ПС), Сущность: Платеж, Сущность: Сектор и парковочное место (ПМ) (+37 more)
+Cohesion: 0.12
+Nodes (31): Интеграция с ЭДО (электронный документооборот), Сущность: Бронирование, Сущность: Договор, Сущность: Уведомление, Сущность: Сектор и парковочное место (ПМ), Сущность: Тариф, Сущность: Транспортное средство (ТС), Booking (Бронирование) domain concept (+23 more)
 
 ### Community 307 - "Community 307"
-Cohesion: 0.29
-Nodes (12): Сквозной сценарий допуска и парковки TO-BE (концепция), Идентификация по ГРЗ (государственный регистрационный знак), Парковочная сессия (доменная сущность), СКУД (система контроля и управления доступом), ES TO-BE SD: Предоставление парковочного места и проверка права доступа, ADR-001: Онлайн-оценка прав доступа на КПП, FR Booking, UC-12.2 Создание бронирования при въезде (+4 more)
+Cohesion: 0.15
+Nodes (18): BPMN AS-IS идентификации клиента, Идентификация клиента (концепция), Гайд по размещению артефактов, Контекстная диаграмма, CRUDL-матрица, FR Booking, Индекс функциональных требований, FR Parking Session (+10 more)
 
 ### Community 308 - "Community 308"
 Cohesion: 0.29
@@ -1454,7 +1456,7 @@ Nodes (6): 1. Задача, 2. Как решал, 3. Решил ли, 4. Эфф�
 
 ### Community 309 - "Community 309"
 Cohesion: 0.2
-Nodes (10): BPMN AS-IS идентификации клиента, BPMN AS-IS поиска парковочного места, Идентификация клиента (концепция), Поиск парковочного места AS-IS (концепция), BPMN AS-IS предоставления парковочного места, Контекстная диаграмма, Индекс ERD, FR Parking Session (+2 more)
+Nodes (10): BPMN AS-IS поиска парковочного места, UML StateChart договора с физлицом AS-IS, Жизненный цикл договора с физлицом (концепция), Поиск парковочного места AS-IS (концепция), BPMN AS-IS предоставления парковочного места, Индекс ERD, Карта навигации, Схема парковки AS-IS (+2 more)
 
 ### Community 310 - "Community 310"
 Cohesion: 0.29
@@ -1466,7 +1468,7 @@ Nodes (61): access.access_logs, access.v_access_decision_context_v1, auth.client
 
 ### Community 312 - "Community 312"
 Cohesion: 0.15
-Nodes (20): Актор: КлиентФЛ (физическое лицо), Актор: КлиентЮЛ (юридическое лицо), Актор: Охранник / Оператор, Актор: Управляющий, Актор: Владелец, ADR-002: Бронирование vs Парковочная сессия, Бронирование (доменная сущность), Сущность: Договор (статусы: черновик / на подписании / активен / отклонен / просрочен) (+12 more)
+Nodes (21): Актор: КлиентФЛ (физическое лицо), Актор: КлиентЮЛ (юридическое лицо), Актор: Охранник / Оператор, Актор: Управляющий, Актор: Владелец, ADR-002: Бронирование vs Парковочная сессия, Бронирование (доменная сущность), Сущность: Договор (статусы: черновик / на подписании / активен / отклонен / просрочен) (+13 more)
 
 ### Community 313 - "Community 313"
 Cohesion: 0.11
@@ -1477,8 +1479,8 @@ Cohesion: 0.11
 Nodes (18): code:json ({), code:json ({), code:json ({), code:json ({), code:json ({), code:json ({), JSON-примеры — UC-8.2 POST /api/v1/contracts, Контекст применения (+10 more)
 
 ### Community 315 - "Community 315"
-Cohesion: 0.15
-Nodes (19): ОФД (оператор фискальных данных), Внешний платежный провайдер (эквайринг), Оплата TO-BE (концепция), ES TO-BE BP: Оплата, Гайд по размещению артефактов, CRUDL-матрица, DRAKON-схема оплаты парковки, Индекс функциональных требований (+11 more)
+Cohesion: 0.22
+Nodes (11): ОФД (оператор фискальных данных), Внешний платежный провайдер (эквайринг), Оплата TO-BE (концепция), ES TO-BE BP: Оплата, DRAKON-схема оплаты парковки, FR Payment, Требования к интеграции (integration-requirements.md), Протокол интервью №6 (+3 more)
 
 ### Community 316 - "Community 316"
 Cohesion: 0.12
@@ -1533,15 +1535,23 @@ Cohesion: 0.29
 Nodes (6): 1. Задача, 2. Как решал, 3. Решил ли, 4. Эффективность, 5. Как было и как стало, Ретро: автоматизация политики модульной целостности
 
 ### Community 330 - "Community 330"
-Cohesion: 0.67
-Nodes (4): MVP — минимально жизнеспособный продукт парковки, User Story Map проекта, План интервью №4 (11 февраля 2026), Протокол интервью №4 — User Story Map и MVP (11 февраля 2026)
+Cohesion: 0.28
+Nodes (9): Автоматическое распознавание госномеров (ANPR), Сущность: Парковочная сессия (ПС), Сущность: Платеж, MVP — минимально жизнеспособный продукт парковки, СКУД (система контроля и управления доступом), User Story Map проекта, План интервью №4 (11 февраля 2026), Протокол интервью №4 — User Story Map и MVP (11 февраля 2026) (+1 more)
+
+### Community 331 - "Community 331"
+Cohesion: 0.29
+Nodes (6): 1. Задача, 2. Как решал, 3. Решил ли, 4. Эффективность, 5. Как было и как стало, Ретро: read-only аудит внешнего PostgreSQL
+
+### Community 332 - "Community 332"
+Cohesion: 0.5
+Nodes (4): Контракты чтения и транзакционная граница, Модульное владение и реестр целостности, Реестр полей `*_id`, Реестр таблиц
 
 ## Ambiguous Edges - Review These
 - `Traceability Matrix Template` → `FR: Парковочная сессия`  [AMBIGUOUS]
   docs/process/templates/traceability-matrix-template.md · relation: references
 
 ## Knowledge Gaps
-- **2796 isolated node(s):** `client.benefit_categories`, `integration.outbox_events`, `client.benefit_categories`, `integration.outbox_events`, `auth.client_accounts` (+2791 more)
+- **2801 isolated node(s):** `client.benefit_categories`, `integration.outbox_events`, `client.benefit_categories`, `integration.outbox_events`, `auth.client_accounts` (+2796 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **44 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -1552,12 +1562,12 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
 - **Why does `Traceability Matrix Log` connect `NFR & Security Analysis` to `Messaging Architecture (Kafka/RabbitMQ)`, `Requirements Traceability IDs`, `UC-8.2 Contract Creation`, `Process Governance & DoD`, `Community 248`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
-- **Why does `Transactional Outbox Pattern` connect `Architectural Decisions (ADR)` to `NFR & Security Analysis`?**
-  _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **Why does `ADR-003: Модульный монолит` connect `Architectural Decisions (ADR)` to `Community 312`, `Community 199`?**
   _High betweenness centrality (0.002) - this node is a cross-community bridge._
+- **Why does `Transactional Outbox Pattern` connect `Architectural Decisions (ADR)` to `NFR & Security Analysis`?**
+  _High betweenness centrality (0.002) - this node is a cross-community bridge._
 - **What connects `client.benefit_categories`, `integration.outbox_events`, `client.benefit_categories` to the rest of the system?**
-  _2796 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2801 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Demo-4 Architecture Presentation` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
 - **Should `ACS / LPR Integration` be split into smaller, more focused modules?**
