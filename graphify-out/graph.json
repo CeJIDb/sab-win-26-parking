@@ -7847,7 +7847,7 @@
       "label": "\u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435",
       "file_type": "document",
       "source_file": "docs/architecture/database/readme.md",
-      "source_location": "L13",
+      "source_location": "L15",
       "id": "database_readme_\u043d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435",
       "community": 220,
       "norm_label": "\u043d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435"
@@ -7856,16 +7856,34 @@
       "label": "\u0427\u0442\u043e \u0445\u0440\u0430\u043d\u0438\u0442\u044c \u0432 \u0440\u0430\u0437\u0434\u0435\u043b\u0435",
       "file_type": "document",
       "source_file": "docs/architecture/database/readme.md",
-      "source_location": "L19",
+      "source_location": "L21",
       "id": "database_readme_\u0447\u0442\u043e_\u0445\u0440\u0430\u043d\u0438\u0442\u044c_\u0432_\u0440\u0430\u0437\u0434\u0435\u043b\u0435",
       "community": 220,
       "norm_label": "\u0447\u0442\u043e \u0445\u0440\u0430\u043d\u0438\u0442\u044c \u0432 \u0440\u0430\u0437\u0434\u0435\u043b\u0435"
     },
     {
+      "label": "\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439\u0442\u0435 PostgreSQL 18 \u043a\u0430\u043a \u0435\u0434\u0438\u043d\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439 baseline",
+      "file_type": "document",
+      "source_file": "docs/architecture/database/readme.md",
+      "source_location": "L32",
+      "id": "database_readme_\u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439\u0442\u0435_postgresql_18_\u043a\u0430\u043a_\u0435\u0434\u0438\u043d\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439_baseline",
+      "community": 220,
+      "norm_label": "\u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0438\u0442\u0435 postgresql 18 \u043a\u0430\u043a \u0435\u0434\u0438\u043d\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0438 baseline"
+    },
+    {
+      "label": "\u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0439\u0442\u0435 \u0441\u043e\u0432\u043c\u0435\u0441\u0442\u0438\u043c\u043e\u0441\u0442\u044c \u0441 PostgreSQL 17 \u0438 18",
+      "file_type": "document",
+      "source_file": "docs/architecture/database/readme.md",
+      "source_location": "L47",
+      "id": "database_readme_\u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0439\u0442\u0435_\u0441\u043e\u0432\u043c\u0435\u0441\u0442\u0438\u043c\u043e\u0441\u0442\u044c_\u0441_postgresql_17_\u0438_18",
+      "community": 220,
+      "norm_label": "\u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0438\u0442\u0435 \u0441\u043e\u0432\u043c\u0435\u0441\u0442\u0438\u043c\u043e\u0441\u0442\u044c \u0441 postgresql 17 \u0438 18"
+    },
+    {
       "label": "\u0422\u0435\u043a\u0443\u0449\u0438\u0435 \u043e\u043f\u043e\u0440\u043d\u044b\u0435 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044b",
       "file_type": "document",
       "source_file": "docs/architecture/database/readme.md",
-      "source_location": "L30",
+      "source_location": "L70",
       "id": "database_readme_\u0442\u0435\u043a\u0443\u0449\u0438\u0435_\u043e\u043f\u043e\u0440\u043d\u044b\u0435_\u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044b",
       "community": 220,
       "norm_label": "\u0442\u0435\u043a\u0443\u0449\u0438\u0435 \u043e\u043f\u043e\u0440\u043d\u044b\u0435 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u044b"
@@ -7874,7 +7892,7 @@
       "label": "\u0411\u043b\u0438\u0436\u0430\u0439\u0448\u0438\u0435 \u043a\u0430\u043d\u0434\u0438\u0434\u0430\u0442\u044b \u043d\u0430 \u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u0438\u0435",
       "file_type": "document",
       "source_file": "docs/architecture/database/readme.md",
-      "source_location": "L39",
+      "source_location": "L79",
       "id": "database_readme_\u0431\u043b\u0438\u0436\u0430\u0439\u0448\u0438\u0435_\u043a\u0430\u043d\u0434\u0438\u0434\u0430\u0442\u044b_\u043d\u0430_\u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u0438\u0435",
       "community": 220,
       "norm_label": "\u0431\u043b\u0438\u0436\u0430\u0438\u0448\u0438\u0435 \u043a\u0430\u043d\u0434\u0438\u0434\u0430\u0442\u044b \u043d\u0430 \u0434\u043e\u0431\u0430\u0432\u043b\u0435\u043d\u0438\u0435"
@@ -7883,7 +7901,7 @@
       "label": "\u0421\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "file_type": "document",
       "source_file": "docs/architecture/database/readme.md",
-      "source_location": "L47",
+      "source_location": "L87",
       "id": "database_readme_\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435_\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "community": 220,
       "norm_label": "\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b"
@@ -7957,7 +7975,7 @@
       "source_file": "docs/architecture/database/erd/erd-normalized-er-model.md",
       "source_location": "L674",
       "id": "erd_erd_normalized_er_model_\u0441\u043e\u0433\u043b\u0430\u0448\u0435\u043d\u0438\u044f_\u043f\u043e_\u0442\u0438\u043f\u0430\u043c_\u0434\u0430\u043d\u043d\u044b\u0445_postgresql",
-      "community": 222,
+      "community": 258,
       "norm_label": "\u0441\u043e\u0433\u043b\u0430\u0448\u0435\u043d\u0438\u044f \u043f\u043e \u0442\u0438\u043f\u0430\u043c \u0434\u0430\u043d\u043d\u044b\u0445 (postgresql)"
     },
     {
@@ -7966,7 +7984,7 @@
       "source_file": "docs/architecture/database/erd/erd-normalized-er-model.md",
       "source_location": "L678",
       "id": "erd_erd_normalized_er_model_\u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440\u044b_\u0432\u0435\u0437\u0434\u0435_bigint",
-      "community": 222,
+      "community": 258,
       "norm_label": "\u0438\u0434\u0435\u043d\u0442\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440\u044b: \u0432\u0435\u0437\u0434\u0435 `bigint`"
     },
     {
@@ -7975,7 +7993,7 @@
       "source_file": "docs/architecture/database/erd/erd-normalized-er-model.md",
       "source_location": "L687",
       "id": "erd_erd_normalized_er_model_\u0434\u0435\u043d\u044c\u0433\u0438_\u0432\u0440\u0435\u043c\u044f_\u0442\u0435\u043a\u0441\u0442_\u0431\u0443\u043b\u0435\u0432\u044b",
-      "community": 222,
+      "community": 258,
       "norm_label": "\u0434\u0435\u043d\u044c\u0433\u0438, \u0432\u0440\u0435\u043c\u044f, \u0442\u0435\u043a\u0441\u0442, \u0431\u0443\u043b\u0435\u0432\u044b"
     },
     {
@@ -7984,7 +8002,7 @@
       "source_file": "docs/architecture/database/erd/erd-normalized-er-model.md",
       "source_location": "L696",
       "id": "erd_erd_normalized_er_model_\u0438\u0434\u0435\u043c\u043f\u043e\u0442\u0435\u043d\u0442\u043d\u043e\u0441\u0442\u044c_\u0438_\u0432\u043d\u0435\u0448\u043d\u0438\u0435_\u043f\u043b\u0430\u0442\u0435\u0436\u043d\u044b\u0435_\u0441\u0441\u044b\u043b\u043a\u0438",
-      "community": 222,
+      "community": 258,
       "norm_label": "\u0438\u0434\u0435\u043c\u043f\u043e\u0442\u0435\u043d\u0442\u043d\u043e\u0441\u0442\u044c \u0438 \u0432\u043d\u0435\u0448\u043d\u0438\u0435 \u043f\u043b\u0430\u0442\u0435\u0436\u043d\u044b\u0435 \u0441\u0441\u044b\u043b\u043a\u0438"
     },
     {
@@ -7993,7 +8011,7 @@
       "source_file": "docs/architecture/database/erd/erd-normalized-er-model.md",
       "source_location": "L701",
       "id": "erd_erd_normalized_er_model_\u0441\u0432\u043e\u0434\u043a\u0430_\u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c_pk_\u0438_\u0442\u0438\u043f\u044b_\u043a\u043b\u044e\u0447\u0435\u0432\u044b\u0445_\u043f\u043e\u043b\u0435\u0439",
-      "community": 222,
+      "community": 258,
       "norm_label": "\u0441\u0432\u043e\u0434\u043a\u0430: \u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c \u2014 pk \u0438 \u0442\u0438\u043f\u044b \u043a\u043b\u044e\u0447\u0435\u0432\u044b\u0445 \u043f\u043e\u043b\u0435\u0438"
     },
     {
@@ -8002,7 +8020,7 @@
       "source_file": "docs/architecture/database/erd/erd-normalized-er-model.md",
       "source_location": "L757",
       "id": "erd_erd_normalized_er_model_\u0430\u0443\u0434\u0438\u0442\u043d\u044b\u0435_\u043f\u043e\u043b\u044f_\u0438_\u043f\u0435\u0440\u0435\u0447\u0438\u0441\u043b\u0435\u043d\u0438\u044f_\u043f\u0440\u0438\u043c\u0435\u043d\u044f\u044e\u0442\u0441\u044f_\u043a\u043e_\u0432\u0441\u0435\u043c_\u0442\u0430\u0431\u043b\u0438\u0446\u0430\u043c",
-      "community": 222,
+      "community": 258,
       "norm_label": "\u0430\u0443\u0434\u0438\u0442\u043d\u044b\u0435 \u043f\u043e\u043b\u044f \u0438 \u043f\u0435\u0440\u0435\u0447\u0438\u0441\u043b\u0435\u043d\u0438\u044f (\u043f\u0440\u0438\u043c\u0435\u043d\u044f\u044e\u0442\u0441\u044f \u043a\u043e \u0432\u0441\u0435\u043c \u0442\u0430\u0431\u043b\u0438\u0446\u0430\u043c)"
     },
     {
@@ -9127,7 +9145,7 @@
       "source_file": "docs/architecture/database/erd/erd-normalized-er-model.md",
       "source_location": "L2843",
       "id": "erd_erd_normalized_er_model_\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0435_\u0432\u043b\u0430\u0434\u0435\u043d\u0438\u0435_\u0438_\u0440\u0435\u0435\u0441\u0442\u0440_\u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438",
-      "community": 332,
+      "community": 222,
       "norm_label": "\u043c\u043e\u0434\u0443\u043b\u044c\u043d\u043e\u0435 \u0432\u043b\u0430\u0434\u0435\u043d\u0438\u0435 \u0438 \u0440\u0435\u0435\u0441\u0442\u0440 \u0446\u0435\u043b\u043e\u0441\u0442\u043d\u043e\u0441\u0442\u0438"
     },
     {
@@ -9136,7 +9154,7 @@
       "source_file": "docs/architecture/database/erd/erd-normalized-er-model.md",
       "source_location": "L2847",
       "id": "erd_erd_normalized_er_model_\u0440\u0435\u0435\u0441\u0442\u0440_\u0442\u0430\u0431\u043b\u0438\u0446",
-      "community": 332,
+      "community": 222,
       "norm_label": "\u0440\u0435\u0435\u0441\u0442\u0440 \u0442\u0430\u0431\u043b\u0438\u0446"
     },
     {
@@ -9145,7 +9163,7 @@
       "source_file": "docs/architecture/database/erd/erd-normalized-er-model.md",
       "source_location": "L2904",
       "id": "erd_erd_normalized_er_model_\u0440\u0435\u0435\u0441\u0442\u0440_\u043f\u043e\u043b\u0435\u0439_id",
-      "community": 332,
+      "community": 222,
       "norm_label": "\u0440\u0435\u0435\u0441\u0442\u0440 \u043f\u043e\u043b\u0435\u0438 `*_id`"
     },
     {
@@ -9154,7 +9172,7 @@
       "source_file": "docs/architecture/database/erd/erd-normalized-er-model.md",
       "source_location": "L2986",
       "id": "erd_erd_normalized_er_model_\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u044b_\u0447\u0442\u0435\u043d\u0438\u044f_\u0438_\u0442\u0440\u0430\u043d\u0437\u0430\u043a\u0446\u0438\u043e\u043d\u043d\u0430\u044f_\u0433\u0440\u0430\u043d\u0438\u0446\u0430",
-      "community": 332,
+      "community": 222,
       "norm_label": "\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u044b \u0447\u0442\u0435\u043d\u0438\u044f \u0438 \u0442\u0440\u0430\u043d\u0437\u0430\u043a\u0446\u0438\u043e\u043d\u043d\u0430\u044f \u0433\u0440\u0430\u043d\u0438\u0446\u0430"
     },
     {
@@ -9926,7 +9944,7 @@
       "label": "\u0421\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "file_type": "document",
       "source_file": "docs/process/traceability-matrix-log.md",
-      "source_location": "L155",
+      "source_location": "L156",
       "id": "process_traceability_matrix_log_\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435_\u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b",
       "community": 294,
       "norm_label": "\u0441\u0432\u044f\u0437\u0430\u043d\u043d\u044b\u0435 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u044b"
@@ -10929,6 +10947,69 @@
       "id": "templates_readme_\u0437\u0430\u043c\u0435\u0442\u043a\u0438",
       "community": 281,
       "norm_label": "\u0437\u0430\u043c\u0435\u0442\u043a\u0438"
+    },
+    {
+      "label": "2026-08-28-postgresql-18-baseline-migration.md",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L1",
+      "id": "docs_process_retro_2026_08_28_postgresql_18_baseline_migration_md",
+      "community": 333,
+      "norm_label": "2026-08-28-postgresql-18-baseline-migration.md"
+    },
+    {
+      "label": "\u0420\u0435\u0442\u0440\u043e: \u043c\u0438\u0433\u0440\u0430\u0446\u0438\u044f baseline \u043d\u0430 PostgreSQL 18",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L1",
+      "id": "retro_2026_08_28_postgresql_18_baseline_migration_\u0440\u0435\u0442\u0440\u043e_\u043c\u0438\u0433\u0440\u0430\u0446\u0438\u044f_baseline_\u043d\u0430_postgresql_18",
+      "community": 333,
+      "norm_label": "\u0440\u0435\u0442\u0440\u043e: \u043c\u0438\u0433\u0440\u0430\u0446\u0438\u044f baseline \u043d\u0430 postgresql 18"
+    },
+    {
+      "label": "1. \u0417\u0430\u0434\u0430\u0447\u0430",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L8",
+      "id": "retro_2026_08_28_postgresql_18_baseline_migration_1_\u0437\u0430\u0434\u0430\u0447\u0430",
+      "community": 333,
+      "norm_label": "1. \u0437\u0430\u0434\u0430\u0447\u0430"
+    },
+    {
+      "label": "2. \u041a\u0430\u043a \u0440\u0435\u0448\u0430\u043b",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L14",
+      "id": "retro_2026_08_28_postgresql_18_baseline_migration_2_\u043a\u0430\u043a_\u0440\u0435\u0448\u0430\u043b",
+      "community": 333,
+      "norm_label": "2. \u043a\u0430\u043a \u0440\u0435\u0448\u0430\u043b"
+    },
+    {
+      "label": "3. \u0420\u0435\u0448\u0438\u043b \u043b\u0438",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L23",
+      "id": "retro_2026_08_28_postgresql_18_baseline_migration_3_\u0440\u0435\u0448\u0438\u043b_\u043b\u0438",
+      "community": 333,
+      "norm_label": "3. \u0440\u0435\u0448\u0438\u043b \u043b\u0438"
+    },
+    {
+      "label": "4. \u042d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L30",
+      "id": "retro_2026_08_28_postgresql_18_baseline_migration_4_\u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c",
+      "community": 333,
+      "norm_label": "4. \u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c"
+    },
+    {
+      "label": "5. \u041a\u0430\u043a \u0431\u044b\u043b\u043e \u0438 \u043a\u0430\u043a \u0441\u0442\u0430\u043b\u043e",
+      "file_type": "document",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L39",
+      "id": "retro_2026_08_28_postgresql_18_baseline_migration_5_\u043a\u0430\u043a_\u0431\u044b\u043b\u043e_\u0438_\u043a\u0430\u043a_\u0441\u0442\u0430\u043b\u043e",
+      "community": 333,
+      "norm_label": "5. \u043a\u0430\u043a \u0431\u044b\u043b\u043e \u0438 \u043a\u0430\u043a \u0441\u0442\u0430\u043b\u043e"
     },
     {
       "label": "README.md",
@@ -38340,7 +38421,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 258,
+      "community": 332,
       "norm_label": "demo 1 presentation deck (\u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0437\u0430\u0446\u0438\u044f \u0447\u0430\u0441\u0442\u043d\u043e\u0433\u043e \u043f\u0430\u0440\u043a\u0438\u043d\u0433\u0430)",
       "id": "demo_1_demo_1_presentation_deck"
     },
@@ -38366,7 +38447,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 258,
+      "community": 332,
       "norm_label": "demo 1 slides index",
       "id": "slides_readme_demo_1_slides_index"
     },
@@ -38379,7 +38460,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 258,
+      "community": 332,
       "norm_label": "demo 2 presentation deck (impact map, usm)",
       "id": "demo_2_demo_2_presentation_deck"
     },
@@ -38405,7 +38486,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 258,
+      "community": 332,
       "norm_label": "demo 2 slides index",
       "id": "slides_readme_demo_2_slides_index"
     },
@@ -38680,7 +38761,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 258,
+      "community": 332,
       "norm_label": "demo 4 presentation deck (\u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430)",
       "id": "demo_4_demo_4_presentation_deck"
     },
@@ -38693,7 +38774,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 258,
+      "community": 332,
       "norm_label": "demo 4 overview (\u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u0430)",
       "id": "demo_4_readme_demo_4_overview"
     },
@@ -38706,7 +38787,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 258,
+      "community": 332,
       "norm_label": "demo 4 slides index",
       "id": "slides_readme_demo_4_slides_index"
     },
@@ -38719,7 +38800,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 258,
+      "community": 332,
       "norm_label": "demo 3 presentation deck (\u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435)",
       "id": "demo_3_demo_3_presentation_deck"
     },
@@ -38732,7 +38813,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 258,
+      "community": 332,
       "norm_label": "demo 3 overview (\u0444\u0443\u043d\u043a\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u0435)",
       "id": "demo_3_readme_demo_3_overview"
     },
@@ -38745,7 +38826,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 258,
+      "community": 332,
       "norm_label": "demo 3 slides index",
       "id": "slides_readme_demo_3_slides_index"
     },
@@ -52894,6 +52975,26 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "docs/architecture/database/readme.md",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "database_readme_\u0438\u043d\u0434\u0435\u043a\u0441_\u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u044b_\u0434\u0430\u043d\u043d\u044b\u0445_\u0438_\u0431\u0434",
+      "target": "database_readme_\u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439\u0442\u0435_postgresql_18_\u043a\u0430\u043a_\u0435\u0434\u0438\u043d\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0439_baseline"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/architecture/database/readme.md",
+      "source_location": "L47",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "database_readme_\u0438\u043d\u0434\u0435\u043a\u0441_\u0430\u0440\u0445\u0438\u0442\u0435\u043a\u0442\u0443\u0440\u044b_\u0434\u0430\u043d\u043d\u044b\u0445_\u0438_\u0431\u0434",
+      "target": "database_readme_\u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0439\u0442\u0435_\u0441\u043e\u0432\u043c\u0435\u0441\u0442\u0438\u043c\u043e\u0441\u0442\u044c_\u0441_postgresql_17_\u0438_18"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/architecture/database/readme.md",
       "source_location": "L30",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -56183,6 +56284,66 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "docs_process_retro_2026_08_28_postgresql_18_baseline_migration_md",
+      "target": "retro_2026_08_28_postgresql_18_baseline_migration_\u0440\u0435\u0442\u0440\u043e_\u043c\u0438\u0433\u0440\u0430\u0446\u0438\u044f_baseline_\u043d\u0430_postgresql_18",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "retro_2026_08_28_postgresql_18_baseline_migration_\u0440\u0435\u0442\u0440\u043e_\u043c\u0438\u0433\u0440\u0430\u0446\u0438\u044f_baseline_\u043d\u0430_postgresql_18",
+      "target": "retro_2026_08_28_postgresql_18_baseline_migration_1_\u0437\u0430\u0434\u0430\u0447\u0430",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L14",
+      "weight": 1.0,
+      "source": "retro_2026_08_28_postgresql_18_baseline_migration_\u0440\u0435\u0442\u0440\u043e_\u043c\u0438\u0433\u0440\u0430\u0446\u0438\u044f_baseline_\u043d\u0430_postgresql_18",
+      "target": "retro_2026_08_28_postgresql_18_baseline_migration_2_\u043a\u0430\u043a_\u0440\u0435\u0448\u0430\u043b",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "retro_2026_08_28_postgresql_18_baseline_migration_\u0440\u0435\u0442\u0440\u043e_\u043c\u0438\u0433\u0440\u0430\u0446\u0438\u044f_baseline_\u043d\u0430_postgresql_18",
+      "target": "retro_2026_08_28_postgresql_18_baseline_migration_3_\u0440\u0435\u0448\u0438\u043b_\u043b\u0438",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "retro_2026_08_28_postgresql_18_baseline_migration_\u0440\u0435\u0442\u0440\u043e_\u043c\u0438\u0433\u0440\u0430\u0446\u0438\u044f_baseline_\u043d\u0430_postgresql_18",
+      "target": "retro_2026_08_28_postgresql_18_baseline_migration_4_\u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/process/retro/2026-08-28-postgresql-18-baseline-migration.md",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "retro_2026_08_28_postgresql_18_baseline_migration_\u0440\u0435\u0442\u0440\u043e_\u043c\u0438\u0433\u0440\u0430\u0446\u0438\u044f_baseline_\u043d\u0430_postgresql_18",
+      "target": "retro_2026_08_28_postgresql_18_baseline_migration_5_\u043a\u0430\u043a_\u0431\u044b\u043b\u043e_\u0438_\u043a\u0430\u043a_\u0441\u0442\u0430\u043b\u043e",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
       "source_file": "docs/process/retro/README.md",
       "source_location": "L1",
       "weight": 1.0,
@@ -56476,9 +56637,9 @@
       "source_file": "docs/process/retro/2026-08-27-parking-sql-practice-phase-1-audit.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "docs_process_retro_2026_08_27_parking_sql_practice_phase_1_audit_md",
-      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_\u0440\u0435\u0442\u0440\u043e_read_only_\u0430\u0443\u0434\u0438\u0442_\u0432\u043d\u0435\u0448\u043d\u0435\u0433\u043e_postgresql",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_\u0440\u0435\u0442\u0440\u043e_read_only_\u0430\u0443\u0434\u0438\u0442_\u0432\u043d\u0435\u0448\u043d\u0435\u0433\u043e_postgresql"
     },
     {
       "relation": "contains",
@@ -56486,9 +56647,9 @@
       "source_file": "docs/process/retro/2026-08-27-parking-sql-practice-phase-1-audit.md",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "retro_2026_08_27_parking_sql_practice_phase_1_audit_\u0440\u0435\u0442\u0440\u043e_read_only_\u0430\u0443\u0434\u0438\u0442_\u0432\u043d\u0435\u0448\u043d\u0435\u0433\u043e_postgresql",
-      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_1_\u0437\u0430\u0434\u0430\u0447\u0430",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_1_\u0437\u0430\u0434\u0430\u0447\u0430"
     },
     {
       "relation": "contains",
@@ -56496,9 +56657,9 @@
       "source_file": "docs/process/retro/2026-08-27-parking-sql-practice-phase-1-audit.md",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "retro_2026_08_27_parking_sql_practice_phase_1_audit_\u0440\u0435\u0442\u0440\u043e_read_only_\u0430\u0443\u0434\u0438\u0442_\u0432\u043d\u0435\u0448\u043d\u0435\u0433\u043e_postgresql",
-      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_2_\u043a\u0430\u043a_\u0440\u0435\u0448\u0430\u043b",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_2_\u043a\u0430\u043a_\u0440\u0435\u0448\u0430\u043b"
     },
     {
       "relation": "contains",
@@ -56506,9 +56667,9 @@
       "source_file": "docs/process/retro/2026-08-27-parking-sql-practice-phase-1-audit.md",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "retro_2026_08_27_parking_sql_practice_phase_1_audit_\u0440\u0435\u0442\u0440\u043e_read_only_\u0430\u0443\u0434\u0438\u0442_\u0432\u043d\u0435\u0448\u043d\u0435\u0433\u043e_postgresql",
-      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_3_\u0440\u0435\u0448\u0438\u043b_\u043b\u0438",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_3_\u0440\u0435\u0448\u0438\u043b_\u043b\u0438"
     },
     {
       "relation": "contains",
@@ -56516,9 +56677,9 @@
       "source_file": "docs/process/retro/2026-08-27-parking-sql-practice-phase-1-audit.md",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "retro_2026_08_27_parking_sql_practice_phase_1_audit_\u0440\u0435\u0442\u0440\u043e_read_only_\u0430\u0443\u0434\u0438\u0442_\u0432\u043d\u0435\u0448\u043d\u0435\u0433\u043e_postgresql",
-      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_4_\u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_4_\u044d\u0444\u0444\u0435\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c"
     },
     {
       "relation": "contains",
@@ -56526,9 +56687,9 @@
       "source_file": "docs/process/retro/2026-08-27-parking-sql-practice-phase-1-audit.md",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "retro_2026_08_27_parking_sql_practice_phase_1_audit_\u0440\u0435\u0442\u0440\u043e_read_only_\u0430\u0443\u0434\u0438\u0442_\u0432\u043d\u0435\u0448\u043d\u0435\u0433\u043e_postgresql",
-      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_5_\u043a\u0430\u043a_\u0431\u044b\u043b\u043e_\u0438_\u043a\u0430\u043a_\u0441\u0442\u0430\u043b\u043e",
-      "confidence_score": 1.0
+      "target": "retro_2026_08_27_parking_sql_practice_phase_1_audit_5_\u043a\u0430\u043a_\u0431\u044b\u043b\u043e_\u0438_\u043a\u0430\u043a_\u0441\u0442\u0430\u043b\u043e"
     },
     {
       "relation": "contains",
@@ -90393,5 +90554,5 @@
       "source_file": "docs/demo-days/demo-5/slides/demo-5-slides.pdf"
     }
   ],
-  "built_at_commit": "9255130d8f9ed480274c6ebf06a6769e875d3b16"
+  "built_at_commit": "497a13919e8cbc65d33ed91285344a311e1e79ab"
 }
