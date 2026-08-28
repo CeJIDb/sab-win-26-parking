@@ -60,7 +60,7 @@ jobs:
       PGPASSWORD: parking
     services:
       postgres:
-        image: postgres:16
+        image: postgres:18
         env:
           POSTGRES_DB: parking
           POSTGRES_USER: parking
@@ -84,6 +84,11 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Verify PostgreSQL baseline
+        run: |
+          server_version_num=$(psql --host=localhost --username=parking --dbname=parking --tuples-only --no-align --command='SHOW server_version_num')
+          node ./scripts/database/postgres-baseline.mjs assert "${server_version_num}"
 
       - name: Apply PostgreSQL bootstrap
         run: >-
