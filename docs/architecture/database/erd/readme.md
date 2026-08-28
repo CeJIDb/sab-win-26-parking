@@ -15,7 +15,7 @@
 - [Канонический PostgreSQL bootstrap](../../../../sql/database/postgresql-bootstrap.sql) — единственный исполняемый DDL для пустой учебной PostgreSQL и источник истины для физической модели.
 - [Машиночитаемый schema manifest](../../../../sql/database/schema-manifest.json) — проверяемый реестр структуры, владельцев, межконтекстных FK и read-контрактов для bootstrap и обоих ChartDB-представлений.
 - [Матрица модульной целостности](../modular-integrity-matrix.md) — генерируемое человекочитаемое представление политики manifest.
-- [Проверка модульной целостности](../../../../sql/database/verify-modular-integrity.sql) — транзакционные DML- и поведенческие проверки bootstrap; каталоговый baseline проверяет schema manifest после подтвержденного паритета на PostgreSQL 16.
+- [Проверка модульной целостности](../../../../sql/database/verify-modular-integrity.sql) — транзакционные DML- и поведенческие проверки bootstrap; каталоговый baseline проверяет schema manifest и PostgreSQL 18 compatibility-факты на чистой PostgreSQL 18.
 - [Многосхемный ChartDB-экспорт](../../../../sql/database/chartdb-postgresql-erd-normalized.sql) и [плоский ChartDB-экспорт](../../../../sql/database/chartdb-postgresql-erd-normalized-public.sql) — производные visual-only файлы; их нельзя использовать для развертывания.
 
 ## Импортированные материалы
@@ -34,6 +34,7 @@
 ## Заметки
 
 - **Аудит:** в целевой БД у **каждой** таблицы предполагаются `created_at` и `updated_at` (`TIMESTAMPTZ NOT NULL DEFAULT now()`; `updated_at` обновляется триггером `moddatetime`). В каноничном артефакте `erd-normalized-er-model.md` эти поля перечислены явно для наглядности и DrawSQL; в обзорной Mermaid внутри документа они опущены.
-- При актуализации ERD обновите [канонический bootstrap](../../../../sql/database/postgresql-bootstrap.sql) и семантические секции manifest, затем выполните `npm run db:manifest:update`. Синхронизируйте человекочитаемое описание и оба visual-only ChartDB-экспорта, после чего запустите `npm run db:manifest:check`. Проверку `db:manifest:check:postgres` запускайте только на отдельно подготовленной PostgreSQL 16.
+- **Baseline:** PostgreSQL 18 — единственная актуальная major-версия для чистого bootstrap. Результат PostgreSQL 16.15 сохранен только как историческое доказательство и не является поддерживаемым runtime-режимом.
+- При актуализации ERD обновите [канонический bootstrap](../../../../sql/database/postgresql-bootstrap.sql) и семантические секции manifest, затем выполните `npm run db:manifest:update`. Синхронизируйте человекочитаемое описание и оба visual-only ChartDB-экспорта, после чего запустите `npm run db:manifest:check`. Проверку `db:manifest:check:postgres` запускайте только на отдельно подготовленной чистой PostgreSQL 18.
 - Ссылки внутри папки — относительные (чтобы переносы были дешевле).
 - Кросс-контекстные связи по умолчанию являются logical ID. Исключения — зарегистрированные физические FK из [ADR-009](../../adr/adr-009-modular-monolith-data-integrity.md).
